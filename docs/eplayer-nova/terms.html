@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Terms of Service - EPlayer Nova</title>
+    <meta name="description" content="Terms of Service for EPlayer Nova, covering software licensing, acceptable use, and third-party integrations.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://haritzmedina.com/eplayer-nova/terms.html">
+    <link rel="icon" type="image/png" href="./icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #0f1115;
+        --card-bg: #181b22;
+        --card-border: #262a34;
+        --text-primary: #f0f3f8;
+        --text-secondary: #9da7b8;
+        --accent: #6ea8fe;
+        --accent-hover: #8bb9fe;
+        --accent-glow: rgba(110, 168, 254, 0.15);
+        --callout-bg: rgba(110, 168, 254, 0.08);
+        --callout-border: rgba(110, 168, 254, 0.35);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        line-height: 1.7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        border-bottom: 1px solid var(--card-border);
+        background: rgba(15, 17, 21, 0.85);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .nav-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+      .brand img {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.25rem;
+        align-items: center;
+      }
+      .nav-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .nav-link:hover {
+        color: var(--accent);
+      }
+      main {
+        flex: 1;
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem 5rem;
+        width: 100%;
+      }
+      .policy-header {
+        margin-bottom: 2.5rem;
+        padding-bottom: 2rem;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .policy-badge {
+        display: inline-block;
+        background: rgba(110, 168, 254, 0.12);
+        border: 1px solid rgba(110, 168, 254, 0.3);
+        color: var(--accent);
+        padding: 0.3rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+        color: var(--text-primary);
+      }
+      .meta-info {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+      }
+      section {
+        margin-bottom: 2.5rem;
+      }
+      h2 {
+        font-size: 1.45rem;
+        font-weight: 700;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+        color: #ffffff;
+        border-left: 3px solid var(--accent);
+        padding-left: 0.75rem;
+      }
+      h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-primary);
+      }
+      p {
+        margin-bottom: 1.25rem;
+        color: #c5cdd9;
+      }
+      ul, ol {
+        margin-bottom: 1.25rem;
+        padding-left: 1.5rem;
+        color: #c5cdd9;
+      }
+      li {
+        margin-bottom: 0.5rem;
+      }
+      strong {
+        color: var(--text-primary);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        color: var(--accent-hover);
+      }
+      .callout {
+        background: var(--callout-bg);
+        border: 1px solid var(--callout-border);
+        border-radius: 10px;
+        padding: 1.25rem 1.5rem;
+        margin: 1.75rem 0;
+      }
+      .callout p:last-child {
+        margin-bottom: 0;
+      }
+      footer {
+        border-top: 1px solid var(--card-border);
+        background: rgba(15, 17, 21, 0.9);
+        padding: 2rem 1.5rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+      .footer-container {
+        max-width: 900px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        text-align: center;
+      }
+      @media (min-width: 640px) {
+        .footer-container {
+          flex-direction: row;
+          justify-content: space-between;
+          text-align: left;
+        }
+      }
+      .footer-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .footer-links a {
+        color: var(--text-secondary);
+      }
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-container">
+        <a href="./" class="brand">
+          <img src="./icon.png" alt="EPlayer Nova Logo">
+          <span>EPlayer Nova</span>
+        </a>
+        <nav class="nav-links">
+          <a href="./" class="nav-link">Overview</a>
+          <a href="./privacy.html" class="nav-link">Privacy</a>
+          <a href="./terms.html" class="nav-link" style="color:var(--accent);">Terms</a>
+          <a href="https://github.com/haritzmedina/EPlayerNova" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="policy-header">
+        <div class="policy-badge">Legal Terms</div>
+        <h1>Terms of Service</h1>
+        <div class="meta-info">
+          Effective Date: October 4, 2026 &bull; Publisher: Haritz Medina (hmsoft)
+        </div>
+      </div>
+
+      <div class="callout">
+        <p>
+          <strong>Summary:</strong> EPlayer Nova is an open-source, local-first media player application. By installing or using EPlayer Nova on any platform (Android, Wear OS, Windows, Linux, or Web), you agree to these Terms of Service.
+        </p>
+      </div>
+
+      <section>
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of EPlayer Nova (&ldquo;the Application&rdquo;), developed by Haritz Medina (&ldquo;the Developer&rdquo;). If you do not agree to these Terms, please do not install, download, or use the Application.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Description of the Service</h2>
+        <p>
+          EPlayer Nova is a modern cross-platform music player designed for local audio playback, audio visualization, playlist management, and optional cloud synchronization across Android, Wear OS, Windows, Linux, and Web environments.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. License & Intellectual Property</h2>
+        <p>
+          The Application's source code is distributed under an open-source software license hosted at <a href="https://github.com/haritzmedina/EPlayerNova" target="_blank" rel="noopener">GitHub</a>. You may inspect, modify, and build the software subject to the terms of that license.
+        </p>
+        <p>
+          The name &ldquo;EPlayer Nova&rdquo;, original application logos, and distinct visual artwork remain the intellectual property of the Developer.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. User Responsibilities & Audio Content</h2>
+        <p>
+          EPlayer Nova does not provide, host, or distribute copyrighted audio or media files. You are solely responsible for:
+        </p>
+        <ul>
+          <li>Any audio files, metadata, or media content you import, play, or synchronize with the Application.</li>
+          <li>Ensuring you possess all necessary rights, licenses, or permissions to play and store your audio files.</li>
+          <li>Maintaining local and external backups of your media files and music collection.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Optional Third-Party Services</h2>
+        <p>
+          EPlayer Nova may offer optional integrations with external services. The use of these services is subject to their respective terms and policies:
+        </p>
+        <ul>
+          <li>
+            <strong>LRCLIB:</strong> Community lyrics fetching service (<a href="https://lrclib.net" target="_blank" rel="noopener">lrclib.net</a>). Used exclusively to retrieve public synchronized lyrics for locally played songs.
+          </li>
+          <li>
+            <strong>Google Drive:</strong> Optional cloud synchronization service. Synchronization files are placed solely in your private Application Data folder (<code>spaces=appDataFolder</code>) governed by the Google Terms of Service.
+          </li>
+          <li>
+            <strong>Google Gemini API:</strong> Optional voice assistant integration enabled exclusively when you supply an API key.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Disclaimer of Warranties</h2>
+        <p>
+          THE APPLICATION IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo;, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT.
+        </p>
+        <p>
+          The Developer does not guarantee that the Application will be completely error-free, uninterrupted, or free from bugs across all hardware configurations and operating systems.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. Limitation of Liability</h2>
+        <p>
+          TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, REVENUE, OR PROFIT ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THE APPLICATION.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Store Terms and Distribution</h2>
+        <p>
+          If you download the Application via Google Play (including Wear OS) or the Microsoft Store, you also agree to comply with the applicable terms, rules, and conditions established by Google LLC and Microsoft Corporation respectively.
+        </p>
+      </section>
+
+      <section>
+        <h2>9. Modifications to Terms</h2>
+        <p>
+          The Developer reserves the right to modify or update these Terms at any time. Any changes will be posted on this page with an updated Effective Date. Continued use of the Application following such changes constitutes your acceptance of the updated Terms.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. Contact Information</h2>
+        <p>
+          For any questions regarding these Terms of Service, please reach out:
+        </p>
+        <ul>
+          <li><strong>Developer:</strong> Haritz Medina</li>
+          <li><strong>Email:</strong> <a href="mailto:haritzmedina@gmail.com">haritzmedina@gmail.com</a></li>
+          <li><strong>Website:</strong> <a href="https://haritzmedina.com/">https://haritzmedina.com/</a></li>
+          <li><strong>Repository:</strong> <a href="https://github.com/haritzmedina/EPlayerNova" target="_blank" rel="noopener">https://github.com/haritzmedina/EPlayerNova</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-container">
+        <div>
+          &copy; 2026 <strong>EPlayer Nova</strong> &bull; Developed by <a href="https://haritzmedina.com/" style="color:var(--text-primary); text-decoration:none;">Haritz Medina</a>
+        </div>
+        <div class="footer-links">
+          <a href="./">Application Home</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="https://github.com/haritzmedina/EPlayerNova" target="_blank" rel="noopener">Source Code</a>
+          <a href="mailto:haritzmedina@gmail.com">Contact</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

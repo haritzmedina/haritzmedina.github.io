@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy Policy - EPlayer Nova</title>
-    <meta name="description" content="Privacy Policy for EPlayer Nova, detailing data collection, Google Drive integration, and security practices.">
-    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="Privacy Policy for EPlayer Nova, detailing local-first processing, Google Drive sync, optional third-party services, and security practices.">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://haritzmedina.com/eplayer-nova/privacy.html">
     <link rel="icon" type="image/png" href="./icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -237,15 +237,15 @@
         <h1>Privacy Policy</h1>
         <div class="meta-info">
           <span><strong>Application:</strong> EPlayer Nova</span> &bull;
-          <span><strong>Developer:</strong> Haritz Medina</span> &bull;
-          <span><strong>Effective Date:</strong> September 29, 2026</span>
+          <span><strong>Developer:</strong> Haritz Medina (hmsoft)</span> &bull;
+          <span><strong>Effective Date:</strong> December 1, 2026</span>
         </div>
       </div>
 
       <section>
         <h2>1. Introduction &amp; Overview</h2>
         <p>
-          This Privacy Policy governs the use of <strong>EPlayer Nova</strong> (&ldquo;the Application&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;), an open-source, cross-platform audio player developed and maintained by <strong>Haritz Medina</strong> (available across Android, Windows, Linux, and Wear OS).
+          This Privacy Policy governs the use of <strong>EPlayer Nova</strong> (&ldquo;the Application&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;us&rdquo;), an open-source, cross-platform audio player developed and maintained by <strong>Haritz Medina</strong> (available across Android, Wear OS, Windows, Linux, and Web).
         </p>
         <p>
           We are committed to absolute user privacy. EPlayer Nova is engineered under the principle that your media, listening history, and personal files belong exclusively to you. The application does not include advertising, does not engage in user tracking or profiling, does not collect analytics or device identifiers, and does not sell or distribute personal data to third parties.
@@ -329,29 +329,37 @@
       </section>
 
       <section>
-        <h2>4. Third-Party Services (Opt-In Features)</h2>
+        <h2>4. Other Optional Third-Party Services</h2>
         <p>
-          EPlayer Nova includes two optional third-party integrations which only activate upon explicit user interaction or preference:
+          EPlayer Nova includes optional third-party integrations that activate only when you use or explicitly enable them:
         </p>
         <ul>
           <li>
-            <strong>LRCLIB (Synchronized Lyrics):</strong> If a track lacks local embedded lyrics, the application can query the public <a href="https://lrclib.net/" target="_blank" rel="noopener">LRCLIB</a> API to fetch synchronized lyrics. The query contains solely the artist and song title. No personal identifiers, IP logs, or account details are shared.
+            <strong>Lyrics Providers (<a href="https://lrclib.net/" target="_blank" rel="noopener">LRCLIB</a>, NetEase, lyrics.ovh):</strong> If a track lacks local embedded lyrics or you search manually, the application queries public lyrics APIs sending only the track title, artist, album, and duration. No personal identifiers or account details are shared.
           </li>
           <li>
-            <strong>Google Gemini (Android Voice Assistant):</strong> On Android, users may opt-in to an AI voice assistant feature. When you tap the microphone, speech is transcribed locally and the parsed command intent is evaluated. No background audio is recorded.
+            <strong>Last.fm Scrobbling (Opt-In):</strong> Only active if you sign in with your Last.fm account in Settings. Sends played track metadata (title, artist, album, and playback timestamp) to Last.fm&rsquo;s API to record scrobbles.
+          </li>
+          <li>
+            <strong>Online Metadata Lookup (MusicBrainz, Discogs, AcoustID):</strong> Triggered only when you explicitly request online tag completion in the Metadata Editor. Sends track metadata or an acoustic fingerprint to retrieve tag suggestions.
+          </li>
+          <li>
+            <strong>YouTube Search:</strong> Opens a browser search URL only when you explicitly tap &ldquo;Search on YouTube&rdquo;.
           </li>
         </ul>
       </section>
 
       <section>
-        <h2>5. Data Security</h2>
+        <h2>5. Data Security &amp; Platform Permissions</h2>
         <p>
-          We implement rigorous security practices:
+          We implement rigorous security and least-privilege practices:
         </p>
         <ul>
-          <li>All network communications with Google Drive, Google OAuth, and LRCLIB are encrypted in transit using industry-standard TLS/HTTPS protocols.</li>
-          <li>OAuth authorization codes and refresh tokens are stored in protected operating-system-level app storage on your device.</li>
+          <li>All network communications (Google Drive, Google OAuth, lyrics providers, Last.fm, and metadata APIs) are encrypted in transit using TLS/HTTPS.</li>
+          <li>OAuth and Last.fm session tokens are stored in protected operating-system-level app storage on your device.</li>
           <li>Loopback redirect listeners used on desktop operating systems (Windows and Linux) bind exclusively to the local interface (<code>http://127.0.0.1</code>) and terminate immediately after authorization is complete.</li>
+          <li><strong>Android &amp; Wear OS:</strong> Requests only audio media access (<code>READ_MEDIA_AUDIO</code> / SAF), media playback foreground service, and Wear OS Data Layer sync. No microphone recording or broad file manager permission is requested.</li>
+          <li><strong>Windows (MSIX):</strong> Uses <code>runFullTrust</code> solely to access user-selected music folders and open associated local audio files.</li>
         </ul>
       </section>
 

@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>EPlayer Nova - Modern Cross-Platform Music Player</title>
-    <meta name="description" content="EPlayer Nova is an open-source, modern cross-platform music player for Android, Windows, and Linux featuring advanced audio visualizers and Google Drive cloud synchronization.">
-    <meta name="robots" content="noindex, follow">
+    <meta name="description" content="EPlayer Nova is an open-source, local-first cross-platform music player for Android, Wear OS, Windows, Linux, and Web featuring GLSL visualizers, Lyrics Studio, metadata editing, and Google Drive sync.">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://haritzmedina.com/eplayer-nova/">
     <link rel="icon" type="image/png" href="./icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,14 +329,14 @@
         <div class="hero-meta">
           <span><strong>Developer:</strong> Haritz Medina</span>
           <span>&bull;</span>
-          <span><strong>Platforms:</strong> Android, Windows, Linux, Wear OS</span>
+          <span><strong>Platforms:</strong> Android, Wear OS, Windows, Linux, Web</span>
           <span>&bull;</span>
           <span><strong>License:</strong> Open Source (GPLv3)</span>
         </div>
         <div class="hero-actions">
-          <a href="./privacy.html" class="btn btn-primary">Read Privacy Policy</a>
+          <a href="https://github.com/haritzmedina/EPlayerNova/releases" class="btn btn-primary" target="_blank" rel="noopener">Download Releases</a>
+          <a href="./privacy.html" class="btn btn-secondary">Privacy Policy</a>
           <a href="https://github.com/haritzmedina/EPlayerNova" class="btn btn-secondary" target="_blank" rel="noopener">GitHub Repository</a>
-          <a href="https://haritzmedina.com/" class="btn btn-secondary">About Developer</a>
         </div>
       </section>
 
@@ -345,39 +345,39 @@
           <div class="card-icon">🎵</div>
           <h2>Clean Audio Engine</h2>
           <p>
-            Native audio playback with low latency, seamless gapless transition support, media session integration (Windows SMTC, Android MediaSession), and adaptive dynamic queues.
+            Local-first playback across MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA, and AIFF with native media controls (Android MediaSession, Windows SMTC, Linux MPRIS), Bluetooth AVRCP, and system file associations.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">✨</div>
-          <h2>9 Reactive Visualizers</h2>
+          <h2>Reactive Audio Visualizers</h2>
           <p>
-            Real-time audio reactive rendering powered by custom GLSL fragment shaders (Black Hole Bass, Procedural World) and hardware-accelerated 2D canvas spectrums.
+            Real-time audio-reactive rendering powered by custom GLSL fragment shaders (Audio Tunnel, Procedural World) and hardware-accelerated 2D canvas spectrums with synced acoustic timelines.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">🎤</div>
-          <h2>Synchronized LRC Lyrics</h2>
+          <h2>Lyrics Studio &amp; Synced LRC</h2>
           <p>
-            Integrated LRC parser with karaoke-style autoscroll, timing offsets, and automatic lyrics resolution via LRCLIB for tracks lacking embedded lyrics.
+            Integrated LRC parser with karaoke autoscroll, interactive timing sync editor, bulk fetch, and multi-source lyrics lookup (LRCLIB, NetEase, lyrics.ovh) for tracks without embedded lyrics.
           </p>
         </div>
 
         <div class="card">
           <div class="card-icon">☁️</div>
-          <h2>Google Drive Sync</h2>
+          <h2>Google Drive Sync &amp; Last.fm</h2>
           <p>
-            Bi-directional synchronization of playlists, favorites, play counts, and recently played history across all your personal devices using Google Drive App Data.
+            Bi-directional synchronization of playlists, favorites, play counts, lyrics, and portable settings via Google Drive App Data, portable <code>.epbak</code> backups, and optional Last.fm scrobbling.
           </p>
         </div>
 
         <div class="card">
-          <div class="card-icon">🔒</div>
-          <h2>Privacy First Design</h2>
+          <div class="card-icon">🏷️</div>
+          <h2>Metadata Editor &amp; Privacy</h2>
           <p>
-            No user tracking, no advertisements, and no analytics SDKs. Your local audio files and metadata remain strictly on your own hardware and private cloud.
+            Edit ID3/Vorbis tags directly with optional MusicBrainz, Discogs, and AcoustID lookup. Zero tracking, zero ads, and zero analytics SDKs across every platform.
           </p>
         </div>
 
@@ -385,7 +385,7 @@
           <div class="card-icon">⌚</div>
           <h2>Wear OS Companion</h2>
           <p>
-            Standalone offline playback on your smartwatch, with local Bluetooth headphone routing and phone-to-watch synchronization.
+            Remote control for your phone plus standalone offline playback on your smartwatch, with Bluetooth headphone routing and phone-to-watch playlist transfer via Data Layer.
           </p>
         </div>
       </section>

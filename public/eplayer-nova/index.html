@@ -3,304 +3,736 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EPlayer Nova - Modern Cross-Platform Music Player</title>
-    <meta name="description" content="EPlayer Nova is an open-source, modern cross-platform music player for Android, Windows, and Linux featuring advanced audio visualizers and Google Drive cloud synchronization.">
-    <meta name="robots" content="noindex, follow">
+    <title>EPlayer Nova — Local-First Cross-Platform Music Player</title>
+    <meta name="description" content="EPlayer Nova is an open-source, local-first cross-platform music player for Windows, Android, Wear OS, Linux, and Web featuring 3D audio visualizers, Lyrics Studio, metadata editing, and Google Drive sync.">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://haritzmedina.com/eplayer-nova/">
     <link rel="icon" type="image/png" href="./icon.png">
+    <meta property="og:title" content="EPlayer Nova — Local-First Music Player">
+    <meta property="og:description" content="3D audio visualizers, Lyrics Studio, ID3/Vorbis editor, and private Google Drive sync. Zero ads, zero tracking.">
+    <meta property="og:image" content="https://haritzmedina.com/eplayer-nova/screenshots/04_visualizer_cyberpunk.jpg">
+    <meta property="og:url" content="https://haritzmedina.com/eplayer-nova/">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
       :root {
-        --bg-color: #0f1115;
-        --card-bg: #181b22;
-        --card-border: #262a34;
-        --text-primary: #f0f3f8;
-        --text-secondary: #9da7b8;
-        --accent: #6ea8fe;
-        --accent-hover: #8bb9fe;
-        --accent-glow: rgba(110, 168, 254, 0.15);
-        --badge-bg: rgba(110, 168, 254, 0.12);
-        --badge-border: rgba(110, 168, 254, 0.3);
+        --bg: #070810;
+        --bg-elevated: #0e101c;
+        --surface: rgba(20, 23, 38, 0.72);
+        --surface-strong: rgba(24, 28, 46, 0.92);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(0, 229, 195, 0.4);
+        --text: #f3f6fc;
+        --text-muted: #9aa6be;
+        --cyan: #00e5c3;
+        --pink: #ff2a85;
+        --blue: #5ea2ff;
+        --violet: #9b6bff;
+        --radius-lg: 20px;
+        --radius-md: 14px;
       }
+
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-primary);
+        background-color: var(--bg);
+        color: var(--text);
         line-height: 1.6;
         min-height: 100vh;
-        display: flex;
-        flex-direction: column;
+        overflow-x: hidden;
+        position: relative;
       }
+
+      /* Ambient aurora background */
+      .bg-aurora {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(60rem 36rem at 12% -5%, rgba(255, 42, 133, 0.16), transparent 60%),
+          radial-gradient(52rem 34rem at 88% 8%, rgba(0, 229, 195, 0.14), transparent 58%),
+          radial-gradient(48rem 34rem at 50% 60%, rgba(94, 162, 255, 0.09), transparent 65%);
+      }
+
+      /* Navbar */
       header {
-        border-bottom: 1px solid var(--card-border);
-        background: rgba(15, 17, 21, 0.85);
-        backdrop-filter: blur(12px);
         position: sticky;
         top: 0;
         z-index: 100;
+        border-bottom: 1px solid var(--border);
+        background: rgba(7, 8, 16, 0.78);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
       }
+
       .nav-container {
-        max-width: 1080px;
+        max-width: 1160px;
         margin: 0 auto;
-        padding: 1rem 1.5rem;
+        padding: 0.9rem 1.5rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 1rem;
       }
+
       .brand {
-        display: flex;
+        display: inline-flex;
         align-items: center;
-        gap: 0.75rem;
+        gap: 0.7rem;
         text-decoration: none;
-        color: var(--text-primary);
+        color: var(--text);
+        font-family: 'Space Grotesk', sans-serif;
         font-weight: 700;
-        font-size: 1.25rem;
+        font-size: 1.2rem;
+        letter-spacing: -0.02em;
       }
+
       .brand img {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        box-shadow: 0 0 18px rgba(0, 229, 195, 0.25);
       }
+
       .nav-links {
         display: flex;
-        gap: 1.25rem;
+        gap: 1.4rem;
         align-items: center;
       }
+
       .nav-link {
-        color: var(--text-secondary);
+        color: var(--text-muted);
         text-decoration: none;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         font-weight: 500;
         transition: color 0.2s;
       }
+
       .nav-link:hover {
-        color: var(--accent);
+        color: var(--text);
       }
-      .nav-btn {
-        background: var(--accent);
-        color: #0b111e;
-        padding: 0.5rem 1rem;
-        border-radius: 6px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9rem;
-        transition: background-color 0.2s, transform 0.1s;
-      }
-      .nav-btn:hover {
-        background: var(--accent-hover);
-        transform: translateY(-1px);
-      }
-      main {
-        flex: 1;
-        max-width: 1080px;
-        margin: 0 auto;
-        padding: 3rem 1.5rem;
-        width: 100%;
-      }
-      .hero {
-        text-align: center;
-        padding: 2.5rem 1rem 4rem;
-      }
-      .hero-badge {
+
+      .nav-cta {
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
-        background: var(--badge-bg);
-        border: 1px solid var(--badge-border);
-        color: var(--accent);
-        padding: 0.35rem 0.85rem;
-        border-radius: 9999px;
-        font-size: 0.85rem;
+        background: linear-gradient(135deg, var(--cyan), var(--blue));
+        color: #050911;
+        padding: 0.52rem 1.05rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.88rem;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .nav-cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 22px rgba(0, 229, 195, 0.3);
+      }
+
+      main {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 3.5rem 1.5rem 5rem;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        max-width: 860px;
+        margin: 0 auto 3.5rem;
+      }
+
+      .hero-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding: 0.38rem 0.95rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        color: var(--cyan);
+        font-size: 0.84rem;
         font-weight: 600;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.6rem;
       }
-      .hero-icon {
-        width: 100px;
-        height: 100px;
-        border-radius: 22px;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
+
+      .hero-pill .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 10px var(--cyan);
       }
+
       h1 {
-        font-size: 2.75rem;
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        margin-bottom: 1rem;
-        background: linear-gradient(135deg, #ffffff 30%, #a5c7fe 100%);
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(2.4rem, 5.5vw, 4.1rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+        margin-bottom: 1.25rem;
+        background: linear-gradient(135deg, #ffffff 25%, #b6d4ff 65%, #7bfae3 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
       }
+
       .hero-subtitle {
-        font-size: 1.25rem;
-        color: var(--text-secondary);
+        font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+        color: var(--text-muted);
         max-width: 680px;
-        margin: 0 auto 2rem;
+        margin: 0 auto 2.25rem;
       }
-      .hero-meta {
+
+      .hero-actions {
         display: flex;
         justify-content: center;
-        gap: 1.5rem;
+        align-items: center;
+        gap: 0.9rem;
         flex-wrap: wrap;
-        margin-bottom: 2.5rem;
-        color: var(--text-secondary);
-        font-size: 0.95rem;
+        margin-bottom: 1.75rem;
       }
-      .hero-meta span {
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        padding: 0.88rem 1.55rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.98rem;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .btn-store {
+        background: linear-gradient(135deg, #00e5c3 0%, #3b9eff 100%);
+        color: #050911;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(0, 229, 195, 0.22);
+      }
+
+      .btn-store:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 36px rgba(0, 229, 195, 0.34);
+      }
+
+      .btn-ghost {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        backdrop-filter: blur(10px);
+      }
+
+      .btn-ghost:hover {
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-1px);
+      }
+
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.6rem;
+        color: var(--text-muted);
+        font-size: 0.88rem;
+      }
+
+      .hero-stats span {
         display: inline-flex;
         align-items: center;
         gap: 0.4rem;
       }
-      .hero-actions {
+
+      .hero-stats strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Interactive Screenshot Showcase */
+      .showcase-section {
+        margin: 0 auto 5.5rem;
+      }
+
+      .showcase-tabs {
         display: flex;
         justify-content: center;
-        gap: 1rem;
         flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-bottom: 1.25rem;
       }
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 8px;
-        text-decoration: none;
+
+      .tab-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        padding: 0.58rem 1.05rem;
+        border-radius: 999px;
+        font-family: inherit;
+        font-size: 0.88rem;
         font-weight: 600;
-        font-size: 1rem;
+        cursor: pointer;
         transition: all 0.2s ease;
       }
-      .btn-primary {
-        background: var(--accent);
-        color: #0b111e;
+
+      .tab-btn:hover {
+        color: var(--text);
+        border-color: rgba(255, 255, 255, 0.2);
       }
-      .btn-primary:hover {
-        background: var(--accent-hover);
-        box-shadow: 0 4px 16px var(--accent-glow);
+
+      .tab-btn.active {
+        background: linear-gradient(135deg, rgba(0, 229, 195, 0.18), rgba(255, 42, 133, 0.18));
+        border-color: rgba(0, 229, 195, 0.55);
+        color: #ffffff;
+        box-shadow: 0 0 20px rgba(0, 229, 195, 0.14);
       }
-      .btn-secondary {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        color: var(--text-primary);
+
+      .window-frame {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-lg);
+        padding: 0.7rem;
+        box-shadow:
+          0 30px 90px rgba(0, 0, 0, 0.65),
+          0 0 60px rgba(255, 42, 133, 0.08),
+          0 0 60px rgba(0, 229, 195, 0.08);
       }
-      .btn-secondary:hover {
-        border-color: var(--accent);
-        color: var(--accent);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        gap: 1.5rem;
-        margin: 3rem 0;
-      }
-      .card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 12px;
-        padding: 1.75rem;
-        transition: transform 0.2s, border-color 0.2s;
-      }
-      .card:hover {
-        transform: translateY(-2px);
-        border-color: rgba(110, 168, 254, 0.4);
-      }
-      .card-icon {
-        font-size: 1.75rem;
-        margin-bottom: 1rem;
-        display: inline-block;
-      }
-      .card h2 {
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.75rem;
-        color: var(--text-primary);
-      }
-      .card p {
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-      }
-      .highlight-section {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 16px;
-        padding: 2.5rem;
-        margin: 3.5rem 0;
-      }
-      .highlight-section h2 {
-        font-size: 1.75rem;
-        margin-bottom: 1rem;
+
+      .window-chrome {
         display: flex;
         align-items: center;
-        gap: 0.75rem;
+        justify-content: space-between;
+        padding: 0.3rem 0.6rem 0.65rem;
+        font-size: 0.82rem;
+        color: var(--text-muted);
       }
-      .highlight-section p {
-        color: var(--text-secondary);
-        margin-bottom: 1.25rem;
-        font-size: 1rem;
+
+      .window-dots {
+        display: flex;
+        gap: 0.42rem;
       }
-      .highlight-list {
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 1rem;
-        margin-top: 1.5rem;
-      }
-      .highlight-list li {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid var(--card-border);
-        border-radius: 8px;
-        padding: 1rem;
-        color: var(--text-secondary);
-        font-size: 0.95rem;
-      }
-      .highlight-list li strong {
-        color: var(--text-primary);
+
+      .window-dots i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
         display: block;
-        margin-bottom: 0.25rem;
       }
+
+      .window-dots i:nth-child(1) { background: #ff5f57; }
+      .window-dots i:nth-child(2) { background: #febc2e; }
+      .window-dots i:nth-child(3) { background: #28c840; }
+
+      .stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 13px;
+        overflow: hidden;
+        background: #0b0914;
+        cursor: zoom-in;
+      }
+
+      .stage img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.012);
+        transition: opacity 0.35s ease, transform 0.45s ease;
+        pointer-events: none;
+      }
+
+      .stage img.active {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      .stage-caption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.85rem 0.5rem 0.2rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        flex-wrap: wrap;
+      }
+
+      .stage-caption strong {
+        color: var(--text);
+      }
+
+      .thumb-strip {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .thumb {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        cursor: pointer;
+        opacity: 0.58;
+        transition: all 0.2s ease;
+        background: #0b0914;
+        padding: 0;
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .thumb:hover {
+        opacity: 0.9;
+        transform: translateY(-2px);
+      }
+
+      .thumb.active {
+        opacity: 1;
+        border-color: var(--cyan);
+        box-shadow: 0 0 0 2px rgba(0, 229, 195, 0.25);
+      }
+
+      /* Section Headers */
+      .section-head {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 2.5rem;
+      }
+
+      .section-kicker {
+        color: var(--cyan);
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 0.6rem;
+      }
+
+      .section-head h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+        letter-spacing: -0.025em;
+        margin-bottom: 0.75rem;
+      }
+
+      .section-head p {
+        color: var(--text-muted);
+        font-size: 1.02rem;
+      }
+
+      /* Bento Grid */
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1.2rem;
+        margin-bottom: 5.5rem;
+      }
+
+      .bento-card {
+        grid-column: span 2;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.75rem;
+        backdrop-filter: blur(12px);
+        transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      }
+
+      .bento-card.wide {
+        grid-column: span 3;
+      }
+
+      .bento-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--border-hover);
+        background: var(--surface-strong);
+      }
+
+      .card-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        margin-bottom: 1.1rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+      }
+
+      .bento-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.22rem;
+        margin-bottom: 0.6rem;
+        color: var(--text);
+      }
+
+      .bento-card p {
+        color: var(--text-muted);
+        font-size: 0.94rem;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin-top: 1rem;
+      }
+
+      .chip {
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 0.24rem 0.6rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        color: #c9d5ea;
+      }
+
+      /* Platforms / Download */
+      .platforms-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.1rem;
+        margin-bottom: 5.5rem;
+      }
+
+      .platform-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1.6rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1.1rem;
+      }
+
+      .platform-card.featured {
+        border-color: rgba(0, 229, 195, 0.45);
+        background: linear-gradient(160deg, rgba(0, 229, 195, 0.1), rgba(20, 23, 38, 0.85) 55%);
+        box-shadow: 0 16px 40px rgba(0, 229, 195, 0.1);
+      }
+
+      .status-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        width: fit-content;
+      }
+
+      .status-live {
+        background: rgba(0, 229, 195, 0.16);
+        color: var(--cyan);
+        border: 1px solid rgba(0, 229, 195, 0.4);
+      }
+
+      .status-soon {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
+
+      .platform-card h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.25rem;
+        margin: 0.45rem 0 0.35rem;
+      }
+
+      .platform-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      /* Privacy & Google Drive Trust */
+      .trust-panel {
+        background: linear-gradient(135deg, rgba(20, 24, 42, 0.88), rgba(14, 16, 28, 0.92));
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 2.5rem;
+      }
+
+      .trust-panel h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.8rem;
+        margin-bottom: 0.8rem;
+      }
+
+      .trust-panel > p {
+        color: var(--text-muted);
+        max-width: 760px;
+        margin-bottom: 1.6rem;
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1rem;
+      }
+
+      .trust-item {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1.15rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .trust-item strong {
+        color: var(--text);
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 0.12rem 0.38rem;
+        border-radius: 5px;
+        font-size: 0.85em;
+        color: #d6e4ff;
+      }
+
+      /* Lightbox */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        background: rgba(4, 5, 10, 0.92);
+        backdrop-filter: blur(12px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 96vw;
+        max-height: 90vh;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 1.25rem;
+        right: 1.5rem;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: #fff;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 1.35rem;
+        cursor: pointer;
+      }
+
+      /* Footer */
       footer {
-        border-top: 1px solid var(--card-border);
-        background: var(--bg-color);
+        border-top: 1px solid var(--border);
         padding: 2.5rem 1.5rem;
-        margin-top: auto;
       }
+
       .footer-container {
-        max-width: 1080px;
+        max-width: 1160px;
         margin: 0 auto;
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
-        gap: 1.5rem;
+        gap: 1.25rem;
         font-size: 0.9rem;
-        color: var(--text-secondary);
+        color: var(--text-muted);
       }
+
       .footer-links {
         display: flex;
-        gap: 1.5rem;
+        flex-wrap: wrap;
+        gap: 1.4rem;
       }
+
       .footer-links a {
-        color: var(--text-secondary);
+        color: var(--text-muted);
         text-decoration: none;
         transition: color 0.2s;
       }
+
       .footer-links a:hover {
-        color: var(--accent);
+        color: var(--cyan);
       }
+
+      @media (max-width: 920px) {
+        .bento-card,
+        .bento-card.wide {
+          grid-column: span 3;
+        }
+        .nav-links .hide-sm {
+          display: none;
+        }
+      }
+
       @media (max-width: 640px) {
-        h1 { font-size: 2.1rem; }
-        .hero-subtitle { font-size: 1.05rem; }
-        .hero { padding: 1.5rem 0.5rem 2.5rem; }
-        .highlight-section { padding: 1.5rem; }
+        main {
+          padding: 2.2rem 1rem 4rem;
+        }
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .bento-card,
+        .bento-card.wide {
+          grid-column: span 1;
+        }
+        .thumb-strip {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .trust-panel {
+          padding: 1.5rem;
+        }
       }
     </style>
   </head>
   <body>
+    <div class="bg-aurora" aria-hidden="true"></div>
+
     <header>
       <div class="nav-container">
         <a href="./" class="brand">
@@ -308,127 +740,282 @@
           <span>EPlayer Nova</span>
         </a>
         <nav class="nav-links">
-          <a href="./privacy.html" class="nav-link">Privacy Policy</a>
-          <a href="https://haritzmedina.com/" class="nav-link">Developer</a>
-          <a href="./privacy.html" class="nav-btn">Privacy &amp; Terms</a>
+          <a href="#showcase" class="nav-link hide-sm">Showcase</a>
+          <a href="#features" class="nav-link hide-sm">Features</a>
+          <a href="#download" class="nav-link hide-sm">Download</a>
+          <a href="./privacy.html" class="nav-link">Privacy</a>
+          <a href="./terms.html" class="nav-link">Terms</a>
+          <a href="https://apps.microsoft.com/detail/9mv5tdlxszx7?hl=es-ES&gl=ES" class="nav-cta" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="1" width="9" height="9" rx="1"/>
+              <rect x="11" y="1" width="9" height="9" rx="1"/>
+              <rect x="1" y="11" width="9" height="9" rx="1"/>
+              <rect x="11" y="11" width="9" height="9" rx="1"/>
+            </svg>
+            Microsoft Store
+          </a>
         </nav>
       </div>
     </header>
 
     <main>
       <section class="hero">
-        <div class="hero-badge">Official Application Portal</div>
-        <div>
-          <img src="./icon.png" alt="EPlayer Nova Application Icon" class="hero-icon">
+        <div class="hero-pill">
+          <span class="dot"></span>
+          <span>Local-First &bull; Open Source (GPLv3) &bull; Zero Ads</span>
         </div>
-        <h1>EPlayer Nova</h1>
+        <h1>Your Music Library,<br>Reimagined in Real Time</h1>
         <p class="hero-subtitle">
-          A modern, high-performance, cross-platform audio player engineered with Flutter, GLSL shader visualizers, and secure Google Drive personal cloud synchronization.
+          A high-performance, privacy-first music player built with Flutter. Pair your local FLAC &amp; MP3 collection with 3D audio-reactive visualizers, Lyrics Studio, built-in tag editing, and optional Google Drive sync.
         </p>
-        <div class="hero-meta">
-          <span><strong>Developer:</strong> Haritz Medina</span>
-          <span>&bull;</span>
-          <span><strong>Platforms:</strong> Android, Windows, Linux, Wear OS</span>
-          <span>&bull;</span>
-          <span><strong>License:</strong> Open Source (GPLv3)</span>
-        </div>
         <div class="hero-actions">
-          <a href="./privacy.html" class="btn btn-primary">Read Privacy Policy</a>
-          <a href="https://github.com/haritzmedina/EPlayerNova" class="btn btn-secondary" target="_blank" rel="noopener">GitHub Repository</a>
-          <a href="https://haritzmedina.com/" class="btn btn-secondary">About Developer</a>
+          <a href="https://apps.microsoft.com/detail/9mv5tdlxszx7?hl=es-ES&gl=ES" class="btn btn-store" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 21 21" fill="currentColor" aria-hidden="true">
+              <rect x="1" y="1" width="9" height="9" rx="1"/>
+              <rect x="11" y="1" width="9" height="9" rx="1"/>
+              <rect x="1" y="11" width="9" height="9" rx="1"/>
+              <rect x="11" y="11" width="9" height="9" rx="1"/>
+            </svg>
+            Get it from Microsoft Store
+          </a>
+          <a href="https://github.com/haritzmedina/EPlayerNova" class="btn btn-ghost" target="_blank" rel="noopener">
+            View on GitHub
+          </a>
+        </div>
+        <div class="hero-stats">
+          <span><strong>9+ Formats</strong> FLAC, MP3, WAV, OPUS, M4A, OGG</span>
+          <span><strong>8 Visualizers</strong> GLSL &amp; 3D Voxel</span>
+          <span><strong>12 Languages</strong> &amp; 8 Material 3 Themes</span>
         </div>
       </section>
 
-      <section class="grid">
-        <div class="card">
-          <div class="card-icon">🎵</div>
-          <h2>Clean Audio Engine</h2>
-          <p>
-            Native audio playback with low latency, seamless gapless transition support, media session integration (Windows SMTC, Android MediaSession), and adaptive dynamic queues.
-          </p>
+      <section id="showcase" class="showcase-section" aria-label="Application Screenshots">
+        <div class="showcase-tabs" role="tablist">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-index="0">Library</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-index="1">Now Playing</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-index="2">Synced Lyrics</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-index="3">Cyberpunk City</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-index="4">Procedural World 3D</button>
         </div>
 
-        <div class="card">
-          <div class="card-icon">✨</div>
-          <h2>9 Reactive Visualizers</h2>
-          <p>
-            Real-time audio reactive rendering powered by custom GLSL fragment shaders (Black Hole Bass, Procedural World) and hardware-accelerated 2D canvas spectrums.
-          </p>
+        <div class="window-frame">
+          <div class="window-chrome">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span id="window-title">EPlayer Nova — Library</span>
+            <span>Click image to zoom</span>
+          </div>
+          <div class="stage" id="stage" title="Click to open fullscreen preview">
+            <img src="./screenshots/01_library.jpg" alt="EPlayer Nova Library view with thousands of local tracks and instant search" class="active" data-title="EPlayer Nova — Library" data-desc="Fast paginated local library with instant search, smart suggestions, and album art caching.">
+            <img src="./screenshots/02_now_playing.jpg" alt="EPlayer Nova Now Playing screen with album cover art and playback controls" data-title="EPlayer Nova — Now Playing" data-desc="Distraction-free Now Playing stage with dynamic queues, keyboard shortcuts, and native Windows SMTC.">
+            <img src="./screenshots/03_visualizer_lyrics.jpg" alt="EPlayer Nova Synced Lyrics karaoke visualizer" data-title="EPlayer Nova — Synced Lyrics Visualizer" data-desc="Karaoke-style synchronized LRC lyrics powered by Lyrics Studio with interactive timing editor and multi-source fetch.">
+            <img src="./screenshots/04_visualizer_cyberpunk.jpg" alt="EPlayer Nova Cyberpunk City 3D audio-reactive visualizer" data-title="EPlayer Nova — Cyberpunk City Visualizer" data-desc="Neon synthwave streetscape reacting to bass, beats, and frequency bands in real time.">
+            <img src="./screenshots/05_visualizer_minecraft.jpg" alt="EPlayer Nova Procedural World 3D voxel audio visualizer" data-title="EPlayer Nova — Procedural World 3D" data-desc="Real-time 3D voxel terrain generator with cubes, rivers, trees, and atmospheric lighting synced to your music.">
+          </div>
+          <div class="stage-caption">
+            <span><strong id="caption-title">Library</strong> — <span id="caption-desc">Fast paginated local library with instant search, smart suggestions, and album art caching.</span></span>
+            <span id="caption-counter">1 / 5</span>
+          </div>
         </div>
 
-        <div class="card">
-          <div class="card-icon">🎤</div>
-          <h2>Synchronized LRC Lyrics</h2>
-          <p>
-            Integrated LRC parser with karaoke-style autoscroll, timing offsets, and automatic lyrics resolution via LRCLIB for tracks lacking embedded lyrics.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">☁️</div>
-          <h2>Google Drive Sync</h2>
-          <p>
-            Bi-directional synchronization of playlists, favorites, play counts, and recently played history across all your personal devices using Google Drive App Data.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">🔒</div>
-          <h2>Privacy First Design</h2>
-          <p>
-            No user tracking, no advertisements, and no analytics SDKs. Your local audio files and metadata remain strictly on your own hardware and private cloud.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-icon">⌚</div>
-          <h2>Wear OS Companion</h2>
-          <p>
-            Standalone offline playback on your smartwatch, with local Bluetooth headphone routing and phone-to-watch synchronization.
-          </p>
+        <div class="thumb-strip">
+          <button class="thumb active" data-index="0" aria-label="Show Library screenshot"><img src="./screenshots/01_library.jpg" alt=""></button>
+          <button class="thumb" data-index="1" aria-label="Show Now Playing screenshot"><img src="./screenshots/02_now_playing.jpg" alt=""></button>
+          <button class="thumb" data-index="2" aria-label="Show Synced Lyrics screenshot"><img src="./screenshots/03_visualizer_lyrics.jpg" alt=""></button>
+          <button class="thumb" data-index="3" aria-label="Show Cyberpunk City screenshot"><img src="./screenshots/04_visualizer_cyberpunk.jpg" alt=""></button>
+          <button class="thumb" data-index="4" aria-label="Show Procedural World 3D screenshot"><img src="./screenshots/05_visualizer_minecraft.jpg" alt=""></button>
         </div>
       </section>
 
-      <section class="highlight-section">
-        <h2><span>☁️</span> Google Drive Cloud Synchronization</h2>
+      <section id="features">
+        <div class="section-head">
+          <div class="section-kicker">Built for Music Lovers</div>
+          <h2>Everything your local library deserves</h2>
+          <p>Engineered for speed on large collections without compromising visual polish or privacy.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card wide">
+            <div class="card-badge">✨</div>
+            <h3>8 Real-Time Audio Visualizers</h3>
+            <p>Switch on the fly between Procedural World 3D (voxel terrain), Cyberpunk City, Audio Surf 3D, Synced Lyrics, GLSL Audio Tunnel, Particle Pulse, and precision frequency spectrums driven by cached acoustic timelines.</p>
+            <div class="chip-row">
+              <span class="chip">Procedural World 3D</span>
+              <span class="chip">Cyberpunk City</span>
+              <span class="chip">Audio Surf 3D</span>
+              <span class="chip">GLSL Shaders</span>
+            </div>
+          </article>
+
+          <article class="bento-card wide">
+            <div class="card-badge">🎤</div>
+            <h3>Lyrics Studio &amp; Synced LRC</h3>
+            <p>Read karaoke-style synced lyrics, fine-tune line timestamps interactively, preview matches across sources, or bulk-download missing lyrics for your entire library with smart throttling.</p>
+            <div class="chip-row">
+              <span class="chip">LRCLIB</span>
+              <span class="chip">NetEase</span>
+              <span class="chip">lyrics.ovh</span>
+              <span class="chip">Timing Editor</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-badge">🎵</div>
+            <h3>Native Audio Engine</h3>
+            <p>Play MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA, and AIFF with Windows Explorer file associations, SMTC lock-screen controls, Android MediaSession, and Bluetooth AVRCP.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-badge">🏷️</div>
+            <h3>ID3 / Vorbis Tag Editor</h3>
+            <p>Fix titles, artists, albums, and metadata right inside the app, with optional online lookup powered by MusicBrainz, Discogs, and AcoustID fingerprinting.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-badge">☁️</div>
+            <h3>Drive Sync &amp; Last.fm</h3>
+            <p>Sync playlists, favorites, play counts, lyrics, and settings across devices via Google Drive App Data, export portable <code>.epbak</code> archives, and enable optional Last.fm scrobbling.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="download">
+        <div class="section-head">
+          <div class="section-kicker">Availability</div>
+          <h2>Available on Windows today, expanding everywhere</h2>
+          <p>Install the official Windows release now from the Microsoft Store. Android, Wear OS, and Linux store releases are in progress.</p>
+        </div>
+
+        <div class="platforms-grid">
+          <div class="platform-card featured">
+            <div>
+              <span class="status-tag status-live">Available Now</span>
+              <h3>Windows 10 / 11</h3>
+              <p>Official MSIX package on Microsoft Store with native SMTC, file associations, and automatic updates.</p>
+            </div>
+            <a href="https://apps.microsoft.com/detail/9mv5tdlxszx7?hl=es-ES&gl=ES" class="btn btn-store" target="_blank" rel="noopener">
+              Download on Microsoft Store
+            </a>
+          </div>
+
+          <div class="platform-card">
+            <div>
+              <span class="status-tag status-soon">Coming Soon</span>
+              <h3>Android &amp; Wear OS</h3>
+              <p>Currently completing Google Play testing. Includes native MediaSession, Bluetooth AVRCP, and standalone offline Wear OS playback.</p>
+            </div>
+            <span class="btn btn-ghost" style="opacity:0.65; cursor:default;">Google Play — Soon</span>
+          </div>
+
+          <div class="platform-card">
+            <div>
+              <span class="status-tag status-soon">Coming Soon</span>
+              <h3>Linux Desktop</h3>
+              <p>Native GTK build with MPRIS media controls, hardware keys, and Snap packaging in preparation.</p>
+            </div>
+            <a href="https://github.com/haritzmedina/EPlayerNova" class="btn btn-ghost" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="trust-panel">
+        <h2>Privacy-First &amp; Google Drive Transparency</h2>
         <p>
-          EPlayer Nova provides optional personal cloud backup and multi-device synchronization powered by Google Drive. When enabled by the user, the app synchronizes your musical organization across Android and desktop devices.
+          EPlayer Nova is engineered so your music files and listening history stay under your control. There are no ads, no analytics SDKs, and no developer-owned cloud servers.
         </p>
-        <p>
-          Your privacy is our foremost priority. Here is how EPlayer Nova uses Google Drive:
-        </p>
-        <ul class="highlight-list">
-          <li>
+        <div class="trust-grid">
+          <div class="trust-item">
             <strong>Isolated App Data Storage</strong>
-            Sync files are stored exclusively in your Google Drive Application Data folder (<code>spaces=appDataFolder</code>), hidden from third parties and not mixed with your documents.
-          </li>
-          <li>
+            Optional Google Drive sync stores delta files exclusively in your private Application Data folder (<code>spaces=appDataFolder</code>), hidden from other apps.
+          </div>
+          <div class="trust-item">
             <strong>Strict Scope Boundaries</strong>
-            The app only requests <code>drive.appdata</code> and <code>drive.file</code>. It cannot view, modify, or access any other files in your Google Drive.
-          </li>
-          <li>
-            <strong>No Data Sharing</strong>
-            Your metadata is never sent to any developer-owned or third-party servers. Data flows strictly between your device and Google's official Drive API.
-          </li>
-          <li>
-            <strong>User Controlled</strong>
-            You can disconnect Google Drive and revoke permissions at any moment directly from the application settings or your Google Account security page.
-          </li>
-        </ul>
+            Requests only <code>drive.appdata</code> and <code>drive.file</code>. EPlayer Nova cannot view, scan, or modify any of your personal Google Drive documents or photos.
+          </div>
+          <div class="trust-item">
+            <strong>Audio Stays Local</strong>
+            Your MP3/FLAC files are never uploaded. Only portable metadata, playlists, lyrics, and compressed visualizer timelines sync when enabled.
+          </div>
+          <div class="trust-item">
+            <strong>Full Control</strong>
+            Disconnect Google Drive or Last.fm anytime in Settings, or revoke access directly in your Google Account security settings.
+          </div>
+        </div>
       </section>
     </main>
 
     <footer>
       <div class="footer-container">
         <div>
-          &copy; 2026 <strong>EPlayer Nova</strong> &bull; Developed by <a href="https://haritzmedina.com/" style="color:var(--text-primary); text-decoration:none;">Haritz Medina</a>
+          &copy; 2026 <strong>EPlayer Nova</strong> &bull; Developed by <a href="https://haritzmedina.com/" style="color:var(--text); text-decoration:none;">Haritz Medina (hmsoft)</a>
         </div>
         <div class="footer-links">
+          <a href="https://apps.microsoft.com/detail/9mv5tdlxszx7?hl=es-ES&gl=ES" target="_blank" rel="noopener">Microsoft Store</a>
           <a href="./privacy.html">Privacy Policy</a>
-          <a href="https://github.com/haritzmedina/EPlayerNova" target="_blank" rel="noopener">Source Code</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="https://github.com/haritzmedina/EPlayerNova" target="_blank" rel="noopener">GitHub</a>
           <a href="mailto:haritzmedina@gmail.com">Contact</a>
         </div>
       </div>
     </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <button class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="Full size screenshot preview">
+    </div>
+
+    <script>
+      (function () {
+        const slides = Array.from(document.querySelectorAll('#stage img'));
+        const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+        const thumbs = Array.from(document.querySelectorAll('.thumb'));
+        const windowTitle = document.getElementById('window-title');
+        const captionTitle = document.getElementById('caption-title');
+        const captionDesc = document.getElementById('caption-desc');
+        const captionCounter = document.getElementById('caption-counter');
+        const stage = document.getElementById('stage');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        let current = 0;
+
+        function selectSlide(idx) {
+          current = (idx + slides.length) % slides.length;
+          slides.forEach((img, i) => img.classList.toggle('active', i === current));
+          tabs.forEach((btn, i) => {
+            btn.classList.toggle('active', i === current);
+            btn.setAttribute('aria-selected', i === current ? 'true' : 'false');
+          });
+          thumbs.forEach((btn, i) => btn.classList.toggle('active', i === current));
+          const activeImg = slides[current];
+          windowTitle.textContent = activeImg.dataset.title;
+          captionTitle.textContent = tabs[current].textContent;
+          captionDesc.textContent = activeImg.dataset.desc;
+          captionCounter.textContent = (current + 1) + ' / ' + slides.length;
+        }
+
+        tabs.forEach((btn) => btn.addEventListener('click', () => selectSlide(Number(btn.dataset.index))));
+        thumbs.forEach((btn) => btn.addEventListener('click', () => selectSlide(Number(btn.dataset.index))));
+
+        stage.addEventListener('click', () => {
+          lightboxImg.src = slides[current].src;
+          lightboxImg.alt = slides[current].alt;
+          lightbox.classList.add('open');
+        });
+
+        function closeLightbox() {
+          lightbox.classList.remove('open');
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowRight') selectSlide(current + 1);
+          if (e.key === 'ArrowLeft') selectSlide(current - 1);
+        });
+      })();
+    </script>
   </body>
 </html>

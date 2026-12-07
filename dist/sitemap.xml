@@ -6,23 +6,13 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://haritzmedina.com/#aboutme</loc>
+    <loc>https://haritzmedina.com/eplayer-nova/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://haritzmedina.com/#projects</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://haritzmedina.com/#contributions</loc>
+    <loc>https://haritzmedina.com/simple-btc/</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://haritzmedina.com/#cookies</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>

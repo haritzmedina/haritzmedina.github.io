@@ -23,14 +23,16 @@ export class Model {
     this.loadingTimeoutMs = 5000
   }
 
-  getPageURI(pageName) {
-    let language = this.getUserLanguage()
-    if (!language) {
-      language = this.getUserDefaultLanguage()
-      if (!language) {
-        language = 'en_GB'
-      }
+  getEffectiveLanguage() {
+    const saved = this.getUserLanguage()
+    if (saved && this.languages[saved]) {
+      return saved
     }
+    return this.getUserDefaultLanguage() || 'en_GB'
+  }
+
+  getPageURI(pageName) {
+    const language = this.getEffectiveLanguage()
     return `/${this.folder}/${language}/${this.pages[pageName]}`
   }
 
@@ -74,7 +76,8 @@ export class Model {
   setUserLanguage(language) {
     const date = new Date()
     date.setTime(date.getTime() + 365 * 24 * 60 * 60 * 1000)
-    document.cookie = `lang=${language}; expires=${date.toUTCString()}; path=/; SameSite=Strict`
+    const secureFlag = window.location.protocol === 'https:' ? '; Secure' : ''
+    document.cookie = `lang=${language}; expires=${date.toUTCString()}; path=/; SameSite=Strict${secureFlag}`
   }
 
   getUserLanguage() {
@@ -90,8 +93,9 @@ export class Model {
   }
 
   getUserDefaultLanguage() {
-    return Object.values(this.languages).find((lang) => {
-      return lang.includes(window.navigator.language.split('-')[0])
-    })
+    const browserLang = (window.navigator.language || 'en').split('-')[0]
+    return Object.values(this.languages).find((lang) =>
+      lang.startsWith(`${browserLang}_`)
+    )
   }
 }

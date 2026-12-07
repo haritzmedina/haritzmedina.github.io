@@ -2,12 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+    >
     <meta name="description" content="Haritz Medina is a software engineer and researcher focused on web development, distributed systems, and web annotation.">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://haritzmedina.com/">
-    <link rel="alternate" href="https://haritzmedina.com/" hreflang="en-GB">
-    <link rel="alternate" href="https://haritzmedina.com/#aboutme" hreflang="es-ES">
-    <link rel="alternate" href="https://haritzmedina.com/#aboutme" hreflang="eu-ES">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Haritz Medina">
     <meta property="og:title" content="Haritz Medina | Software Engineer & Researcher">
@@ -23,7 +24,7 @@
     <meta name="theme-color" content="#0f1115">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Haritz Medina - Personal Website</title>
-    
+
     <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,25 +38,10 @@
       #main-container:empty::before{content:"";width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.15);border-top-color:#6ea8fe;animation:spin .8s linear infinite}
       @keyframes spin{to{transform:rotate(360deg)}}
     </style>
-    
-    <!-- Google Tag Manager -->
-    <script>
-      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-WCM3RKD');
-    </script>
-    <script type="module" crossorigin src="/assets/index-B05lQ9xI.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Dy0WVi16.css">
+    <script type="module" crossorigin src="/assets/index-CTMBv8x7.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DsGuMUY9.css">
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WCM3RKD"
-        height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark" aria-label="Main navigation">
       <div class="container-fluid">
         <a id="home" class="navbar-brand barItem" href="#home" aria-label="Go to home">Haritz Medina</a>
@@ -92,12 +78,15 @@
 
     <!-- Footer -->
     <footer class="footer">
-      <div class="container"><span>GNU GPLv2 2026 — Crafted by Haritz Medina</span><span class="d-none d-sm-inline" aria-hidden="true">·</span><span>Source on <a class="websiteButton websiteSourceCodeButton" data-website="github" href="https://github.com/haritzmedina/HaritzMedinaWebPage" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"></a></span></div>
+      <div class="container">
+        <span id="footerCrafted">GNU GPLv2 2026 — Crafted by Haritz Medina</span>
+        <span class="d-none d-sm-inline" aria-hidden="true">·</span>
+        <span>
+          <span id="footerSourceLabel">Source on</span>
+          <a class="websiteButton websiteSourceCodeButton" data-website="github" href="https://github.com/haritzmedina/haritzmedina.github.io" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"></a>
+        </span>
+      </div>
     </footer>
-
-    <!-- Cookie Consent -->
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.2/cookieconsent.min.css" />
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cookieconsent2/3.0.2/cookieconsent.min.js"></script>
 
     <script type="application/ld+json">
       {
@@ -115,7 +104,7 @@
         ]
       }
     </script>
-    
-    <!-- Main application script -->
+
+    <!-- Main application script -->
   </body>
 </html>

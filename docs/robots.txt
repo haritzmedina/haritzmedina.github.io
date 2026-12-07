@@ -1,6 +1,0 @@
-# robotstxt.org/
-
-User-agent: *
-Allow: /
-
-Sitemap: https://haritzmedina.com/sitemap.xml

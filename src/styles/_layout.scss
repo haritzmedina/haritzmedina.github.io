@@ -450,13 +450,89 @@ body {
   font-size: 0.94rem;
 }
 
-/* ── Helpers ── */
-.browserupgrade {
-  margin: 0.2em 0;
-  background: #ccc;
-  color: #000;
-  padding: 0.2em 0;
+/* ── Cookie Consent Banner (GDPR) ── */
+.cookie-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1050;
+  max-width: 780px;
+  margin: 0 auto;
+  background: rgba(18, 20, 26, 0.94);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 0.95rem 1.15rem;
+  color: var(--color-text);
+
+  &__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+  }
+
+  &__message {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    flex: 1 1 320px;
+  }
+
+  &__link {
+    margin-left: 0.4rem;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    &:hover {
+      color: var(--color-accent-hover);
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  &__btn {
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 0.42rem 0.9rem;
+    cursor: pointer;
+    transition:
+      background var(--duration-fast) ease,
+      border-color var(--duration-fast) ease,
+      color var(--duration-fast) ease;
+  }
+
+  &__reject {
+    background: transparent;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border-strong);
+    &:hover {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+  }
+
+  &__accept {
+    background: var(--color-accent);
+    color: #0b0d12;
+    border: 1px solid transparent;
+    &:hover {
+      background: var(--color-accent-hover);
+    }
+  }
 }
+
+/* ── Helpers ── */
 
 .langItem {
   cursor: pointer;

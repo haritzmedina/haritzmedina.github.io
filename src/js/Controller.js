@@ -1,10 +1,11 @@
 /**
  * Controller - Main application controller
- * Handles navigation and view management with active state & transitions
+ * Handles navigation, i18n and view management with active state & transitions
  */
 
 import { Model } from './Model.js'
 import { View } from './View.js'
+import { initCookieConsent, updateCookieConsentLang } from './cookieConsent.js'
 
 export class Controller {
   constructor() {
@@ -13,18 +14,22 @@ export class Controller {
   }
 
   initialize() {
-    // Initialize model and view
     this.view = new View()
     this.model = new Model({ view: this.view })
 
-    // Setup all event listeners
     this.setupEventListeners()
 
-    // Load initial page from URL hash
+    const lang = this.model.getEffectiveLanguage()
+    this.view.applyTranslations(lang)
+
     const selectedPage = this.getSelectedPageFromHash()
     this.setPageById(selectedPage)
     this.view.setActiveNav(selectedPage)
-    this.view.updateLanguageLabel()
+
+    initCookieConsent({
+      lang,
+      onOpenCookies: () => this.setPageById('cookies')
+    })
   }
 
   setupEventListeners() {
@@ -34,38 +39,23 @@ export class Controller {
         event.preventDefault()
         const id = event.currentTarget.id || event.target.id
         this.setPageById(id)
-        // Close mobile menu after navigation (bootstrap handles via data-bs-toggle, but ensure focus)
-        const toggler = document.querySelector('.navbar-toggler')
-        if (toggler && window.getComputedStyle(toggler).display !== 'none') {
-          const collapse = document.getElementById('navbarSupportedContent')
-          if (collapse && collapse.classList.contains('show')) {
-            // let bootstrap collapse do its thing; delay active update slightly if needed
-          }
-        }
       })
     })
 
-    // Language selector
+    // Language selector (updates dynamically without full page reload)
     document.querySelectorAll('a.langItem').forEach((elem) => {
       elem.addEventListener('click', (event) => {
         event.preventDefault()
         const lang = event.currentTarget.id || event.target.id
         if (this.model.languages[lang]) {
           this.model.setUserLanguage(lang)
-          window.location.reload()
+          this.view.applyTranslations(lang)
+          updateCookieConsentLang(lang)
+          const currentPage = this.getSelectedPageFromHash()
+          this.setPageById(currentPage)
         }
       })
     })
-
-    // Cookie consent more info button
-    const cookiesMoreInfoElement = document.querySelector('.cc_more_info')
-    if (cookiesMoreInfoElement instanceof HTMLElement) {
-      cookiesMoreInfoElement.addEventListener('click', (event) => {
-        event.preventDefault()
-        this.model.setPage(this.model.getPageURI('cookies'))
-        this.view.setActiveNav('cookies')
-      })
-    }
 
     // Handle browser back/forward buttons
     window.addEventListener('hashchange', () => {
@@ -74,12 +64,23 @@ export class Controller {
         const pageURI = this.model.getPageURI(selectedPage)
         this.model.setPage(pageURI)
         this.view.setActiveNav(selectedPage)
+        document.title = this.getTitleForPage(selectedPage)
       }
     })
 
     // Keyboard navigation: left/right between sections
     window.addEventListener('keydown', (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return
+      const tag = document.activeElement?.tagName
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        document.activeElement?.isContentEditable ||
+        document.querySelector('.dropdown-menu.show')
+      ) {
+        return
+      }
       const order = ['home', 'aboutme', 'projects', 'contributions']
       const current = this.getSelectedPageFromHash()
       const idx = order.indexOf(current)
@@ -95,14 +96,7 @@ export class Controller {
 
   getSelectedPageFromHash() {
     const hash = window.location.hash.substring(1)
-    const pages = {
-      home: 'home.html',
-      aboutme: 'aboutme.html',
-      projects: 'projects.html',
-      contributions: 'contributions.html',
-      cookies: 'cookies.html'
-    }
-    return hash && pages[hash] ? hash : 'home'
+    return hash && this.model.pages[hash] ? hash : 'home'
   }
 
   async setPageById(id) {
@@ -119,7 +113,6 @@ export class Controller {
       if (window.location.hash !== `#${id}`) {
         window.location.hash = `#${id}`
       }
-      // Announce navigation for accessibility (optional)
       document.title = this.getTitleForPage(id)
     } catch (error) {
       console.error('Error loading page:', error)

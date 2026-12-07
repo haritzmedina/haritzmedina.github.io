@@ -288,6 +288,20 @@ test.describe('Performance', () => {
     // Check body has background image style
     const bodyStyle = await page.locator('body').getAttribute('style');
     expect(bodyStyle).toContain('background-image');
-    expect(bodyStyle).toMatch(/\/images\/(small|medium|big)\/bg\d+\.jpg/);
+    expect(bodyStyle).toMatch(/\/images\/(small|medium|big)\/bg\d+\.(webp|jpg)/);
+  });
+});
+
+test.describe('Cookie Consent (GDPR)', () => {
+  test('should show consent banner and hide on reject without loading GTM', async ({ page }) => {
+    await page.goto('/');
+    const banner = page.locator('.cookie-banner');
+    await expect(banner).toBeVisible();
+
+    await page.locator('.cookie-banner__reject').click();
+    await expect(banner).toBeHidden();
+
+    const gtmScripts = await page.locator('script[src*="googletagmanager.com"]').count();
+    expect(gtmScripts).toBe(0);
   });
 });

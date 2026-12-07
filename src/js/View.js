@@ -1,22 +1,50 @@
 /**
  * View - Presentation and UI management
- * Preserves random background per resolution + adds smooth transitions & accessibility
+ * Preserves random background per resolution + adds smooth transitions, i18n & accessibility
  */
+
+const UI_TRANSLATIONS = {
+  en_GB: {
+    htmlLang: 'en',
+    label: 'EN',
+    aboutme: 'About me',
+    projects: 'Projects',
+    contributions: 'Research',
+    footerCrafted: 'GNU GPLv2 2026 — Crafted by Haritz Medina',
+    footerSource: 'Source on'
+  },
+  es_ES: {
+    htmlLang: 'es',
+    label: 'ES',
+    aboutme: 'Sobre mí',
+    projects: 'Proyectos',
+    contributions: 'Investigación',
+    footerCrafted: 'GNU GPLv2 2026 — Creado por Haritz Medina',
+    footerSource: 'Código en'
+  },
+  eu_ES: {
+    htmlLang: 'eu',
+    label: 'EU',
+    aboutme: 'Niri buruz',
+    projects: 'Proiektuak',
+    contributions: 'Ikerketa',
+    footerCrafted: 'GNU GPLv2 2026 — Haritz Medinak egina',
+    footerSource: 'Kodea hemen'
+  }
+}
 
 export class View {
   constructor() {
+    this.resizeTimeout = null
     this.calculateBackgroundSize()
-    this.currentDir = window.location.pathname.substring(
-      0,
-      window.location.pathname.lastIndexOf('/')
-    )
-    // Prepare body for transitions
     document.body.classList.add('bg-transition')
     this.randomizeBackground()
-    this.updateLanguageLabel()
 
-    // Handle window resize for responsive backgrounds
-    window.addEventListener('resize', () => this.handleResize())
+    // Debounced resize handler for responsive backgrounds
+    window.addEventListener('resize', () => {
+      clearTimeout(this.resizeTimeout)
+      this.resizeTimeout = setTimeout(() => this.handleResize(), 200)
+    })
   }
 
   calculateBackgroundSize() {
@@ -48,31 +76,42 @@ export class View {
       View.backgrounds[Math.floor(Math.random() * View.backgrounds.length)]
     const backgroundUrl = `/images/${this.size}/${randomBackground}`
 
-    // Preload then apply to avoid flash
     const img = new window.Image()
     img.onload = () => {
       document.body.style.backgroundImage = `url('${backgroundUrl}')`
     }
     img.onerror = () => {
-      // fallback directly
       document.body.style.backgroundImage = `url('${backgroundUrl}')`
     }
     img.src = backgroundUrl
 
-    // Also set immediately as fallback for slow load (will be replaced smoothly)
     if (!document.body.style.backgroundImage) {
       document.body.style.backgroundImage = `url('${backgroundUrl}')`
     }
   }
 
-  updateLanguageLabel() {
-    const lang = this.getCookie('lang')
-    const labelMap = { es_ES: 'ES', en_GB: 'EN', eu_ES: 'EU' }
-    const el = document.getElementById('currentLanguageLabel')
-    if (el && lang && labelMap[lang]) {
-      el.textContent = labelMap[lang]
-    }
-    // highlight active in dropdown
+  applyTranslations(lang) {
+    const t = UI_TRANSLATIONS[lang] || UI_TRANSLATIONS.en_GB
+    document.documentElement.lang = t.htmlLang
+
+    const labelEl = document.getElementById('currentLanguageLabel')
+    if (labelEl) labelEl.textContent = t.label
+
+    const aboutEl = document.getElementById('aboutme')
+    if (aboutEl) aboutEl.textContent = t.aboutme
+
+    const projectsEl = document.getElementById('projects')
+    if (projectsEl) projectsEl.textContent = t.projects
+
+    const contribEl = document.getElementById('contributions')
+    if (contribEl) contribEl.textContent = t.contributions
+
+    const footerCrafted = document.getElementById('footerCrafted')
+    if (footerCrafted) footerCrafted.textContent = t.footerCrafted
+
+    const footerSource = document.getElementById('footerSourceLabel')
+    if (footerSource) footerSource.textContent = t.footerSource
+
     document.querySelectorAll('.langItem').forEach((a) => {
       a.classList.toggle('active', a.id === lang)
       if (a.id === lang) a.setAttribute('aria-current', 'true')
@@ -80,20 +119,9 @@ export class View {
     })
   }
 
-  getCookie(name) {
-    const nameEQ = `${name}=`
-    const ca = document.cookie.split(';')
-    for (let i = 0; i < ca.length; i++) {
-      const c = ca[i].trim()
-      if (c.indexOf(nameEQ) === 0) return c.substring(nameEQ.length)
-    }
-    return null
-  }
-
   showContent(htmlContent, htmlContainer) {
     const container = document.querySelector(`#${htmlContainer}`)
     if (container instanceof HTMLElement) {
-      // Accessible busy state + smooth transition
       container.setAttribute('aria-busy', 'true')
       container.classList.add('is-switching')
 
@@ -104,19 +132,16 @@ export class View {
         while (tempDiv.firstChild) {
           container.appendChild(tempDiv.firstChild)
         }
-        // Trigger reflow for animation
         void container.offsetWidth
         container.classList.remove('is-switching')
         container.setAttribute('aria-busy', 'false')
-        // Ensure focus management: focus first heading for screen readers
-        const heading = container.querySelector('h2')
+
+        const heading = container.querySelector('h2, h1')
         if (heading) {
           heading.setAttribute('tabindex', '-1')
-          // don't steal focus aggressively, just make it programmatically focusable
         }
       }
 
-      // Small delay for fade out perception (150ms), keeps simplicity
       if (container.innerHTML.trim() === '') {
         doSwap()
       } else {
@@ -137,4 +162,4 @@ export class View {
 }
 
 View.container = 'main-container'
-View.backgrounds = ['bg0.jpg', 'bg1.jpg', 'bg2.jpg', 'bg3.jpg', 'bg4.jpg']
+View.backgrounds = ['bg0.webp', 'bg1.webp', 'bg2.webp', 'bg3.webp', 'bg4.webp']

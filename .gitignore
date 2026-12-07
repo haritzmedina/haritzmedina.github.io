@@ -16,4 +16,5 @@ playwright/.cache/
 .DS_Store
 Thumbs.db
 
-.idea/sonarlint
+# IDE
+.idea/

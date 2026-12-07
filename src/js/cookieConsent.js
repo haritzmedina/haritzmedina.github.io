@@ -82,7 +82,7 @@ export function initCookieConsent({ lang = 'en_GB', onOpenCookies } = {}) {
 
   if (bannerEl) return
 
-  bannerEl = document.createElement('aside')
+  bannerEl = document.createElement('div')
   bannerEl.className = 'cookie-banner'
   bannerEl.setAttribute('role', 'dialog')
   bannerEl.setAttribute('aria-live', 'polite')

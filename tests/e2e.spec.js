@@ -189,11 +189,11 @@ test.describe('Language Selector', () => {
     expect(langCookie).toBeDefined();
     expect(langCookie?.value).toBe('es_ES');
     
-    // Expand mobile menu again after page reload if collapsed
+    // Expand mobile menu only if collapsed
     if (viewport && viewport.width < 992) {
-      const toggleButton = page.locator('button.navbar-toggler');
-      if (await toggleButton.isVisible()) {
-        await toggleButton.click();
+      const aboutLink = page.locator('a[href="#aboutme"]');
+      if (!(await aboutLink.isVisible())) {
+        await page.locator('button.navbar-toggler').click();
         await page.waitForTimeout(300);
       }
     }

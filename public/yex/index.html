@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+    >
+    <title>yex — El explorador de archivos nativo, ligero y ultrarrápido para Windows</title>
+    <meta
+      name="description"
+      content="yex es un explorador de archivos nativo para Windows 10/11 escrito en Rust y Win32: ultrarrápido, 0 % CPU en reposo, pestañas, vista dividida, SMB, papelera integrada, multiidioma y CLI JSON."
+    >
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#080b11">
+    <link rel="canonical" href="https://haritzmedina.com/yex/">
+    <link rel="icon" type="image/svg+xml" href="./yex.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="yex">
+    <meta property="og:title" content="yex — Explorador de archivos nativo para Windows">
+    <meta
+      property="og:description"
+      content="Nativo, ligero y ultrarrápido. Escrito en Rust y Win32 con pestañas, vista dividida, SMB, CLI JSON y 0 % CPU en reposo."
+    >
+    <meta property="og:url" content="https://haritzmedina.com/yex/">
+    <meta property="og:image" content="https://haritzmedina.com/yex/screenshots/01-dark-mode.png">
+    <meta property="og:image:width" content="1600">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Captura de yex en modo oscuro">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="yex — Explorador de archivos nativo para Windows">
+    <meta
+      name="twitter:description"
+      content="Nativo, ligero y ultrarrápido. Escrito en Rust y Win32 con pestañas, vista dividida, SMB, CLI JSON y 0 % CPU en reposo."
+    >
+    <meta name="twitter:image" content="https://haritzmedina.com/yex/screenshots/01-dark-mode.png">
+
+    <link rel="stylesheet" href="./styles.css">
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('yex-theme')
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="nav-container">
+        <div class="nav-left">
+          <a class="brand" href="#top" aria-label="yex, inicio">
+            <img src="./yex.svg" alt="" width="32" height="32">
+            <span>yex</span>
+          </a>
+          <a class="back-link" href="https://haritzmedina.com/">← Volver a Haritz Medina</a>
+        </div>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav id="primary-nav" class="nav-links" aria-label="Navegación principal">
+          <a href="#rendimiento">Rendimiento</a>
+          <a href="#funciones">Funciones</a>
+          <a href="#cli">CLI</a>
+          <a href="#instalacion">Instalación</a>
+          <a
+            href="https://github.com/haritzmedina/yex"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-github-link
+            >GitHub</a
+          >
+          <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar a modo claro">
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">Claro</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-logo-row">
+            <img class="hero-logo" src="./yex.svg" alt="Icono de yex" width="76" height="76">
+            <div>
+              <p class="eyebrow">Explorador de archivos para Windows</p>
+              <p class="version-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="versionBadge">v1.1.0</span>
+                <span aria-hidden="true">•</span>
+                <span>Windows 10/11 x64</span>
+                <span aria-hidden="true">•</span>
+                <span>Open Source MIT</span>
+              </p>
+            </div>
+          </div>
+
+          <h1 id="hero-title">El explorador de archivos nativo, ligero y ultrarrápido para Windows</h1>
+          <p class="hero-subtitle">
+            Escrito en <strong>Rust + Win32</strong> con <strong>0 % CPU en reposo</strong>,
+            pestañas, vista dividida, SMB, multiidioma y CLI JSON. Sin Electron, sin
+            telemetría y sin anuncios.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              id="downloadExe"
+              class="btn btn-primary"
+              href="https://github.com/haritzmedina/yex/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+              Descargar instalador .exe
+            </a>
+            <a
+              id="downloadPortable"
+              class="btn btn-secondary"
+              href="https://github.com/haritzmedina/yex/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Portable .zip
+            </a>
+            <a
+              class="btn btn-ghost"
+              href="https://github.com/haritzmedina/yex"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-github-link
+              >GitHub ↗</a
+            >
+          </div>
+
+          <div class="hero-meta">
+            <div class="winget-snippet">
+              <span class="prompt" aria-hidden="true">$</span>
+              <code class="js-winget-command">winget install hmsoft.yex</code>
+              <span class="winget-note" title="Paquete en revisión en microsoft/winget-pkgs">en revisión</span>
+              <button
+                class="copy-btn"
+                type="button"
+                data-copy-winget
+                aria-label="Copiar comando winget install hmsoft.yex"
+                >Copiar</button
+              >
+            </div>
+            <a class="more-link" href="#instalacion">Todas las formas de instalación ↓</a>
+          </div>
+        </div>
+
+        <div class="hero-showcase">
+          <div class="showcase-window">
+            <div class="showcase-toolbar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="showcase-tabs" role="tablist" aria-label="Capturas de yex">
+                <button
+                  class="tab-btn shot-tab"
+                  type="button"
+                  role="tab"
+                  id="shot-tab-dark"
+                  aria-selected="true"
+                  aria-controls="shot-dark"
+                  data-shot="dark"
+                >
+                  Modo Oscuro
+                </button>
+                <button
+                  class="tab-btn shot-tab"
+                  type="button"
+                  role="tab"
+                  id="shot-tab-light"
+                  aria-selected="false"
+                  aria-controls="shot-light"
+                  tabindex="-1"
+                  data-shot="light"
+                >
+                  Modo Claro
+                </button>
+                <button
+                  class="tab-btn shot-tab"
+                  type="button"
+                  role="tab"
+                  id="shot-tab-settings"
+                  aria-selected="false"
+                  aria-controls="shot-settings"
+                  tabindex="-1"
+                  data-shot="settings"
+                >
+                  Ajustes
+                </button>
+              </div>
+            </div>
+
+            <div class="stage" id="showcaseStage">
+              <picture class="showcase-slide active" id="shot-dark" role="tabpanel" aria-labelledby="shot-tab-dark" data-shot="dark">
+                <source srcset="./screenshots/01-dark-mode.webp" type="image/webp">
+                <img
+                  src="./screenshots/01-dark-mode.png"
+                  alt="yex en modo oscuro con pestañas, vista dividida y barra lateral"
+                  width="1600"
+                  height="900"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
+              <picture class="showcase-slide" id="shot-light" role="tabpanel" aria-labelledby="shot-tab-light" data-shot="light" hidden>
+                <source srcset="./screenshots/02-light-mode.webp" type="image/webp">
+                <img
+                  src="./screenshots/02-light-mode.png"
+                  alt="yex en modo claro con vista de archivos y barra lateral"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <picture class="showcase-slide" id="shot-settings" role="tabpanel" aria-labelledby="shot-tab-settings" data-shot="settings" hidden>
+                <source srcset="./screenshots/03-settings-or-properties.webp" type="image/webp">
+                <img
+                  src="./screenshots/03-settings-or-properties.png"
+                  alt="Panel de ajustes de yex con opciones de apariencia e integración"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+            </div>
+          </div>
+          <p class="showcase-caption" id="showcaseCaption">
+            Modo oscuro: pestañas conectadas, vista dividida y navegación instantánea.
+          </p>
+        </div>
+      </section>
+
+      <section id="rendimiento" class="section container" aria-labelledby="perf-title">
+        <div class="section-head">
+          <p class="eyebrow">Rendimiento real</p>
+          <h2 id="perf-title">Rápido de verdad, medido en Windows</h2>
+          <p>
+            Resultados de la auditoría de rendimiento de la Fase 17 en Windows 11 x64:
+            menos espera y cero procesos en segundo plano.
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <span class="metric-value">361 ms</span>
+            <h3>Arranque en frío</h3>
+            <p>Aplicación nativa lista para navegar en menos de medio segundo.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-value">0 % CPU</span>
+            <h3>Consumo en reposo</h3>
+            <p>0 % de CPU en reposo y 0 fugas de handles Win32.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-value">108 ms</span>
+            <h3>Búsqueda paralela</h3>
+            <p>Búsqueda recursiva en 5.000 archivos (5 niveles), 7,1× más rápida.</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-value">&lt; 2 ms</span>
+            <h3>Ordenación y filtrado</h3>
+            <p>Ordenación y filtrado instantáneo en carpetas de 10.500 elementos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="funciones" class="section container" aria-labelledby="features-title">
+        <div class="section-head">
+          <p class="eyebrow">Funciones clave</p>
+          <h2 id="features-title">Todo lo que esperas de un explorador moderno</h2>
+          <p>Diseñado para Windows 11, con integración nativa y sin dependencias pesadas.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+            </div>
+            <h3>Navegación moderna</h3>
+            <p>
+              Pestañas conectadas, vista dividida, breadcrumbs interactivos, filtrado
+              instantáneo por comodines (<code>*</code> y <code>?</code>) y accesos rápidos
+              fijados.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            </div>
+            <h3>Integración nativa con Windows 11</h3>
+            <p>
+              Menú contextual moderno (<strong>Abrir con yex</strong>), propiedades nativas
+              (<code>Alt+Enter</code>), progreso en la barra de tareas y Papelera de
+              reciclaje integrada.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>
+            </div>
+            <h3>Transferencias y red local (SMB)</h3>
+            <p>
+              Copia y movimiento en segundo plano con pausa y resolución de conflictos, y
+              conexión segura a carpetas de red SMB con <code>zeroize</code>.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            </div>
+            <h3>Multiidioma y privacidad</h3>
+            <p>
+              Disponible en 7 idiomas (Español, Inglés, Euskera, Francés, Alemán, Portugués
+              e Italiano). 100 % local, sin telemetría ni anuncios.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="cli" class="section container" aria-labelledby="cli-title">
+        <div class="cli-layout">
+          <div class="cli-copy">
+            <p class="eyebrow">CLI y automatización</p>
+            <h2 id="cli-title">Potencia de escritorio, lista para scripts e IA</h2>
+            <p>
+              El mismo ejecutable de yex ofrece una interfaz de línea de comandos con salida
+              JSON limpia y determinista. Ideal para automatizar tareas, encadenar con
+              PowerShell o integrar en agentes y herramientas de IA.
+            </p>
+            <ul class="cli-points">
+              <li>Listados y búsquedas recursivas en paralelo.</li>
+              <li>Metadatos de archivos y carpetas en JSON estructurado.</li>
+              <li>Sin servidores ni procesos residentes: solo ejecuta y obtén la salida.</li>
+            </ul>
+          </div>
+
+          <div class="terminal" role="group" aria-label="Ejemplos de comandos de yex CLI">
+            <div class="terminal-bar">
+              <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="terminal-title">yex — PowerShell</span>
+            </div>
+            <div class="terminal-body">
+              <div class="terminal-row">
+                <div class="terminal-main">
+                  <div class="terminal-line"><span class="prompt" aria-hidden="true">PS&gt;</span><code>yex .</code></div>
+                  <p class="terminal-desc">Abrir la carpeta actual en la interfaz gráfica.</p>
+                </div>
+                <button class="copy-btn terminal-copy" type="button" data-copy="yex ." aria-label="Copiar comando yex .">Copiar</button>
+              </div>
+              <div class="terminal-row">
+                <div class="terminal-main">
+                  <div class="terminal-line"><span class="prompt" aria-hidden="true">PS&gt;</span><code>yex ls . --json</code></div>
+                  <p class="terminal-desc">Listado estructurado de la carpeta actual.</p>
+                </div>
+                <button class="copy-btn terminal-copy" type="button" data-copy="yex ls . --json" aria-label="Copiar comando yex ls . --json">Copiar</button>
+              </div>
+              <div class="terminal-row">
+                <div class="terminal-main">
+                  <div class="terminal-line"><span class="prompt" aria-hidden="true">PS&gt;</span><code>yex search . "*.rs" --json</code></div>
+                  <p class="terminal-desc">Búsqueda recursiva paralela con resultados en JSON.</p>
+                </div>
+                <button class="copy-btn terminal-copy" type="button" data-copy='yex search . "*.rs" --json' aria-label="Copiar comando de búsqueda recursiva">Copiar</button>
+              </div>
+              <div class="terminal-row">
+                <div class="terminal-main">
+                  <div class="terminal-line"><span class="prompt" aria-hidden="true">PS&gt;</span><code>yex info archivo.mkv --json</code></div>
+                  <p class="terminal-desc">Metadatos del archivo en JSON.</p>
+                </div>
+                <button class="copy-btn terminal-copy" type="button" data-copy="yex info archivo.mkv --json" aria-label="Copiar comando yex info">Copiar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="instalacion" class="section container" aria-labelledby="install-title">
+        <div class="section-head">
+          <p class="eyebrow">Instalación y verificación</p>
+          <h2 id="install-title">Elige cómo instalar yex</h2>
+          <p>Windows 10/11 x64. Instalador por usuario, portable o gestor de paquetes.</p>
+        </div>
+
+        <div class="install-card">
+          <div class="install-tabs" role="tablist" aria-label="Métodos de instalación">
+            <button class="install-tab" type="button" role="tab" id="install-tab-exe" aria-selected="true" aria-controls="install-exe" data-install="exe">Instalador (.exe)</button>
+            <button class="install-tab" type="button" role="tab" id="install-tab-portable" aria-selected="false" aria-controls="install-portable" tabindex="-1" data-install="portable">Portable (.zip)</button>
+            <button class="install-tab" type="button" role="tab" id="install-tab-winget" aria-selected="false" aria-controls="install-winget" tabindex="-1" data-install="winget">Winget</button>
+            <button class="install-tab" type="button" role="tab" id="install-tab-store" aria-selected="false" aria-controls="install-store" tabindex="-1" data-install="store">Microsoft Store</button>
+          </div>
+
+          <div class="install-panel" id="install-exe" role="tabpanel" aria-labelledby="install-tab-exe" data-panel="exe">
+            <h3>Instalador para Windows 10/11 x64</h3>
+            <p>
+              Instala yex en tu perfil de usuario, crea los accesos directos y registra la
+              integración con el menú contextual de Windows 11.
+            </p>
+            <a
+              id="installExeLink"
+              class="btn btn-primary"
+              href="https://github.com/haritzmedina/yex/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Descargar yex-setup.exe</a
+            >
+          </div>
+
+          <div class="install-panel" id="install-portable" role="tabpanel" aria-labelledby="install-tab-portable" data-panel="portable" hidden>
+            <h3>Versión portable</h3>
+            <p>
+              Descomprime el archivo y ejecuta <code>yex.exe</code> directamente. No requiere
+              instalación y puedes llevarlo en una carpeta o unidad extraíble.
+            </p>
+            <a
+              id="installPortableLink"
+              class="btn btn-secondary"
+              href="https://github.com/haritzmedina/yex/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Descargar yex-portable.zip</a
+            >
+          </div>
+
+          <div class="install-panel" id="install-winget" role="tabpanel" aria-labelledby="install-tab-winget" data-panel="winget" hidden>
+            <h3>Instalar con Winget</h3>
+            <p>Desde una terminal de Windows con Winget disponible:</p>
+            <div class="winget-snippet">
+              <span class="prompt" aria-hidden="true">$</span>
+              <code class="js-winget-command">winget install hmsoft.yex</code>
+              <button class="copy-btn" type="button" data-copy-winget aria-label="Copiar comando winget install hmsoft.yex">Copiar</button>
+            </div>
+            <p class="hint">
+              El paquete <code>hmsoft.yex</code> está en revisión en
+              <code>microsoft/winget-pkgs</code>; el comando quedará disponible tras su
+              aprobación.
+            </p>
+          </div>
+
+          <div class="install-panel" id="install-store" role="tabpanel" aria-labelledby="install-tab-store" data-panel="store" hidden>
+            <h3>Microsoft Store</h3>
+            <p>
+              Instalación y actualizaciones gestionadas automáticamente por Microsoft Store.
+            </p>
+            <div id="storeAction"></div>
+          </div>
+
+          <div class="integrity-note">
+            <p>
+              Verifica siempre la integridad del archivo descargado con el manifiesto
+              <a
+                id="checksumsLink"
+                href="https://github.com/haritzmedina/yex/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                >SHA256SUMS.txt</a
+              >.
+            </p>
+            <code>certutil -hashfile yex-setup.exe SHA256</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year">2026</span> yex · Licencia MIT</span>
+        <nav class="footer-links" aria-label="Pie de página">
+          <a href="https://github.com/haritzmedina/yex" target="_blank" rel="noopener noreferrer" data-github-link>GitHub</a>
+          <a href="https://github.com/haritzmedina/yex/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-privacy-link>Política de privacidad</a>
+          <a href="https://haritzmedina.com/">← Volver a Haritz Medina</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="copyStatus" class="sr-only" aria-live="polite"></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

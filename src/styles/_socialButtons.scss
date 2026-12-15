@@ -97,6 +97,10 @@
   background-image: url('/images/icons/web.png');
   filter: none;
 }
+.websiteButton[data-website='store']:before {
+  background-image: url('/images/icons/store.svg');
+  filter: brightness(0) invert(1);
+}
 .websiteButton[data-website='slack']:before {
   background-image: url('/images/icons/slack.png');
   filter: none;
@@ -149,6 +153,10 @@
 .websiteButton[data-website='webpage']:hover {
   background: rgba(110, 168, 254, 0.22);
   border-color: rgba(110, 168, 254, 0.4);
+}
+.websiteButton[data-website='store']:hover {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(59, 130, 246, 0.45);
 }
 .websiteButton[data-website='pdf']:hover {
   background: rgba(220, 38, 38, 0.24);

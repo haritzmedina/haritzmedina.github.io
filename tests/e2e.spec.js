@@ -216,7 +216,8 @@ test.describe('Projects Page', () => {
     await expect(cards).not.toHaveCount(0);
     
     // Check specific projects
-    await expect(page.locator('.card-header').first()).toContainText(/hypothesis-api-client/i);
+    await expect(page.locator('.card-header').first()).toContainText(/^yex$/i);
+    await expect(page.locator('.card-header', { hasText: /hypothesis-api-client/i })).toHaveCount(1);
   });
 
   test('should have working external links', async ({ page }) => {

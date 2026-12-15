@@ -181,21 +181,6 @@ button {
   letter-spacing: -0.02em;
 }
 
-.back-link {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.back-link:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-  background: var(--surface);
-}
-
 .nav-links {
   display: flex;
   align-items: center;
@@ -1126,6 +1111,14 @@ button {
 
 .footer-links a:hover {
   color: var(--text);
+}
+
+.footer-links .footer-secondary-link {
+  color: var(--text-dim);
+}
+
+.footer-links .footer-secondary-link:hover {
+  color: var(--text-muted);
 }
 
 /* Responsive */

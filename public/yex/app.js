@@ -348,12 +348,90 @@ function initBentoSpotlight() {
   })
 }
 
+function createStoreIcon() {
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('fill', 'none')
+  svg.setAttribute('stroke', 'currentColor')
+  svg.setAttribute('stroke-width', '1.8')
+  svg.setAttribute('stroke-linecap', 'round')
+  svg.setAttribute('stroke-linejoin', 'round')
+  svg.setAttribute('aria-hidden', 'true')
+
+  const bag = document.createElementNS(ns, 'path')
+  bag.setAttribute('d', 'M5 8h14l-1 12H6L5 8z')
+  const handle = document.createElementNS(ns, 'path')
+  handle.setAttribute('d', 'M9 8V6a3 3 0 0 1 6 0v2')
+
+  const sq1 = document.createElementNS(ns, 'rect')
+  sq1.setAttribute('x', '9.2')
+  sq1.setAttribute('y', '11.4')
+  sq1.setAttribute('width', '2.3')
+  sq1.setAttribute('height', '2.3')
+  sq1.setAttribute('fill', 'currentColor')
+  sq1.setAttribute('stroke', 'none')
+
+  const sq2 = document.createElementNS(ns, 'rect')
+  sq2.setAttribute('x', '12.5')
+  sq2.setAttribute('y', '11.4')
+  sq2.setAttribute('width', '2.3')
+  sq2.setAttribute('height', '2.3')
+  sq2.setAttribute('fill', 'currentColor')
+  sq2.setAttribute('stroke', 'none')
+
+  const sq3 = document.createElementNS(ns, 'rect')
+  sq3.setAttribute('x', '9.2')
+  sq3.setAttribute('y', '14.7')
+  sq3.setAttribute('width', '2.3')
+  sq3.setAttribute('height', '2.3')
+  sq3.setAttribute('fill', 'currentColor')
+  sq3.setAttribute('stroke', 'none')
+
+  const sq4 = document.createElementNS(ns, 'rect')
+  sq4.setAttribute('x', '12.5')
+  sq4.setAttribute('y', '14.7')
+  sq4.setAttribute('width', '2.3')
+  sq4.setAttribute('height', '2.3')
+  sq4.setAttribute('fill', 'currentColor')
+  sq4.setAttribute('stroke', 'none')
+
+  svg.append(bag, handle, sq1, sq2, sq3, sq4)
+  return svg
+}
+
 function applyStoreState() {
+  const url = STORE_URL.trim()
+
+  const heroSlot = document.getElementById('heroStoreAction')
+  if (heroSlot) {
+    heroSlot.replaceChildren()
+    if (url) {
+      const link = document.createElement('a')
+      link.className = 'btn btn-ghost btn-lg'
+      link.href = url
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      link.append(createStoreIcon(), document.createTextNode('Microsoft Store'))
+      heroSlot.appendChild(link)
+    } else {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'btn btn-ghost btn-lg btn-store-pending'
+      btn.disabled = true
+      btn.title = 'Disponible próximamente en Microsoft Store'
+      const note = document.createElement('span')
+      note.className = 'btn-pill-note'
+      note.textContent = 'Pronto'
+      btn.append(createStoreIcon(), document.createTextNode('Microsoft Store'), note)
+      heroSlot.appendChild(btn)
+    }
+  }
+
   const container = document.getElementById('storeAction')
   if (!container) return
 
   container.replaceChildren()
-  const url = STORE_URL.trim()
 
   if (url) {
     const link = document.createElement('a')

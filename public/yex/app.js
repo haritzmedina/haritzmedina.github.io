@@ -14,18 +14,14 @@ const THEME_STORAGE_KEY = 'yex-theme'
 const RELEASE_LINKS = [
   ['downloadExe', 'yex-setup.exe'],
   ['installExeLink', 'yex-setup.exe'],
-  ['downloadPortable', 'yex-portable.zip'],
   ['installPortableLink', 'yex-portable.zip'],
   ['checksumsLink', 'SHA256SUMS.txt']
 ]
 
-const SHOWCASE_CAPTIONS = {
-  dark: 'Modo oscuro: pestañas conectadas, vista dividida y navegación instantánea.',
-  light: 'Modo claro: la misma interfaz nativa con alto contraste y tipografía legible.',
-  settings: 'Ajustes y propiedades de yex: tema, idioma e integraciones de Windows.'
-}
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-function initGithubLinks() {
+function initLinks() {
   document.querySelectorAll('[data-github-link]').forEach((link) => {
     link.href = `https://github.com/${GITHUB_REPO}`
   })
@@ -58,7 +54,7 @@ function initTheme() {
     }
     const themeColor = document.querySelector('meta[name="theme-color"]')
     if (themeColor) {
-      themeColor.content = isDark ? '#080b11' : '#f5f8fc'
+      themeColor.content = isDark ? '#05070c' : '#f6f8fc'
     }
   }
 
@@ -70,7 +66,7 @@ function initTheme() {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {
-      // Ignorar si el almacenamiento local no está disponible.
+      // Ignorar si localStorage no está disponible.
     }
   })
 }
@@ -104,64 +100,250 @@ function initMobileMenu() {
   })
 }
 
-function initShowcase() {
-  const tabs = Array.from(document.querySelectorAll('.shot-tab'))
-  const slides = Array.from(document.querySelectorAll('.showcase-slide'))
-  const caption = document.getElementById('showcaseCaption')
+function initScrollReveal() {
+  const items = Array.from(document.querySelectorAll('[data-reveal]'))
+  if (!items.length) return
 
-  function selectShot(key) {
-    tabs.forEach((tab) => {
-      const active = tab.dataset.shot === key
-      tab.setAttribute('aria-selected', String(active))
-      tab.tabIndex = active ? 0 : -1
-    })
-    slides.forEach((slide) => {
-      const active = slide.dataset.shot === key
-      slide.hidden = !active
-      slide.classList.toggle('active', active)
-    })
-    if (caption && SHOWCASE_CAPTIONS[key]) {
-      caption.textContent = SHOWCASE_CAPTIONS[key]
+  items.forEach((el) => {
+    const delay = Number(el.dataset.delay || 0)
+    if (delay > 0) {
+      el.style.setProperty('--reveal-delay', `${delay}ms`)
+    }
+  })
+
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-visible'))
+    return
+  }
+
+  const reveal = (el) => {
+    el.classList.add('is-visible')
+    observer.unobserve(el)
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          reveal(entry.target)
+        }
+      }
+    },
+    { threshold: 0.06, rootMargin: '0px 0px -30px 0px' }
+  )
+
+  items.forEach((el) => {
+    const rect = el.getBoundingClientRect()
+    if (rect.top < window.innerHeight * 0.96) {
+      el.classList.add('is-visible')
+    } else {
+      observer.observe(el)
+    }
+  })
+
+  // Fail-safe en scrolls rápidos hasta el final de la página.
+  let scrollCheckRaf = 0
+  const revealAboveFold = () => {
+    scrollCheckRaf = 0
+    const cutoff = window.innerHeight + 20
+    for (const el of items) {
+      if (!el.classList.contains('is-visible')) {
+        const rect = el.getBoundingClientRect()
+        if (rect.top <= cutoff) {
+          reveal(el)
+        }
+      }
     }
   }
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectShot(tab.dataset.shot))
-    tab.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-      event.preventDefault()
-      const delta = event.key === 'ArrowRight' ? 1 : -1
-      const next = tabs[(index + delta + tabs.length) % tabs.length]
-      next.focus()
-      selectShot(next.dataset.shot)
-    })
-  })
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollCheckRaf) {
+        scrollCheckRaf = window.requestAnimationFrame(revealAboveFold)
+      }
+    },
+    { passive: true }
+  )
 }
 
-function initInstallTabs() {
-  const tabs = Array.from(document.querySelectorAll('.install-tab'))
-  const panels = Array.from(document.querySelectorAll('.install-panel'))
+function initHeroPerspective() {
+  const stage = document.getElementById('heroStage')
+  if (!stage || prefersReducedMotion()) return
 
-  function selectInstall(key) {
-    tabs.forEach((tab) => {
-      const active = tab.dataset.install === key
-      tab.setAttribute('aria-selected', String(active))
-      tab.tabIndex = active ? 0 : -1
-    })
-    panels.forEach((panel) => {
-      panel.hidden = panel.dataset.panel !== key
-    })
+  let rafId = 0
+
+  const update = () => {
+    rafId = 0
+    const rect = stage.getBoundingClientRect()
+    const vh = window.innerHeight || 800
+    // Progreso de 0 (parte superior del stage cerca del centro-bajo) a 1 (alineado al leer).
+    const start = vh * 0.82
+    const end = vh * 0.24
+    const raw = (start - rect.top) / Math.max(1, start - end)
+    const progress = Math.min(1, Math.max(0, raw))
+    const rx = (1 - progress) * 6
+    const scale = 0.96 + progress * 0.04
+
+    stage.style.setProperty('--hero-rx', `${rx.toFixed(2)}deg`)
+    stage.style.setProperty('--hero-scale', scale.toFixed(4))
   }
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectInstall(tab.dataset.install))
-    tab.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+  const schedule = () => {
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(update)
+    }
+  }
+
+  update()
+  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('resize', schedule, { passive: true })
+}
+
+function initCounters() {
+  const row = document.getElementById('metricsRow')
+  if (!row) return
+
+  const counters = Array.from(row.querySelectorAll('.counter'))
+  if (!counters.length) return
+
+  const formatNumber = (val, decimals, suffix) => {
+    const fixed = decimals > 0 ? val.toFixed(decimals).replace('.', ',') : String(Math.round(val))
+    return `${fixed}${suffix}`
+  }
+
+  const runCounters = () => {
+    if (row.dataset.counted === '1') return
+    row.dataset.counted = '1'
+
+    if (prefersReducedMotion()) {
+      counters.forEach((el) => {
+        const target = Number(el.dataset.target || 0)
+        const decimals = Number(el.dataset.decimals || 0)
+        const suffix = el.dataset.suffix || ''
+        el.textContent = formatNumber(target, decimals, suffix)
+      })
+      return
+    }
+
+    const duration = 950
+    const startTime = performance.now()
+
+    const tick = (now) => {
+      const t = Math.min(1, (now - startTime) / duration)
+      const eased = 1 - Math.pow(1 - t, 3)
+
+      counters.forEach((el) => {
+        const from = Number(el.dataset.from ?? 0)
+        const target = Number(el.dataset.target ?? 0)
+        const decimals = Number(el.dataset.decimals ?? 0)
+        const suffix = el.dataset.suffix || ''
+        const value = from + (target - from) * eased
+        el.textContent = formatNumber(value, decimals, suffix)
+      })
+
+      if (t < 1) {
+        window.requestAnimationFrame(tick)
+      }
+    }
+
+    window.requestAnimationFrame(tick)
+  }
+
+  if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
+    runCounters()
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          runCounters()
+          observer.disconnect()
+          break
+        }
+      }
+    },
+    { threshold: 0.25 }
+  )
+
+  observer.observe(row)
+}
+
+function initComparator() {
+  const frame = document.getElementById('themeComparator')
+  const slider = document.getElementById('compareSlider')
+  if (!frame || !slider) return
+
+  let percent = 50
+  let dragging = false
+
+  const setPercent = (next) => {
+    percent = Math.min(95, Math.max(5, next))
+    frame.style.setProperty('--pos', `${percent.toFixed(2)}%`)
+    slider.setAttribute('aria-valuenow', String(Math.round(percent)))
+  }
+
+  const updateFromClientX = (clientX) => {
+    const rect = frame.getBoundingClientRect()
+    if (!rect.width) return
+    const next = ((clientX - rect.left) / rect.width) * 100
+    setPercent(next)
+  }
+
+  frame.addEventListener('pointerdown', (event) => {
+    dragging = true
+    frame.classList.add('is-dragging')
+    frame.setPointerCapture(event.pointerId)
+    updateFromClientX(event.clientX)
+  })
+
+  frame.addEventListener('pointermove', (event) => {
+    if (!dragging) return
+    updateFromClientX(event.clientX)
+  })
+
+  const endDrag = (event) => {
+    if (!dragging) return
+    dragging = false
+    frame.classList.remove('is-dragging')
+    if (frame.hasPointerCapture(event.pointerId)) {
+      frame.releasePointerCapture(event.pointerId)
+    }
+  }
+
+  frame.addEventListener('pointerup', endDrag)
+  frame.addEventListener('pointercancel', endDrag)
+
+  slider.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
       event.preventDefault()
-      const delta = event.key === 'ArrowRight' ? 1 : -1
-      const next = tabs[(index + delta + tabs.length) % tabs.length]
-      next.focus()
-      selectInstall(next.dataset.install)
+      setPercent(percent - 5)
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault()
+      setPercent(percent + 5)
+    } else if (event.key === 'Home') {
+      event.preventDefault()
+      setPercent(5)
+    } else if (event.key === 'End') {
+      event.preventDefault()
+      setPercent(95)
+    }
+  })
+
+  setPercent(50)
+}
+
+function initBentoSpotlight() {
+  const cards = document.querySelectorAll('.bento-card')
+  if (!cards.length || prefersReducedMotion()) return
+
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${event.clientX - rect.left}px`)
+      card.style.setProperty('--my', `${event.clientY - rect.top}px`)
     })
   })
 }
@@ -175,35 +357,19 @@ function applyStoreState() {
 
   if (url) {
     const link = document.createElement('a')
-    link.className = 'btn btn-primary'
+    link.className = 'quick-link'
     link.href = url
     link.target = '_blank'
     link.rel = 'noopener noreferrer'
-    link.textContent = 'Ver en Microsoft Store'
+    link.textContent = 'Microsoft Store'
     container.appendChild(link)
     return
   }
 
-  const wrap = document.createElement('div')
-  wrap.className = 'store-pending'
-
-  const pill = document.createElement('span')
-  pill.className = 'status-pill'
-  const dot = document.createElement('span')
-  dot.className = 'status-dot amber'
-  dot.setAttribute('aria-hidden', 'true')
-  const status = document.createElement('span')
-  status.textContent = 'En certificación / Próximamente'
-  pill.append(dot, status)
-
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'btn btn-disabled'
-  button.disabled = true
-  button.textContent = 'Microsoft Store — Próximamente'
-
-  wrap.append(pill, button)
-  container.appendChild(wrap)
+  const label = document.createElement('span')
+  label.className = 'store-muted'
+  label.textContent = 'Microsoft Store (próximamente)'
+  container.appendChild(label)
 }
 
 function initCopyButtons() {
@@ -211,7 +377,8 @@ function initCopyButtons() {
 
   document.querySelectorAll('.copy-btn').forEach((button) => {
     let resetTimer = null
-    const initialLabel = button.textContent
+    const stateEl = button.querySelector('.copy-state')
+    const initialLabel = stateEl ? stateEl.textContent : button.textContent
 
     button.addEventListener('click', async () => {
       const command = button.hasAttribute('data-copy-winget')
@@ -219,8 +386,14 @@ function initCopyButtons() {
         : (button.dataset.copy ?? '')
 
       const copied = await copyToClipboard(command)
-      button.textContent = copied ? 'Copiado ✓' : 'Error'
+      const feedback = copied ? 'Copiado ✓' : 'Error'
+      if (stateEl) {
+        stateEl.textContent = feedback
+      } else {
+        button.textContent = feedback
+      }
       button.classList.toggle('copied', copied)
+
       if (liveRegion) {
         liveRegion.textContent = copied
           ? 'Comando copiado al portapapeles.'
@@ -229,7 +402,11 @@ function initCopyButtons() {
 
       window.clearTimeout(resetTimer)
       resetTimer = window.setTimeout(() => {
-        button.textContent = initialLabel
+        if (stateEl) {
+          stateEl.textContent = initialLabel
+        } else {
+          button.textContent = initialLabel
+        }
         button.classList.remove('copied')
       }, 1600)
     })
@@ -297,7 +474,7 @@ function writeReleaseCache(release) {
       })
     )
   } catch {
-    // sessionStorage puede no estar disponible; se ignora sin afectar a la página.
+    // Ignorar si sessionStorage no está disponible.
   }
 }
 
@@ -362,17 +539,19 @@ async function loadLatestRelease() {
     writeReleaseCache(release)
     applyRelease(release)
   } catch {
-    // Fallback transparente: enlaces a la página de última release, sin errores visibles.
     applyRelease(null)
   }
 }
 
 function init() {
-  initGithubLinks()
+  initLinks()
   initTheme()
   initMobileMenu()
-  initShowcase()
-  initInstallTabs()
+  initScrollReveal()
+  initHeroPerspective()
+  initCounters()
+  initComparator()
+  initBentoSpotlight()
   applyStoreState()
   initCopyButtons()
 

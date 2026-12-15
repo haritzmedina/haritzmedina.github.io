@@ -197,7 +197,8 @@ button {
   color: var(--text);
 }
 
-.theme-toggle {
+.theme-toggle,
+.lang-select {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -207,11 +208,22 @@ button {
   background: var(--surface);
   color: var(--text);
   font-size: 0.84rem;
+  font-family: inherit;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
 }
 
-.theme-toggle:hover {
+.lang-select {
+  padding-right: 0.65rem;
+}
+
+.lang-select option {
+  background: var(--bg-elevated);
+  color: var(--text);
+}
+
+.theme-toggle:hover,
+.lang-select:hover {
   border-color: var(--border-strong);
   background: var(--surface-hover);
 }
@@ -1129,6 +1141,16 @@ button {
   color: var(--text-muted);
 }
 
+.footer-ai-note {
+  margin: 0.85rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  text-align: center;
+  opacity: 0.82;
+}
+
 /* Responsive */
 @media (max-width: 920px) {
   .metrics-row {
@@ -1176,7 +1198,8 @@ button {
   }
 
   .nav-links a,
-  .theme-toggle {
+  .theme-toggle,
+  .lang-select {
     padding: 0.65rem 0.75rem;
     border-radius: 10px;
     justify-content: flex-start;

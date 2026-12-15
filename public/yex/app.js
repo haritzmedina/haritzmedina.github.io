@@ -1,8 +1,7 @@
 // Configuración centralizada de enlaces y descargas de yex.
 const GITHUB_REPO = 'haritzmedina/yex'
 const WINGET_ID = 'hmsoft.yex'
-const STORE_URL =
-  'https://apps.microsoft.com/detail/9p3xm8bprh5q?hl=en-US&gl=ES'
+const STORE_URL = 'https://apps.microsoft.com/detail/9p3xm8bprh5q'
 const PRIVACY_URL =
   'https://github.com/haritzmedina/yex/blob/main/PRIVACY.md'
 
@@ -11,6 +10,7 @@ const API_LATEST_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/lat
 const RELEASE_CACHE_KEY = 'yex_latest_release_v1'
 const RELEASE_CACHE_TTL_MS = 30 * 60 * 1000
 const THEME_STORAGE_KEY = 'yex-theme'
+const LANG_STORAGE_KEY = 'yex-lang'
 
 const RELEASE_LINKS = [
   ['downloadExe', 'yex-setup.exe'],
@@ -19,8 +19,695 @@ const RELEASE_LINKS = [
   ['checksumsLink', 'SHA256SUMS.txt']
 ]
 
+const SUPPORTED_LANGS = ['es', 'en', 'eu', 'fr', 'de', 'pt', 'it']
+
+const TRANSLATIONS = {
+  es: {
+    decimal: ',',
+    pageTitle: 'yex — El explorador de Windows que no se cuelga',
+    pageDesc:
+      'yex es el explorador de archivos ligero y ultrarrápido para Windows 10 y 11. Abre al instante, consume 0 % de CPU y vuela incluso con miles de archivos.',
+    brandAria: 'yex, inicio',
+    navAria: 'Navegación principal',
+    langSelectAria: 'Idioma',
+    navSpeed: 'Velocidad',
+    navExperience: 'Experiencia',
+    navDownload: 'Descargar',
+    menuOpenAria: 'Abrir menú',
+    menuCloseAria: 'Cerrar menú',
+    themeToLight: 'Cambiar a modo claro',
+    themeToDark: 'Cambiar a modo oscuro',
+    themeLightLabel: 'Claro',
+    themeDarkLabel: 'Oscuro',
+    heroTitle: 'El explorador de Windows que no se cuelga.',
+    heroSubtitle:
+      'Abre al instante, consume 0 % de CPU y vuela incluso con miles de archivos.',
+    heroDownload: 'Descargar gratis',
+    copyWingetAria: 'Copiar comando winget install hmsoft.yex',
+    copyBtn: 'Copiar',
+    copiedBtn: 'Copiado ✓',
+    copyErrBtn: 'Error',
+    copySuccessLive: 'Comando copiado al portapapeles.',
+    copyErrLive: 'No se pudo copiar el comando.',
+    heroDarkAlt: 'Interfaz de yex en modo oscuro para Windows',
+    heroLightAlt: 'Interfaz de yex en modo claro para Windows',
+    speedTitle: 'Sin esperas. Sin ventiladores.',
+    metricStartup: 'Listo desde cero',
+    metricIdle: 'Cuando no lo usas',
+    metricSearch: 'Busca en 5.000 archivos',
+    speedBar1Label: 'Carpetas con 10.000+ archivos',
+    speedBar1Value: 'Respuesta instantánea',
+    speedBar2Label: 'Filtrado y búsqueda en tiempo real',
+    speedBar2Value: 'Sin congelaciones',
+    compareTitle: 'Diseñado para sentirse nativo en Windows 11.',
+    compareLightAlt: 'yex en modo claro',
+    compareSliderAria: 'Comparar modo oscuro y modo claro',
+    compareDark: 'Modo oscuro',
+    compareHint: 'Arrastra para comparar',
+    compareLight: 'Modo claro',
+    bentoTab1: 'Proyectos',
+    bentoTab3: 'Papelera',
+    bentoPaletteRow: 'Ctrl+K · Paleta rápida',
+    bentoBulkRow: 'F2 · Renombrado masivo',
+    bentoSyncRow: 'Fijados sincronizados',
+    bento1Title: 'Pestañas integradas, .zip y Ctrl+K',
+    bento1Desc:
+      'Pestañas en la barra de título, navegador .zip virtual, renombrado masivo (F2) y paleta rápida.',
+    menuOpen: 'Abrir',
+    menuOpenWith: 'Abrir con yex',
+    menuCopyPath: 'Copiar ruta',
+    menuProps: 'Propiedades',
+    bento2Title: 'Menú contextual nativo',
+    bento2Desc: 'Clic derecho → Abrir con yex. Integrado en Windows 11.',
+    bentoSmbSub: 'Red local SMB',
+    bentoTrashTitle: 'Papelera',
+    bentoTrashSub: 'Integrada y lista',
+    bento3Title: 'Carpetas de red y Papelera',
+    bento3Desc:
+      'Tus unidades SMB y la Papelera en la misma interfaz, sin bloqueos.',
+    pillLangs: '7 idiomas',
+    pillTelemetry: '0 telemetría',
+    pillOpenSource: 'Código abierto',
+    pillCli: 'También con CLI',
+    bento4Title: 'Ligero y 100 % privado',
+    bento4Desc:
+      '~6 MB, código abierto, auto-refresco por eventos, 7 idiomas y cero telemetría.',
+    ctaTitle: 'Cambia de explorador en 10 segundos.',
+    ctaDownload: 'Descargar yex (.exe)',
+    storeSoonPill: 'Pronto',
+    storeSoonTitle: 'Disponible próximamente en Microsoft Store',
+    storeSoonText: 'Microsoft Store (próximamente)',
+    footerNavAria: 'Pie de página',
+    footerPrivacy: 'Privacidad',
+    footerProjects: 'Otros proyectos del desarrollador',
+    footerAiNote: 'Traducciones realizadas con IA.'
+  },
+  en: {
+    decimal: '.',
+    pageTitle: 'yex — The Windows file explorer that never freezes',
+    pageDesc:
+      'yex is a lightweight, ultra-fast file explorer for Windows 10 and 11. Instant startup, 0% idle CPU, and effortless speed even with thousands of files.',
+    brandAria: 'yex, home',
+    navAria: 'Main navigation',
+    langSelectAria: 'Language',
+    navSpeed: 'Speed',
+    navExperience: 'Experience',
+    navDownload: 'Download',
+    menuOpenAria: 'Open menu',
+    menuCloseAria: 'Close menu',
+    themeToLight: 'Switch to light mode',
+    themeToDark: 'Switch to dark mode',
+    themeLightLabel: 'Light',
+    themeDarkLabel: 'Dark',
+    heroTitle: 'The Windows file explorer that never freezes.',
+    heroSubtitle:
+      'Starts instantly, uses 0% idle CPU, and flies even with thousands of files.',
+    heroDownload: 'Download free',
+    copyWingetAria: 'Copy winget install hmsoft.yex command',
+    copyBtn: 'Copy',
+    copiedBtn: 'Copied ✓',
+    copyErrBtn: 'Error',
+    copySuccessLive: 'Command copied to clipboard.',
+    copyErrLive: 'Could not copy the command.',
+    heroDarkAlt: 'yex dark mode interface on Windows',
+    heroLightAlt: 'yex light mode interface on Windows',
+    speedTitle: 'No waiting. No fan noise.',
+    metricStartup: 'Cold start ready',
+    metricIdle: 'When idle',
+    metricSearch: 'Search across 5,000 files',
+    speedBar1Label: 'Folders with 10,000+ files',
+    speedBar1Value: 'Instant response',
+    speedBar2Label: 'Real-time filtering & search',
+    speedBar2Value: 'Zero freezes',
+    compareTitle: 'Designed to feel native on Windows 11.',
+    compareLightAlt: 'yex in light mode',
+    compareSliderAria: 'Compare dark mode and light mode',
+    compareDark: 'Dark mode',
+    compareHint: 'Drag to compare',
+    compareLight: 'Light mode',
+    bentoTab1: 'Projects',
+    bentoTab3: 'Recycle Bin',
+    bentoPaletteRow: 'Ctrl+K · Command palette',
+    bentoBulkRow: 'F2 · Bulk rename',
+    bentoSyncRow: 'Synced pinned folders',
+    bento1Title: 'Titlebar tabs, .zip & Ctrl+K',
+    bento1Desc:
+      'Native titlebar tabs, virtual .zip browsing, bulk rename (F2), and quick command palette.',
+    menuOpen: 'Open',
+    menuOpenWith: 'Open with yex',
+    menuCopyPath: 'Copy path',
+    menuProps: 'Properties',
+    bento2Title: 'Native context menu',
+    bento2Desc: 'Right-click → Open with yex. Built right into Windows 11.',
+    bentoSmbSub: 'Local SMB network',
+    bentoTrashTitle: 'Recycle Bin',
+    bentoTrashSub: 'Integrated & ready',
+    bento3Title: 'Network shares & Recycle Bin',
+    bento3Desc:
+      'Your SMB drives and Recycle Bin in the same interface, without freezing.',
+    pillLangs: '7 languages',
+    pillTelemetry: '0 telemetry',
+    pillOpenSource: 'Open source',
+    pillCli: 'Built-in CLI',
+    bento4Title: 'Lightweight & 100% private',
+    bento4Desc:
+      '~6 MB, open source, event-driven auto-refresh, 7 languages, and zero telemetry.',
+    ctaTitle: 'Switch file explorers in 10 seconds.',
+    ctaDownload: 'Download yex (.exe)',
+    storeSoonPill: 'Soon',
+    storeSoonTitle: 'Coming soon to Microsoft Store',
+    storeSoonText: 'Microsoft Store (coming soon)',
+    footerNavAria: 'Footer navigation',
+    footerPrivacy: 'Privacy',
+    footerProjects: 'More projects by the developer',
+    footerAiNote: 'Translations made with AI.'
+  },
+  eu: {
+    decimal: ',',
+    pageTitle: 'yex — Inoiz trabatzen ez den Windows esploratzailea',
+    pageDesc:
+      'yex Windows 10 eta 11rako fitxategi-esploratzaile arin eta ultraazkarra da. Berehala irekitzen da, % 0 CPU kontsumitzen du eta milaka fitxategirekin ere hegan egiten du.',
+    brandAria: 'yex, hasiera',
+    navAria: 'Nabigazio nagusia',
+    langSelectAria: 'Hizkuntza',
+    navSpeed: 'Abiadura',
+    navExperience: 'Esperientzia',
+    navDownload: 'Deskargatu',
+    menuOpenAria: 'Ireki menua',
+    menuCloseAria: 'Itxi menua',
+    themeToLight: 'Aldatu modu argira',
+    themeToDark: 'Aldatu modu ilunera',
+    themeLightLabel: 'Argia',
+    themeDarkLabel: 'Iluna',
+    heroTitle: 'Inoiz trabatzen ez den Windows esploratzailea.',
+    heroSubtitle:
+      'Berehala irekitzen da, % 0 CPU erabiltzen du eta milaka fitxategirekin ere hegan egiten du.',
+    heroDownload: 'Deskargatu doan',
+    copyWingetAria: 'Kopiatu winget install hmsoft.yex komandoa',
+    copyBtn: 'Kopiatu',
+    copiedBtn: 'Kopiatuta ✓',
+    copyErrBtn: 'Errorea',
+    copySuccessLive: 'Komandoa arbelean kopiatu da.',
+    copyErrLive: 'Ezin izan da komandoa kopiatu.',
+    heroDarkAlt: 'yex interfazea modu ilunean Windows-en',
+    heroLightAlt: 'yex interfazea modu argian Windows-en',
+    speedTitle: 'Itxaronaldirik gabe. Haizagailurik gabe.',
+    metricStartup: 'Hutsetik prest',
+    metricIdle: 'Erabiltzen ez duzunean',
+    metricSearch: '5.000 fitxategitan bilatzen du',
+    speedBar1Label: '10.000+ fitxategiko karpetak',
+    speedBar1Value: 'Berehalako erantzuna',
+    speedBar2Label: 'Denbora errealeko iragazketa eta bilaketa',
+    speedBar2Value: 'Izozterik gabe',
+    compareTitle: 'Windows 11n natiboa sentitzeko diseinatua.',
+    compareLightAlt: 'yex modu argian',
+    compareSliderAria: 'Konparatu modu iluna eta modu argia',
+    compareDark: 'Modu iluna',
+    compareHint: 'Arrastatu konparatzeko',
+    compareLight: 'Modu argia',
+    bentoTab1: 'Proiektuak',
+    bentoTab3: 'Zakarrontzia',
+    bentoPaletteRow: 'Ctrl+K · Paleta azkarra',
+    bentoBulkRow: 'F2 · Izen-aldaketa masiboa',
+    bentoSyncRow: 'Finkatutakoak sinkronizatuta',
+    bento1Title: 'Fitxa integratuak, .zip eta Ctrl+K',
+    bento1Desc:
+      'Izenburu-barrako fitxak, .zip arakatzaile birtuala, izen-aldaketa masiboa (F2) eta paleta azkarra.',
+    menuOpen: 'Ireki',
+    menuOpenWith: 'Ireki yex-ekin',
+    menuCopyPath: 'Kopiatu bidea',
+    menuProps: 'Propietateak',
+    bento2Title: 'Laster-menu natiboa',
+    bento2Desc: 'Eskuineko klika → Ireki yex-ekin. Windows 11n integratua.',
+    bentoSmbSub: 'SMB sare lokala',
+    bentoTrashTitle: 'Zakarrontzia',
+    bentoTrashSub: 'Integratua eta prest',
+    bento3Title: 'Sareko karpetak eta Zakarrontzia',
+    bento3Desc:
+      'Zure SMB unitateak eta Zakarrontzia interfaze berean, blokeorik gabe.',
+    pillLangs: '7 hizkuntza',
+    pillTelemetry: '0 telemetria',
+    pillOpenSource: 'Kode irekia',
+    pillCli: 'CLI-arekin ere bai',
+    bento4Title: 'Arina eta % 100 pribatua',
+    bento4Desc:
+      '~6 MB, kode irekia, freskatze automatikoa, 7 hizkuntza eta zero telemetria.',
+    ctaTitle: 'Aldatu esploratzailea 10 segundotan.',
+    ctaDownload: 'Deskargatu yex (.exe)',
+    storeSoonPill: 'Laster',
+    storeSoonTitle: 'Laster eskuragarri Microsoft Store-n',
+    storeSoonText: 'Microsoft Store (laster)',
+    footerNavAria: 'Orri-oina',
+    footerPrivacy: 'Pribatutasuna',
+    footerProjects: 'Garatzailearen beste proiektu batzuk',
+    footerAiNote: 'Itzulpenak AA bidez eginak.'
+  },
+  fr: {
+    decimal: ',',
+    pageTitle: 'yex — L’explorateur Windows qui ne se fige jamais',
+    pageDesc:
+      'yex est l’explorateur de fichiers léger et ultrarapide pour Windows 10 et 11. Démarrage instantané, 0 % de CPU au repos et fluidité totale même avec des milliers de fichiers.',
+    brandAria: 'yex, accueil',
+    navAria: 'Navigation principale',
+    langSelectAria: 'Langue',
+    navSpeed: 'Vitesse',
+    navExperience: 'Expérience',
+    navDownload: 'Télécharger',
+    menuOpenAria: 'Ouvrir le menu',
+    menuCloseAria: 'Fermer le menu',
+    themeToLight: 'Passer en mode clair',
+    themeToDark: 'Passer en mode sombre',
+    themeLightLabel: 'Clair',
+    themeDarkLabel: 'Sombre',
+    heroTitle: 'L’explorateur Windows qui ne se fige jamais.',
+    heroSubtitle:
+      'S’ouvre instantanément, consomme 0 % de CPU et file même avec des milliers de fichiers.',
+    heroDownload: 'Télécharger gratuitement',
+    copyWingetAria: 'Copier la commande winget install hmsoft.yex',
+    copyBtn: 'Copier',
+    copiedBtn: 'Copié ✓',
+    copyErrBtn: 'Erreur',
+    copySuccessLive: 'Commande copiée dans le presse-papiers.',
+    copyErrLive: 'Impossible de copier la commande.',
+    heroDarkAlt: 'Interface de yex en mode sombre sur Windows',
+    heroLightAlt: 'Interface de yex en mode clair sur Windows',
+    speedTitle: 'Sans attente. Sans ventilateurs.',
+    metricStartup: 'Prêt à froid',
+    metricIdle: 'Au repos',
+    metricSearch: 'Recherche dans 5 000 fichiers',
+    speedBar1Label: 'Dossiers de 10 000+ fichiers',
+    speedBar1Value: 'Réponse instantanée',
+    speedBar2Label: 'Filtrage et recherche en temps réel',
+    speedBar2Value: 'Zéro blocage',
+    compareTitle: 'Conçu pour être natif sur Windows 11.',
+    compareLightAlt: 'yex en mode clair',
+    compareSliderAria: 'Comparer le mode sombre et le mode clair',
+    compareDark: 'Mode sombre',
+    compareHint: 'Glisser pour comparer',
+    compareLight: 'Mode clair',
+    bentoTab1: 'Projets',
+    bentoTab3: 'Corbeille',
+    bentoPaletteRow: 'Ctrl+K · Palette rapide',
+    bentoBulkRow: 'F2 · Renommage par lots',
+    bentoSyncRow: 'Épinglés synchronisés',
+    bento1Title: 'Onglets intégrés, .zip et Ctrl+K',
+    bento1Desc:
+      'Onglets dans la barre de titre, navigateur .zip virtuel, renommage par lots (F2) et palette rapide.',
+    menuOpen: 'Ouvrir',
+    menuOpenWith: 'Ouvrir avec yex',
+    menuCopyPath: 'Copier le chemin',
+    menuProps: 'Propriétés',
+    bento2Title: 'Menu contextuel natif',
+    bento2Desc: 'Clic droit → Ouvrir avec yex. Intégré dans Windows 11.',
+    bentoSmbSub: 'Réseau local SMB',
+    bentoTrashTitle: 'Corbeille',
+    bentoTrashSub: 'Intégrée et prête',
+    bento3Title: 'Dossiers réseau et Corbeille',
+    bento3Desc:
+      'Vos lecteurs SMB et la Corbeille dans la même interface, sans blocage.',
+    pillLangs: '7 langues',
+    pillTelemetry: '0 télémétrie',
+    pillOpenSource: 'Open source',
+    pillCli: 'CLI intégrée',
+    bento4Title: 'Léger et 100 % privé',
+    bento4Desc:
+      '~6 Mo, open source, rafraîchissement automatique, 7 langues et zéro télémétrie.',
+    ctaTitle: 'Changez d’explorateur en 10 secondes.',
+    ctaDownload: 'Télécharger yex (.exe)',
+    storeSoonPill: 'Bientôt',
+    storeSoonTitle: 'Bientôt disponible sur le Microsoft Store',
+    storeSoonText: 'Microsoft Store (bientôt)',
+    footerNavAria: 'Pied de page',
+    footerPrivacy: 'Confidentialité',
+    footerProjects: 'Autres projets du développeur',
+    footerAiNote: 'Traductions réalisées avec l’IA.'
+  },
+  de: {
+    decimal: ',',
+    pageTitle: 'yex — Der Windows-Explorer, der nie einfriert',
+    pageDesc:
+      'yex ist der leichte, ultraschnelle Datei-Explorer für Windows 10 und 11. Sofortstart, 0 % CPU im Leerlauf und volle Geschwindigkeit selbst bei Tausenden Dateien.',
+    brandAria: 'yex, Startseite',
+    navAria: 'Hauptnavigation',
+    langSelectAria: 'Sprache',
+    navSpeed: 'Tempo',
+    navExperience: 'Erlebnis',
+    navDownload: 'Download',
+    menuOpenAria: 'Menü öffnen',
+    menuCloseAria: 'Menü schließen',
+    themeToLight: 'Zum hellen Modus wechseln',
+    themeToDark: 'Zum dunklen Modus wechseln',
+    themeLightLabel: 'Hell',
+    themeDarkLabel: 'Dunkel',
+    heroTitle: 'Der Windows-Explorer, der nie einfriert.',
+    heroSubtitle:
+      'Startet sofort, verbraucht 0 % CPU im Leerlauf und fliegt selbst bei Tausenden Dateien.',
+    heroDownload: 'Kostenlos laden',
+    copyWingetAria: 'Befehl winget install hmsoft.yex kopieren',
+    copyBtn: 'Kopieren',
+    copiedBtn: 'Kopiert ✓',
+    copyErrBtn: 'Fehler',
+    copySuccessLive: 'Befehl in die Zwischenablage kopiert.',
+    copyErrLive: 'Befehl konnte nicht kopiert werden.',
+    heroDarkAlt: 'yex im Dunkelmodus unter Windows',
+    heroLightAlt: 'yex im Hellmodus unter Windows',
+    speedTitle: 'Kein Warten. Keine Lüfter.',
+    metricStartup: 'Kaltstartbereit',
+    metricIdle: 'Im Leerlauf',
+    metricSearch: 'Sucht in 5.000 Dateien',
+    speedBar1Label: 'Ordner mit 10.000+ Dateien',
+    speedBar1Value: 'Sofortige Reaktion',
+    speedBar2Label: 'Filtern und Suchen in Echtzeit',
+    speedBar2Value: 'Kein Einfrieren',
+    compareTitle: 'Entwickelt, um sich in Windows 11 nativ anzufühlen.',
+    compareLightAlt: 'yex im Hellmodus',
+    compareSliderAria: 'Dunkel- und Hellmodus vergleichen',
+    compareDark: 'Dunkelmodus',
+    compareHint: 'Zum Vergleichen ziehen',
+    compareLight: 'Hellmodus',
+    bentoTab1: 'Projekte',
+    bentoTab3: 'Papierkorb',
+    bentoPaletteRow: 'Strg+K · Befehlspalette',
+    bentoBulkRow: 'F2 · Mehrfachumbenennung',
+    bentoSyncRow: 'Angeheftete synchron',
+    bento1Title: 'Titelleisten-Tabs, .zip & Strg+K',
+    bento1Desc:
+      'Tabs in der Titelleiste, virtueller .zip-Browser, Mehrfachumbenennung (F2) und Befehlspalette.',
+    menuOpen: 'Öffnen',
+    menuOpenWith: 'Mit yex öffnen',
+    menuCopyPath: 'Pfad kopieren',
+    menuProps: 'Eigenschaften',
+    bento2Title: 'Natives Kontextmenü',
+    bento2Desc: 'Rechtsklick → Mit yex öffnen. Direkt in Windows 11 integriert.',
+    bentoSmbSub: 'Lokales SMB-Netzwerk',
+    bentoTrashTitle: 'Papierkorb',
+    bentoTrashSub: 'Integriert & bereit',
+    bento3Title: 'Netzwerkordner & Papierkorb',
+    bento3Desc:
+      'Ihre SMB-Laufwerke und der Papierkorb in derselben Oberfläche, ohne Hänger.',
+    pillLangs: '7 Sprachen',
+    pillTelemetry: '0 Telemetrie',
+    pillOpenSource: 'Open Source',
+    pillCli: 'Mit CLI',
+    bento4Title: 'Leicht & 100 % privat',
+    bento4Desc:
+      '~6 MB, Open Source, Auto-Aktualisierung per Events, 7 Sprachen und null Telemetrie.',
+    ctaTitle: 'Wechseln Sie den Explorer in 10 Sekunden.',
+    ctaDownload: 'yex herunterladen (.exe)',
+    storeSoonPill: 'Bald',
+    storeSoonTitle: 'Bald im Microsoft Store verfügbar',
+    storeSoonText: 'Microsoft Store (bald)',
+    footerNavAria: 'Fußzeile',
+    footerPrivacy: 'Datenschutz',
+    footerProjects: 'Weitere Projekte des Entwicklers',
+    footerAiNote: 'Übersetzungen mit KI erstellt.'
+  },
+  pt: {
+    decimal: ',',
+    pageTitle: 'yex — O explorador do Windows que não trava',
+    pageDesc:
+      'yex é o explorador de ficheiros leve e ultrarrápido para Windows 10 e 11. Abre num instante, consome 0 % de CPU e voa mesmo com milhares de ficheiros.',
+    brandAria: 'yex, início',
+    navAria: 'Navegação principal',
+    langSelectAria: 'Idioma',
+    navSpeed: 'Velocidade',
+    navExperience: 'Experiência',
+    navDownload: 'Transferir',
+    menuOpenAria: 'Abrir menu',
+    menuCloseAria: 'Fechar menu',
+    themeToLight: 'Mudar para modo claro',
+    themeToDark: 'Mudar para modo escuro',
+    themeLightLabel: 'Claro',
+    themeDarkLabel: 'Escuro',
+    heroTitle: 'O explorador do Windows que não trava.',
+    heroSubtitle:
+      'Abre num instante, consome 0 % de CPU e voa mesmo com milhares de ficheiros.',
+    heroDownload: 'Transferir grátis',
+    copyWingetAria: 'Copiar comando winget install hmsoft.yex',
+    copyBtn: 'Copiar',
+    copiedBtn: 'Copiado ✓',
+    copyErrBtn: 'Erro',
+    copySuccessLive: 'Comando copiado para a área de transferência.',
+    copyErrLive: 'Não foi possível copiar o comando.',
+    heroDarkAlt: 'Interface do yex em modo escuro no Windows',
+    heroLightAlt: 'Interface do yex em modo claro no Windows',
+    speedTitle: 'Sem esperas. Sem ventoinhas.',
+    metricStartup: 'Pronto do zero',
+    metricIdle: 'Em repouso',
+    metricSearch: 'Pesquisa em 5.000 ficheiros',
+    speedBar1Label: 'Pastas com 10.000+ ficheiros',
+    speedBar1Value: 'Resposta instantânea',
+    speedBar2Label: 'Filtragem e pesquisa em tempo real',
+    speedBar2Value: 'Sem bloqueios',
+    compareTitle: 'Concebido para parecer nativo no Windows 11.',
+    compareLightAlt: 'yex em modo claro',
+    compareSliderAria: 'Comparar modo escuro e modo claro',
+    compareDark: 'Modo escuro',
+    compareHint: 'Arraste para comparar',
+    compareLight: 'Modo claro',
+    bentoTab1: 'Projetos',
+    bentoTab3: 'Reciclagem',
+    bentoPaletteRow: 'Ctrl+K · Paleta rápida',
+    bentoBulkRow: 'F2 · Renomeação em massa',
+    bentoSyncRow: 'Fixadas sincronizadas',
+    bento1Title: 'Separadores integrados, .zip e Ctrl+K',
+    bento1Desc:
+      'Separadores na barra de título, navegador .zip virtual, renomeação em massa (F2) e paleta rápida.',
+    menuOpen: 'Abrir',
+    menuOpenWith: 'Abrir com yex',
+    menuCopyPath: 'Copiar caminho',
+    menuProps: 'Propriedades',
+    bento2Title: 'Menu contextual nativo',
+    bento2Desc: 'Clique direito → Abrir com yex. Integrado no Windows 11.',
+    bentoSmbSub: 'Rede local SMB',
+    bentoTrashTitle: 'Reciclagem',
+    bentoTrashSub: 'Integrada e pronta',
+    bento3Title: 'Pastas de rede e Reciclagem',
+    bento3Desc:
+      'As suas unidades SMB e a Reciclagem na mesma interface, sem bloqueios.',
+    pillLangs: '7 idiomas',
+    pillTelemetry: '0 telemetria',
+    pillOpenSource: 'Código aberto',
+    pillCli: 'Também com CLI',
+    bento4Title: 'Leve e 100 % privado',
+    bento4Desc:
+      '~6 MB, código aberto, atualização automática por eventos, 7 idiomas e zero telemetria.',
+    ctaTitle: 'Mude de explorador em 10 segundos.',
+    ctaDownload: 'Transferir yex (.exe)',
+    storeSoonPill: 'Em breve',
+    storeSoonTitle: 'Disponível em breve na Microsoft Store',
+    storeSoonText: 'Microsoft Store (em breve)',
+    footerNavAria: 'Rodapé',
+    footerPrivacy: 'Privacidade',
+    footerProjects: 'Outros projetos do programador',
+    footerAiNote: 'Traduções feitas com IA.'
+  },
+  it: {
+    decimal: ',',
+    pageTitle: 'yex — L’esplora file di Windows che non si blocca mai',
+    pageDesc:
+      'yex è l’esplora file leggero e ultraveloce per Windows 10 e 11. Si apre all’istante, consuma 0 % di CPU e vola anche con migliaia di file.',
+    brandAria: 'yex, inizio',
+    navAria: 'Navigazione principale',
+    langSelectAria: 'Lingua',
+    navSpeed: 'Velocità',
+    navExperience: 'Esperienza',
+    navDownload: 'Scarica',
+    menuOpenAria: 'Apri menu',
+    menuCloseAria: 'Chiudi menu',
+    themeToLight: 'Passa alla modalità chiara',
+    themeToDark: 'Passa alla modalità scura',
+    themeLightLabel: 'Chiaro',
+    themeDarkLabel: 'Scuro',
+    heroTitle: 'L’esplora file di Windows che non si blocca mai.',
+    heroSubtitle:
+      'Si apre all’istante, consuma 0 % di CPU e vola anche con migliaia di file.',
+    heroDownload: 'Scarica gratis',
+    copyWingetAria: 'Copia comando winget install hmsoft.yex',
+    copyBtn: 'Copia',
+    copiedBtn: 'Copiato ✓',
+    copyErrBtn: 'Errore',
+    copySuccessLive: 'Comando copiato negli appunti.',
+    copyErrLive: 'Impossibile copiare il comando.',
+    heroDarkAlt: 'Interfaccia di yex in modalità scura su Windows',
+    heroLightAlt: 'Interfaccia di yex in modalità chiara su Windows',
+    speedTitle: 'Nessuna attesa. Nessuna ventola.',
+    metricStartup: 'Pronto da zero',
+    metricIdle: 'A riposo',
+    metricSearch: 'Cerca in 5.000 file',
+    speedBar1Label: 'Cartelle con 10.000+ file',
+    speedBar1Value: 'Risposta istantanea',
+    speedBar2Label: 'Filtro e ricerca in tempo reale',
+    speedBar2Value: 'Zero blocchi',
+    compareTitle: 'Progettato per sentirsi nativo su Windows 11.',
+    compareLightAlt: 'yex in modalità chiara',
+    compareSliderAria: 'Confronta modalità scura e chiara',
+    compareDark: 'Modalità scura',
+    compareHint: 'Trascina per confrontare',
+    compareLight: 'Modalità chiara',
+    bentoTab1: 'Progetti',
+    bentoTab3: 'Cestino',
+    bentoPaletteRow: 'Ctrl+K · Palette rapida',
+    bentoBulkRow: 'F2 · Rinomina di massa',
+    bentoSyncRow: 'Cartelle fissate sincronizzate',
+    bento1Title: 'Schede integrate, .zip e Ctrl+K',
+    bento1Desc:
+      'Schede nella barra del titolo, browser .zip virtuale, rinomina di massa (F2) e palette rapida.',
+    menuOpen: 'Apri',
+    menuOpenWith: 'Apri con yex',
+    menuCopyPath: 'Copia percorso',
+    menuProps: 'Proprietà',
+    bento2Title: 'Menu contestuale nativo',
+    bento2Desc: 'Tasto destro → Apri con yex. Integrato in Windows 11.',
+    bentoSmbSub: 'Rete locale SMB',
+    bentoTrashTitle: 'Cestino',
+    bentoTrashSub: 'Integrato e pronto',
+    bento3Title: 'Cartelle di rete e Cestino',
+    bento3Desc:
+      'Le tue unità SMB e il Cestino nella stessa interfaccia, senza blocchi.',
+    pillLangs: '7 lingue',
+    pillTelemetry: '0 telemetria',
+    pillOpenSource: 'Open source',
+    pillCli: 'Anche con CLI',
+    bento4Title: 'Leggero e 100 % privato',
+    bento4Desc:
+      '~6 MB, open source, aggiornamento automatico a eventi, 7 lingue e zero telemetria.',
+    ctaTitle: 'Cambia esplora file in 10 secondi.',
+    ctaDownload: 'Scarica yex (.exe)',
+    storeSoonPill: 'Presto',
+    storeSoonTitle: 'Presto disponibile su Microsoft Store',
+    storeSoonText: 'Microsoft Store (presto)',
+    footerNavAria: 'Piè di pagina',
+    footerPrivacy: 'Privacy',
+    footerProjects: 'Altri progetti dello sviluppatore',
+    footerAiNote: 'Traduzioni realizzate con IA.'
+  }
+}
+
+let currentLang = 'es'
+
+function t(key) {
+  return TRANSLATIONS[currentLang]?.[key] ?? TRANSLATIONS.en[key] ?? ''
+}
+
+function normalizeLang(raw) {
+  if (!raw || typeof raw !== 'string') return null
+  const code = raw.trim().toLowerCase().split(/[-_]/)[0]
+  return SUPPORTED_LANGS.includes(code) ? code : null
+}
+
+function detectInitialLang() {
+  try {
+    const params = new URLSearchParams(window.location.search)
+    const fromUrl = normalizeLang(params.get('lang'))
+    if (fromUrl) return fromUrl
+  } catch {
+    // Ignorar si URLSearchParams falla.
+  }
+
+  try {
+    const saved = normalizeLang(localStorage.getItem(LANG_STORAGE_KEY))
+    if (saved) return saved
+  } catch {
+    // Ignorar si localStorage no está disponible.
+  }
+
+  const browserLangs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language]
+  for (const candidate of browserLangs) {
+    const matched = normalizeLang(candidate)
+    if (matched) return matched
+  }
+
+  return 'en'
+}
+
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+function formatCounterNumber(val, decimals, suffix) {
+  const fixed =
+    decimals > 0
+      ? val.toFixed(decimals).replace('.', t('decimal'))
+      : String(Math.round(val))
+  return `${fixed}${suffix}`
+}
+
+function refreshThemeLabels() {
+  const toggle = document.getElementById('themeToggle')
+  const label = toggle?.querySelector('.theme-label')
+  const isDark = document.documentElement.dataset.theme !== 'light'
+  if (toggle) {
+    const action = isDark ? t('themeToLight') : t('themeToDark')
+    toggle.setAttribute('aria-label', action)
+    toggle.title = action
+  }
+  if (label) {
+    label.textContent = isDark ? t('themeLightLabel') : t('themeDarkLabel')
+  }
+}
+
+function applyLanguage(lang) {
+  currentLang = normalizeLang(lang) || 'en'
+  document.documentElement.lang = currentLang
+  document.title = t('pageTitle')
+
+  const desc = document.querySelector('meta[name="description"]')
+  if (desc) desc.content = t('pageDesc')
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.dataset.i18n
+    if (key) el.textContent = t(key)
+  })
+
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.dataset.i18nAria
+    if (key) el.setAttribute('aria-label', t(key))
+  })
+
+  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
+    const key = el.dataset.i18nAlt
+    if (key) el.setAttribute('alt', t(key))
+  })
+
+  document.querySelectorAll('.counter').forEach((el) => {
+    const target = Number(el.dataset.target || 0)
+    const decimals = Number(el.dataset.decimals || 0)
+    const suffix = el.dataset.suffix || ''
+    el.textContent = formatCounterNumber(target, decimals, suffix)
+  })
+
+  const select = document.getElementById('langSelect')
+  if (select && select.value !== currentLang) {
+    select.value = currentLang
+  }
+
+  refreshThemeLabels()
+  applyStoreState()
+
+  const menuToggle = document.querySelector('.menu-toggle')
+  const nav = document.getElementById('primary-nav')
+  if (menuToggle && nav) {
+    const open = nav.classList.contains('is-open')
+    menuToggle.setAttribute('aria-label', open ? t('menuCloseAria') : t('menuOpenAria'))
+  }
+}
+
+function initLanguage() {
+  const select = document.getElementById('langSelect')
+  applyLanguage(detectInitialLang())
+
+  select?.addEventListener('change', () => {
+    const next = normalizeLang(select.value) || 'en'
+    applyLanguage(next)
+    try {
+      localStorage.setItem(LANG_STORAGE_KEY, next)
+    } catch {
+      // Ignorar si localStorage no está disponible.
+    }
+  })
+}
 
 function initLinks() {
   document.querySelectorAll('[data-github-link]').forEach((link) => {
@@ -39,20 +726,12 @@ function initLinks() {
 
 function initTheme() {
   const toggle = document.getElementById('themeToggle')
-  const label = toggle?.querySelector('.theme-label')
   const root = document.documentElement
 
   function applyTheme(theme) {
     const isDark = theme === 'dark'
     root.dataset.theme = isDark ? 'dark' : 'light'
-    if (toggle) {
-      const action = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
-      toggle.setAttribute('aria-label', action)
-      toggle.title = action
-    }
-    if (label) {
-      label.textContent = isDark ? 'Claro' : 'Oscuro'
-    }
+    refreshThemeLabels()
     const themeColor = document.querySelector('meta[name="theme-color"]')
     if (themeColor) {
       themeColor.content = isDark ? '#05070c' : '#f6f8fc'
@@ -80,7 +759,7 @@ function initMobileMenu() {
   function setOpen(open) {
     nav.classList.toggle('is-open', open)
     toggle.setAttribute('aria-expanded', String(open))
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú')
+    toggle.setAttribute('aria-label', open ? t('menuCloseAria') : t('menuOpenAria'))
   }
 
   toggle.addEventListener('click', () => {
@@ -178,7 +857,6 @@ function initHeroPerspective() {
     rafId = 0
     const rect = stage.getBoundingClientRect()
     const vh = window.innerHeight || 800
-    // Progreso de 0 (parte superior del stage cerca del centro-bajo) a 1 (alineado al leer).
     const start = vh * 0.82
     const end = vh * 0.24
     const raw = (start - rect.top) / Math.max(1, start - end)
@@ -208,11 +886,6 @@ function initCounters() {
   const counters = Array.from(row.querySelectorAll('.counter'))
   if (!counters.length) return
 
-  const formatNumber = (val, decimals, suffix) => {
-    const fixed = decimals > 0 ? val.toFixed(decimals).replace('.', ',') : String(Math.round(val))
-    return `${fixed}${suffix}`
-  }
-
   const runCounters = () => {
     if (row.dataset.counted === '1') return
     row.dataset.counted = '1'
@@ -222,7 +895,7 @@ function initCounters() {
         const target = Number(el.dataset.target || 0)
         const decimals = Number(el.dataset.decimals || 0)
         const suffix = el.dataset.suffix || ''
-        el.textContent = formatNumber(target, decimals, suffix)
+        el.textContent = formatCounterNumber(target, decimals, suffix)
       })
       return
     }
@@ -231,8 +904,8 @@ function initCounters() {
     const startTime = performance.now()
 
     const tick = (now) => {
-      const t = Math.min(1, (now - startTime) / duration)
-      const eased = 1 - Math.pow(1 - t, 3)
+      const tNorm = Math.min(1, (now - startTime) / duration)
+      const eased = 1 - Math.pow(1 - tNorm, 3)
 
       counters.forEach((el) => {
         const from = Number(el.dataset.from ?? 0)
@@ -240,10 +913,10 @@ function initCounters() {
         const decimals = Number(el.dataset.decimals ?? 0)
         const suffix = el.dataset.suffix || ''
         const value = from + (target - from) * eased
-        el.textContent = formatNumber(value, decimals, suffix)
+        el.textContent = formatCounterNumber(value, decimals, suffix)
       })
 
-      if (t < 1) {
+      if (tNorm < 1) {
         window.requestAnimationFrame(tick)
       }
     }
@@ -420,10 +1093,10 @@ function applyStoreState() {
       btn.type = 'button'
       btn.className = 'btn btn-ghost btn-lg btn-store-pending'
       btn.disabled = true
-      btn.title = 'Disponible próximamente en Microsoft Store'
+      btn.title = t('storeSoonTitle')
       const note = document.createElement('span')
       note.className = 'btn-pill-note'
-      note.textContent = 'Pronto'
+      note.textContent = t('storeSoonPill')
       btn.append(createStoreIcon(), document.createTextNode('Microsoft Store'), note)
       heroSlot.appendChild(btn)
     }
@@ -447,7 +1120,7 @@ function applyStoreState() {
 
   const label = document.createElement('span')
   label.className = 'store-muted'
-  label.textContent = 'Microsoft Store (próximamente)'
+  label.textContent = t('storeSoonText')
   container.appendChild(label)
 }
 
@@ -457,7 +1130,6 @@ function initCopyButtons() {
   document.querySelectorAll('.copy-btn').forEach((button) => {
     let resetTimer = null
     const stateEl = button.querySelector('.copy-state')
-    const initialLabel = stateEl ? stateEl.textContent : button.textContent
 
     button.addEventListener('click', async () => {
       const command = button.hasAttribute('data-copy-winget')
@@ -465,7 +1137,7 @@ function initCopyButtons() {
         : (button.dataset.copy ?? '')
 
       const copied = await copyToClipboard(command)
-      const feedback = copied ? 'Copiado ✓' : 'Error'
+      const feedback = copied ? t('copiedBtn') : t('copyErrBtn')
       if (stateEl) {
         stateEl.textContent = feedback
       } else {
@@ -474,17 +1146,15 @@ function initCopyButtons() {
       button.classList.toggle('copied', copied)
 
       if (liveRegion) {
-        liveRegion.textContent = copied
-          ? 'Comando copiado al portapapeles.'
-          : 'No se pudo copiar el comando.'
+        liveRegion.textContent = copied ? t('copySuccessLive') : t('copyErrLive')
       }
 
       window.clearTimeout(resetTimer)
       resetTimer = window.setTimeout(() => {
         if (stateEl) {
-          stateEl.textContent = initialLabel
+          stateEl.textContent = t('copyBtn')
         } else {
-          button.textContent = initialLabel
+          button.textContent = t('copyBtn')
         }
         button.classList.remove('copied')
       }, 1600)
@@ -625,13 +1295,13 @@ async function loadLatestRelease() {
 function init() {
   initLinks()
   initTheme()
+  initLanguage()
   initMobileMenu()
   initScrollReveal()
   initHeroPerspective()
   initCounters()
   initComparator()
   initBentoSpotlight()
-  applyStoreState()
   initCopyButtons()
 
   const year = document.getElementById('year')

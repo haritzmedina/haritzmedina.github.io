@@ -54,7 +54,7 @@
     <header class="site-header">
       <div class="nav-shell">
         <div class="nav-left">
-          <a class="brand" href="#top" aria-label="yex, inicio">
+          <a class="brand" href="#top" aria-label="yex, inicio" data-i18n-aria="brandAria">
             <img src="./yex.svg" alt="" width="28" height="28">
             <span>yex</span>
           </a>
@@ -70,10 +70,15 @@
           <span aria-hidden="true"></span>
         </button>
 
-        <nav id="primary-nav" class="nav-links" aria-label="Navegación principal">
-          <a href="#velocidad">Velocidad</a>
-          <a href="#experiencia">Experiencia</a>
-          <a href="#descargar">Descargar</a>
+        <nav
+          id="primary-nav"
+          class="nav-links"
+          aria-label="Navegación principal"
+          data-i18n-aria="navAria"
+        >
+          <a href="#velocidad" data-i18n="navSpeed">Velocidad</a>
+          <a href="#experiencia" data-i18n="navExperience">Experiencia</a>
+          <a href="#descargar" data-i18n="navDownload">Descargar</a>
           <a
             href="https://github.com/haritzmedina/yex"
             target="_blank"
@@ -81,6 +86,20 @@
             data-github-link
             >GitHub</a
           >
+          <select
+            id="langSelect"
+            class="lang-select"
+            aria-label="Idioma"
+            data-i18n-aria="langSelectAria"
+          >
+            <option value="es">Español</option>
+            <option value="en">English</option>
+            <option value="eu">Euskara</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="pt">Português</option>
+            <option value="it">Italiano</option>
+          </select>
           <button
             id="themeToggle"
             class="theme-toggle"
@@ -98,11 +117,11 @@
       <!-- 1. HERO -->
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero-inner">
-          <h1 id="hero-title" class="hero-title" data-reveal>
+          <h1 id="hero-title" class="hero-title" data-reveal data-i18n="heroTitle">
             El explorador de Windows que no se cuelga.
           </h1>
 
-          <p class="hero-subtitle" data-reveal data-delay="80">
+          <p class="hero-subtitle" data-reveal data-delay="80" data-i18n="heroSubtitle">
             Abre al instante, consume 0&nbsp;% de CPU y vuela incluso con miles de archivos.
           </p>
 
@@ -125,7 +144,7 @@
               >
                 <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" />
               </svg>
-              Descargar gratis
+              <span data-i18n="heroDownload">Descargar gratis</span>
               <span class="btn-ext">.exe</span>
             </a>
 
@@ -153,10 +172,11 @@
               type="button"
               data-copy-winget
               aria-label="Copiar comando winget install hmsoft.yex"
+              data-i18n-aria="copyWingetAria"
             >
               <span class="winget-prompt" aria-hidden="true">&gt;</span>
               <code class="js-winget-command">winget install hmsoft.yex</code>
-              <span class="copy-state">Copiar</span>
+              <span class="copy-state" data-i18n="copyBtn">Copiar</span>
             </button>
           </div>
 
@@ -168,6 +188,7 @@
                 <img
                   src="./screenshots/01-dark-mode.png"
                   alt="Interfaz de yex en modo oscuro para Windows"
+                  data-i18n-alt="heroDarkAlt"
                   width="1600"
                   height="900"
                   fetchpriority="high"
@@ -179,6 +200,7 @@
                 <img
                   src="./screenshots/02-light-mode.png"
                   alt="Interfaz de yex en modo claro para Windows"
+                  data-i18n-alt="heroLightAlt"
                   width="1600"
                   height="900"
                   decoding="async"
@@ -193,7 +215,9 @@
       <section id="velocidad" class="section speed-section" aria-labelledby="speed-title">
         <div class="container">
           <header class="section-head" data-reveal>
-            <h2 id="speed-title" class="section-title">Sin esperas. Sin ventiladores.</h2>
+            <h2 id="speed-title" class="section-title" data-i18n="speedTitle">
+              Sin esperas. Sin ventiladores.
+            </h2>
           </header>
 
           <div class="metrics-row" id="metricsRow">
@@ -207,7 +231,7 @@
                   >0,3 s</span
                 >
               </div>
-              <p class="metric-label">Listo desde cero</p>
+              <p class="metric-label" data-i18n="metricStartup">Listo desde cero</p>
               <div class="metric-track" aria-hidden="true">
                 <span class="metric-fill" style="--fill: 96%"></span>
               </div>
@@ -224,7 +248,7 @@
                   >0 % CPU</span
                 >
               </div>
-              <p class="metric-label">Cuando no lo usas</p>
+              <p class="metric-label" data-i18n="metricIdle">Cuando no lo usas</p>
               <div class="metric-track" aria-hidden="true">
                 <span class="metric-fill" style="--fill: 100%"></span>
               </div>
@@ -240,7 +264,7 @@
                   >0,1 s</span
                 >
               </div>
-              <p class="metric-label">Busca en 5.000 archivos</p>
+              <p class="metric-label" data-i18n="metricSearch">Busca en 5.000 archivos</p>
               <div class="metric-track" aria-hidden="true">
                 <span class="metric-fill" style="--fill: 94%"></span>
               </div>
@@ -250,8 +274,8 @@
           <div class="speed-strip" id="speedStrip" data-reveal data-delay="120">
             <div class="speed-bar-row">
               <div class="speed-bar-meta">
-                <span>Carpetas con 10.000+ archivos</span>
-                <strong>Respuesta instantánea</strong>
+                <span data-i18n="speedBar1Label">Carpetas con 10.000+ archivos</span>
+                <strong data-i18n="speedBar1Value">Respuesta instantánea</strong>
               </div>
               <div class="speed-bar-track" aria-hidden="true">
                 <span class="speed-bar-fill speed-bar-fast" style="--fill: 98%"></span>
@@ -259,8 +283,8 @@
             </div>
             <div class="speed-bar-row">
               <div class="speed-bar-meta">
-                <span>Filtrado y búsqueda en tiempo real</span>
-                <strong>Sin congelaciones</strong>
+                <span data-i18n="speedBar2Label">Filtrado y búsqueda en tiempo real</span>
+                <strong data-i18n="speedBar2Value">Sin congelaciones</strong>
               </div>
               <div class="speed-bar-track" aria-hidden="true">
                 <span class="speed-bar-fill speed-bar-accent" style="--fill: 92%"></span>
@@ -275,7 +299,7 @@
         <div class="container">
           <!-- Bloque A: Comparador interactivo Claro / Oscuro -->
           <header class="section-head" data-reveal>
-            <h2 id="compare-title" class="section-title">
+            <h2 id="compare-title" class="section-title" data-i18n="compareTitle">
               Diseñado para sentirse nativo en Windows 11.
             </h2>
           </header>
@@ -287,6 +311,7 @@
                 <img
                   src="./screenshots/02-light-mode.png"
                   alt="yex en modo claro"
+                  data-i18n-alt="compareLightAlt"
                   width="1600"
                   height="900"
                   loading="lazy"
@@ -316,6 +341,7 @@
                 role="slider"
                 tabindex="0"
                 aria-label="Comparar modo oscuro y modo claro"
+                data-i18n-aria="compareSliderAria"
                 aria-valuemin="5"
                 aria-valuemax="95"
                 aria-valuenow="50"
@@ -328,20 +354,21 @@
               </div>
             </div>
             <div class="compare-legend" aria-hidden="true">
-              <span>Modo oscuro</span>
-              <span class="compare-hint">Arrastra para comparar</span>
-              <span>Modo claro</span>
+              <span data-i18n="compareDark">Modo oscuro</span>
+              <span class="compare-hint" data-i18n="compareHint">Arrastra para comparar</span>
+              <span data-i18n="compareLight">Modo claro</span>
             </div>
           </div>
 
           <!-- Bloque B: Bento Grid asimétrico de 4 piezas -->
           <div class="bento-grid" id="bentoGrid">
-            <!-- 1. Pestañas y vista dividida (ancho) -->
+            <!-- 1. Pestañas integradas, .zip y Ctrl+K (ancho) -->
             <article class="bento-card bento-wide" data-reveal data-delay="0">
               <div class="bento-visual visual-split" aria-hidden="true">
                 <div class="mini-tabs">
-                  <span class="mini-tab is-active">Proyectos</span>
-                  <span class="mini-tab">Descargas</span>
+                  <span class="mini-tab is-active" data-i18n="bentoTab1">Proyectos</span>
+                  <span class="mini-tab">backup.zip</span>
+                  <span class="mini-tab" data-i18n="bentoTab3">Papelera</span>
                   <span class="mini-tab-plus">+</span>
                 </div>
                 <div class="mini-panes">
@@ -352,33 +379,35 @@
                     </div>
                     <div class="mini-row">
                       <span class="mini-dot"></span>
-                      <span>diseño-final.png</span>
+                      <span>backup.zip</span>
                     </div>
-                    <div class="mini-row">
-                      <span class="mini-dot"></span>
-                      <span>presupuesto.xlsx</span>
-                    </div>
-                  </div>
-                  <div class="mini-transfer" aria-hidden="true">→</div>
-                  <div class="mini-pane">
                     <div class="mini-row">
                       <span class="mini-dot folder"></span>
                       <span>2026 / Clientes</span>
                     </div>
+                  </div>
+                  <div class="mini-transfer" aria-hidden="true">⌘</div>
+                  <div class="mini-pane">
                     <div class="mini-row is-target">
                       <span class="mini-dot"></span>
-                      <span>factura-2026.pdf</span>
+                      <span data-i18n="bentoPaletteRow">Ctrl+K · Paleta rápida</span>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-dot"></span>
+                      <span data-i18n="bentoBulkRow">F2 · Renombrado masivo</span>
                     </div>
                     <div class="mini-row">
                       <span class="mini-dot folder"></span>
-                      <span>Archivo</span>
+                      <span data-i18n="bentoSyncRow">Fijados sincronizados</span>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="bento-copy">
-                <h3>Pestañas y vista dividida</h3>
-                <p>Mueve archivos entre carpetas sin abrir cinco ventanas.</p>
+                <h3 data-i18n="bento1Title">Pestañas integradas, .zip y Ctrl+K</h3>
+                <p data-i18n="bento1Desc">
+                  Pestañas en la barra de título, navegador .zip virtual, renombrado masivo (F2) y paleta rápida.
+                </p>
               </div>
             </article>
 
@@ -386,19 +415,19 @@
             <article class="bento-card bento-narrow" data-reveal data-delay="100">
               <div class="bento-visual visual-context" aria-hidden="true">
                 <div class="win-menu">
-                  <div class="win-menu-item">Abrir</div>
+                  <div class="win-menu-item" data-i18n="menuOpen">Abrir</div>
                   <div class="win-menu-item is-highlight">
                     <img src="./yex.svg" alt="" width="16" height="16">
-                    <span>Abrir con yex</span>
+                    <span data-i18n="menuOpenWith">Abrir con yex</span>
                   </div>
                   <div class="win-menu-sep"></div>
-                  <div class="win-menu-item">Copiar ruta</div>
-                  <div class="win-menu-item">Propiedades</div>
+                  <div class="win-menu-item" data-i18n="menuCopyPath">Copiar ruta</div>
+                  <div class="win-menu-item" data-i18n="menuProps">Propiedades</div>
                 </div>
               </div>
               <div class="bento-copy">
-                <h3>Menú contextual nativo</h3>
-                <p>Clic derecho → Abrir con yex. Integrado en Windows 11.</p>
+                <h3 data-i18n="bento2Title">Menú contextual nativo</h3>
+                <p data-i18n="bento2Desc">Clic derecho → Abrir con yex. Integrado en Windows 11.</p>
               </div>
             </article>
 
@@ -414,7 +443,7 @@
                   </span>
                   <div class="drive-text">
                     <strong>\\NAS\Media</strong>
-                    <span>Red local SMB</span>
+                    <span data-i18n="bentoSmbSub">Red local SMB</span>
                   </div>
                   <span class="drive-status"></span>
                 </div>
@@ -425,15 +454,17 @@
                     </svg>
                   </span>
                   <div class="drive-text">
-                    <strong>Papelera</strong>
-                    <span>Integrada y lista</span>
+                    <strong data-i18n="bentoTrashTitle">Papelera</strong>
+                    <span data-i18n="bentoTrashSub">Integrada y lista</span>
                   </div>
                   <span class="drive-status"></span>
                 </div>
               </div>
               <div class="bento-copy">
-                <h3>Carpetas de red y Papelera</h3>
-                <p>Tus unidades SMB y la Papelera en la misma interfaz, sin bloqueos.</p>
+                <h3 data-i18n="bento3Title">Carpetas de red y Papelera</h3>
+                <p data-i18n="bento3Desc">
+                  Tus unidades SMB y la Papelera en la misma interfaz, sin bloqueos.
+                </p>
               </div>
             </article>
 
@@ -442,15 +473,17 @@
               <div class="bento-visual visual-light" aria-hidden="true">
                 <div class="light-pills">
                   <span class="stat-pill"><strong>~6 MB</strong></span>
-                  <span class="stat-pill">7 idiomas</span>
-                  <span class="stat-pill">0 telemetría</span>
-                  <span class="stat-pill">Código abierto</span>
-                  <span class="stat-pill stat-pill-subtle">También con CLI</span>
+                  <span class="stat-pill" data-i18n="pillLangs">7 idiomas</span>
+                  <span class="stat-pill" data-i18n="pillTelemetry">0 telemetría</span>
+                  <span class="stat-pill" data-i18n="pillOpenSource">Código abierto</span>
+                  <span class="stat-pill stat-pill-subtle" data-i18n="pillCli">También con CLI</span>
                 </div>
               </div>
               <div class="bento-copy">
-                <h3>Ligero y 100&nbsp;% privado</h3>
-                <p>~6 MB, código abierto, varios idiomas y cero telemetría.</p>
+                <h3 data-i18n="bento4Title">Ligero y 100&nbsp;% privado</h3>
+                <p data-i18n="bento4Desc">
+                  ~6 MB, código abierto, auto-refresco por eventos, 7 idiomas y cero telemetría.
+                </p>
               </div>
             </article>
           </div>
@@ -461,7 +494,7 @@
       <section id="descargar" class="section cta-section" aria-labelledby="cta-title">
         <div class="cta-glow" aria-hidden="true"></div>
         <div class="container cta-inner">
-          <h2 id="cta-title" class="cta-title" data-reveal>
+          <h2 id="cta-title" class="cta-title" data-reveal data-i18n="ctaTitle">
             Cambia de explorador en 10 segundos.
           </h2>
 
@@ -484,7 +517,7 @@
               >
                 <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" />
               </svg>
-              Descargar yex (.exe)
+              <span data-i18n="ctaDownload">Descargar yex (.exe)</span>
             </a>
           </div>
 
@@ -503,9 +536,10 @@
               type="button"
               data-copy-winget
               aria-label="Copiar comando winget install hmsoft.yex"
+              data-i18n-aria="copyWingetAria"
             >
               <code class="js-winget-command">winget install hmsoft.yex</code>
-              <span class="copy-state">Copiar</span>
+              <span class="copy-state" data-i18n="copyBtn">Copiar</span>
             </button>
             <span class="dot-sep" aria-hidden="true">·</span>
             <span id="storeAction" class="store-slot"></span>
@@ -524,29 +558,34 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <span>© <span id="year">2026</span> yex · MIT</span>
-        <nav class="footer-links" aria-label="Pie de página">
-          <a
-            href="https://github.com/haritzmedina/yex"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-github-link
-            >GitHub</a
-          >
-          <a
-            href="https://github.com/haritzmedina/yex/blob/main/PRIVACY.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-privacy-link
-            >Privacidad</a
-          >
-          <a
-            href="https://haritzmedina.com/#projects"
-            class="footer-secondary-link"
-            >Otros proyectos del desarrollador</a
-          >
-        </nav>
+      <div class="container">
+        <div class="footer-inner">
+          <span>© <span id="year">2026</span> yex · MIT</span>
+          <nav class="footer-links" aria-label="Pie de página" data-i18n-aria="footerNavAria">
+            <a
+              href="https://github.com/haritzmedina/yex"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-github-link
+              >GitHub</a
+            >
+            <a
+              href="https://github.com/haritzmedina/yex/blob/main/PRIVACY.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-privacy-link
+              data-i18n="footerPrivacy"
+              >Privacidad</a
+            >
+            <a
+              href="https://haritzmedina.com/#projects"
+              class="footer-secondary-link"
+              data-i18n="footerProjects"
+              >Otros proyectos del desarrollador</a
+            >
+          </nav>
+        </div>
+        <p class="footer-ai-note" data-i18n="footerAiNote">Traducciones realizadas con IA.</p>
       </div>
     </footer>
 

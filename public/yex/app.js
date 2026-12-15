@@ -1,7 +1,8 @@
 // Configuración centralizada de enlaces y descargas de yex.
 const GITHUB_REPO = 'haritzmedina/yex'
 const WINGET_ID = 'hmsoft.yex'
-const STORE_URL = ''
+const STORE_URL =
+  'https://apps.microsoft.com/detail/9p3xm8bprh5q?hl=en-US&gl=ES'
 const PRIVACY_URL =
   'https://github.com/haritzmedina/yex/blob/main/PRIVACY.md'
 

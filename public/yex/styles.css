@@ -1046,6 +1046,12 @@ button {
   color: var(--text-muted);
 }
 
+.cta-docs-row {
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  opacity: 0.88;
+}
+
 .quick-link {
   color: var(--text-muted);
   transition: color 0.2s ease;

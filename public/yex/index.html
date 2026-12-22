@@ -299,6 +299,9 @@
         <div class="container">
           <!-- Bloque A: Comparador interactivo Claro / Oscuro -->
           <header class="section-head" data-reveal>
+            <p class="section-eyebrow" data-i18n="whatsNewEyebrow">
+              Novedades de la v1.4.1
+            </p>
             <h2 id="compare-title" class="section-title" data-i18n="compareTitle">
               Diseñado para sentirse nativo en Windows 11.
             </h2>
@@ -362,108 +365,97 @@
 
           <!-- Bloque B: Bento Grid asimétrico de 4 piezas -->
           <div class="bento-grid" id="bentoGrid">
-            <!-- 1. Pestañas integradas, .zip y Ctrl+K (ancho) -->
+            <!-- 1. 5 modos de vista, zoom, columnas y miniaturas (ancho) -->
             <article class="bento-card bento-wide" data-reveal data-delay="0">
-              <div class="bento-visual visual-split" aria-hidden="true">
-                <div class="mini-tabs">
-                  <span class="mini-tab is-active" data-i18n="bentoTab1">Proyectos</span>
-                  <span class="mini-tab">backup.zip</span>
-                  <span class="mini-tab" data-i18n="bentoTab3">Papelera</span>
-                  <span class="mini-tab-plus">+</span>
+              <div class="bento-visual visual-views" aria-hidden="true">
+                <div class="view-modes">
+                  <span class="view-mode is-active" data-i18n="viewDetails">Detalles</span>
+                  <span class="view-mode" data-i18n="viewList">Lista</span>
+                  <span class="view-mode" data-i18n="viewSmall">Iconos pequeños</span>
+                  <span class="view-mode" data-i18n="viewLarge">Iconos grandes</span>
+                  <span class="view-mode" data-i18n="viewExtra">Iconos gigantes</span>
                 </div>
-                <div class="mini-panes">
-                  <div class="mini-pane">
-                    <div class="mini-row is-selected">
-                      <span class="mini-dot"></span>
-                      <span>factura-2026.pdf</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="mini-dot"></span>
-                      <span>backup.zip</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="mini-dot folder"></span>
-                      <span>2026 / Clientes</span>
-                    </div>
+                <div class="mini-pane">
+                  <div class="mini-row is-selected">
+                    <span class="mini-dot"></span>
+                    <span>presentacion.mp4</span>
+                    <span class="mini-meta" data-i18n="viewThumbMeta">Miniatura nativa</span>
                   </div>
-                  <div class="mini-transfer" aria-hidden="true">⌘</div>
-                  <div class="mini-pane">
-                    <div class="mini-row is-target">
-                      <span class="mini-dot"></span>
-                      <span data-i18n="bentoPaletteRow">Ctrl+K · 4 terminales y SHA-256</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="mini-dot"></span>
-                      <span data-i18n="bentoBulkRow">F2 · Renombrado masivo</span>
-                    </div>
-                    <div class="mini-row">
-                      <span class="mini-dot folder"></span>
-                      <span data-i18n="bentoSyncRow">Recientes persistentes (recent.json)</span>
-                    </div>
+                  <div class="mini-row">
+                    <span class="mini-dot folder"></span>
+                    <span>informe-2026.pdf</span>
+                    <span class="mini-meta" data-i18n="viewZoomMeta">Ctrl+rueda · zoom</span>
+                  </div>
+                  <div class="mini-row">
+                    <span class="mini-dot folder"></span>
+                    <span data-i18n="viewColumnsMeta">Columnas redimensionables · doble clic para autoajustar</span>
                   </div>
                 </div>
               </div>
               <div class="bento-copy">
-                <h3 data-i18n="bento1Title">Ctrl+K contextual, .zip y recientes</h3>
+                <h3 data-i18n="bento1Title">5 modos de vista con zoom y columnas a medida</h3>
                 <p data-i18n="bento1Desc">
-                  4 terminales (wt.exe), acciones según selección, SHA-256 bajo demanda, historial persistente y navegador .zip.
+                  Detalles, Lista, Iconos pequeños, grandes y gigantes; zoom con Ctrl+rueda, columnas redimensionables con autoajuste por doble clic y miniaturas nativas de vídeo y documentos.
                 </p>
               </div>
             </article>
 
-            <!-- 2. Menú contextual nativo (compacto) -->
+            <!-- 2. Portapapeles OLE y DPI multi-monitor (compacto) -->
             <article class="bento-card bento-narrow" data-reveal data-delay="100">
-              <div class="bento-visual visual-context" aria-hidden="true">
-                <div class="win-menu">
-                  <div class="win-menu-item" data-i18n="menuOpen">Abrir</div>
-                  <div class="win-menu-item is-highlight">
-                    <img src="./yex.svg" alt="" width="16" height="16">
-                    <span data-i18n="menuOpenWith">Abrir con yex</span>
-                  </div>
-                  <div class="win-menu-sep"></div>
-                  <div class="win-menu-item" data-i18n="menuCopyPath">Google Drive ▸</div>
-                  <div class="win-menu-item" data-i18n="menuProps">Integraciones (config.toml)</div>
-                </div>
-              </div>
-              <div class="bento-copy">
-                <h3 data-i18n="bento2Title">Google Drive e integraciones IA</h3>
-                <p data-i18n="bento2Desc">Google Drive nativo, menú Windows 11 e integraciones en config.toml configurables en 1 paso con tu IA.</p>
-              </div>
-            </article>
-
-            <!-- 3. Carpetas de red y Papelera (compacto) -->
-            <article class="bento-card bento-narrow" data-reveal data-delay="180">
               <div class="bento-visual visual-drives" aria-hidden="true">
                 <div class="drive-chip">
                   <span class="drive-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <rect x="2" y="5" width="20" height="14" rx="3" />
-                      <path d="M6 12h4M16 12h2" />
+                      <rect x="8" y="4" width="11" height="15" rx="2" />
+                      <path d="M5 8v10a2 2 0 0 0 2 2h7M11 9h5M11 13h5" />
                     </svg>
                   </span>
                   <div class="drive-text">
-                    <strong>\\NAS\Media</strong>
-                    <span data-i18n="bentoSmbSub">Red local SMB</span>
+                    <strong data-i18n="oleChipTitle">Portapapeles OLE</strong>
+                    <span data-i18n="oleChipSub">Compatible con Explorador y RDP</span>
                   </div>
                   <span class="drive-status"></span>
                 </div>
                 <div class="drive-chip">
                   <span class="drive-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" />
+                      <rect x="3" y="4" width="18" height="12" rx="2" />
+                      <path d="M8 20h8M12 16v4" />
                     </svg>
                   </span>
                   <div class="drive-text">
-                    <strong data-i18n="bentoTrashTitle">Papelera</strong>
-                    <span data-i18n="bentoTrashSub">Integrada y lista</span>
+                    <strong data-i18n="dpiChipTitle">Per-Monitor V2 DPI</strong>
+                    <span data-i18n="dpiChipSub">Nítido en multi-monitor</span>
                   </div>
                   <span class="drive-status"></span>
                 </div>
               </div>
               <div class="bento-copy">
-                <h3 data-i18n="bento3Title">Carpetas de red y Papelera</h3>
+                <h3 data-i18n="bento2Title">Portapapeles OLE y DPI multi-monitor</h3>
+                <p data-i18n="bento2Desc">
+                  Portapapeles OLE completo compatible con Windows Explorer y Escritorio Remoto (RDP), y soporte multi-monitor Per-Monitor V2 DPI.
+                </p>
+              </div>
+            </article>
+
+            <!-- 3. Ctrl+K con acciones explícitas y accesos rápidos (compacto) -->
+            <article class="bento-card bento-narrow" data-reveal data-delay="180">
+              <div class="bento-visual visual-context" aria-hidden="true">
+                <div class="win-menu">
+                  <div class="win-menu-item is-highlight">
+                    <img src="./yex.svg" alt="" width="16" height="16">
+                    <span data-i18n="cmdOpenTerminal">Abrir terminal aquí</span>
+                  </div>
+                  <div class="win-menu-item" data-i18n="cmdCopyPath">Copiar ruta completa</div>
+                  <div class="win-menu-item" data-i18n="cmdSha">Calcular SHA-256</div>
+                  <div class="win-menu-sep"></div>
+                  <div class="win-menu-item" data-i18n="cmdQuickActions">Accesos rápidos personalizables</div>
+                </div>
+              </div>
+              <div class="bento-copy">
+                <h3 data-i18n="bento3Title">Ctrl+K con acciones explícitas y accesos rápidos</h3>
                 <p data-i18n="bento3Desc">
-                  Tus unidades SMB y la Papelera en la misma interfaz, sin bloqueos.
+                  Paleta Ctrl+K con acciones explícitas, accesos rápidos personalizables y opción de explorador de carpetas predeterminado en la versión instalador/portable.
                 </p>
               </div>
             </article>
@@ -476,13 +468,15 @@
                   <span class="stat-pill" data-i18n="pillLangs">7 idiomas</span>
                   <span class="stat-pill" data-i18n="pillTelemetry">0 telemetría</span>
                   <span class="stat-pill" data-i18n="pillOpenSource">Código abierto</span>
+                  <span class="stat-pill" data-i18n="pillDrive">Google Drive</span>
+                  <span class="stat-pill" data-i18n="pillSmb">SMB y Papelera</span>
                   <span class="stat-pill stat-pill-subtle" data-i18n="pillCli">También con CLI</span>
                 </div>
               </div>
               <div class="bento-copy">
                 <h3 data-i18n="bento4Title">Ligero y 100&nbsp;% privado</h3>
                 <p data-i18n="bento4Desc">
-                  ~6 MB, código abierto, auto-refresco por eventos, 7 idiomas y cero telemetría.
+                  ~6 MB, código abierto, auto-refresco por eventos, Google Drive nativo, SMB y Papelera, 7 idiomas y cero telemetría.
                 </p>
               </div>
             </article>
@@ -589,7 +583,7 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <span>© <span id="year">2026</span> yex · MIT</span>
+          <span>© <span id="year">2026</span> yex <span id="versionBadge">v1.4.1</span> · MIT</span>
           <nav class="footer-links" aria-label="Pie de página" data-i18n-aria="footerNavAria">
             <a
               href="https://github.com/haritzmedina/yex"

@@ -495,6 +495,20 @@ button {
   letter-spacing: -0.035em;
 }
 
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0.9rem;
+  padding: 0.3rem 0.82rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent-bright);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 /* 2. VELOCIDAD */
 .metrics-row {
   display: grid;
@@ -778,6 +792,39 @@ button {
   font-size: 0.94rem;
   color: var(--text-muted);
   line-height: 1.45;
+}
+
+/* Bento 1: View modes mini-UI */
+.visual-views {
+  gap: 0.7rem;
+}
+
+.view-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.view-mode {
+  font-size: 0.75rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: 7px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.view-mode.is-active {
+  color: var(--text);
+  background: var(--accent-soft);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+.mini-meta {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-size: 0.7rem;
+  flex: 0 0 auto;
 }
 
 /* Bento 1: Split view mini-UI */

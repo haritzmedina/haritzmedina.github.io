@@ -24,13 +24,14 @@ const SUPPORTED_LANGS = ['es', 'en', 'eu', 'fr', 'de', 'pt', 'it']
 const TRANSLATIONS = {
   es: {
     decimal: ',',
-    pageTitle: 'yex — El explorador de Windows que no se cuelga',
+    pageTitle: 'yex — Un explorador de archivos rápido y personalizable en Rust',
     pageDesc:
-      'yex es el explorador de archivos ligero y ultrarrápido para Windows 10 y 11. Abre al instante, consume 0 % de CPU y vuela incluso con miles de archivos.',
+      'yex es un explorador de archivos rápido y personalizable escrito en Rust. Una alternativa ligera al Explorador de Windows con integraciones para tus aplicaciones.',
     brandAria: 'yex, inicio',
     navAria: 'Navegación principal',
     langSelectAria: 'Idioma',
     navSpeed: 'Velocidad',
+    navSteps: 'Pasos',
     navExperience: 'Experiencia',
     navDownload: 'Descargar',
     menuOpenAria: 'Abrir menú',
@@ -39,9 +40,9 @@ const TRANSLATIONS = {
     themeToDark: 'Cambiar a modo oscuro',
     themeLightLabel: 'Claro',
     themeDarkLabel: 'Oscuro',
-    heroTitle: 'El explorador de Windows que no se cuelga.',
+    heroTitle: 'Un explorador de archivos rápido y personalizable en Rust.',
     heroSubtitle:
-      'Abre al instante, consume 0 % de CPU y vuela incluso con miles de archivos.',
+      'Una alternativa ligera al Explorador de Windows, hecha para trabajar más rápido e integrarse con tus aplicaciones.',
     heroDownload: 'Descargar gratis',
     copyWingetAria: 'Copiar comando winget install hmsoft.yex',
     copyBtn: 'Copiar',
@@ -51,6 +52,7 @@ const TRANSLATIONS = {
     copyErrLive: 'No se pudo copiar el comando.',
     heroDarkAlt: 'Interfaz de yex en modo oscuro para Windows',
     heroLightAlt: 'Interfaz de yex en modo claro para Windows',
+    ogImageAlt: 'Captura de yex en modo oscuro',
     speedTitle: 'Sin esperas. Sin ventiladores.',
     metricStartup: 'Listo desde cero',
     metricIdle: 'Cuando no lo usas',
@@ -65,43 +67,60 @@ const TRANSLATIONS = {
     compareDark: 'Modo oscuro',
     compareHint: 'Arrastra para comparar',
     compareLight: 'Modo claro',
-    whatsNewEyebrow: 'Novedades de la v1.4.1',
+    stepsEyebrow: 'Ctrl+K e integraciones',
+    stepsTitle: 'Tres pasos para trabajar más rápido.',
+    stepsTabsAria: 'Pasos de uso',
+    step1Label: 'Paso 1',
+    step1Title: 'Explora y selecciona',
+    step1Desc:
+      'Navega por tus carpetas con pestañas y vistas rápidas y selecciona cualquier archivo o carpeta.',
+    step1Alt: 'yex en modo oscuro mostrando carpetas y archivos',
+    step2Label: 'Paso 2',
+    step2Title: 'Pulsa Ctrl+K y escribe',
+    step2Desc:
+      'Filtra al instante comandos, terminales y tus aplicaciones integradas sobre el elemento seleccionado.',
+    step2Alt: 'Paleta Ctrl+K filtrando comandos e integraciones en yex',
+    step3Label: 'Paso 3',
+    step3Title: 'Personaliza tus integraciones',
+    step3Desc:
+      'Activa o añade tus propias herramientas (editores, terminales o asistentes de IA) desde Ajustes o config.toml.',
+    step3Alt: 'Ajustes de integraciones de yex',
     viewDetails: 'Detalles',
     viewList: 'Lista',
     viewSmall: 'Iconos pequeños',
     viewLarge: 'Iconos grandes',
     viewExtra: 'Iconos gigantes',
-    viewZoomMeta: 'Ctrl+rueda · zoom',
-    viewThumbMeta: 'Miniatura nativa',
-    viewColumnsMeta: 'Columnas redimensionables · doble clic para autoajustar',
-    bento1Title: '5 modos de vista con zoom y columnas a medida',
-    bento1Desc:
-      'Detalles, Lista, Iconos pequeños, grandes y gigantes; zoom con Ctrl+rueda, columnas redimensionables con autoajuste por doble clic y miniaturas nativas de vídeo y documentos.',
-    oleChipTitle: 'Portapapeles OLE',
-    oleChipSub: 'Compatible con Explorador y RDP',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Nítido en multi-monitor',
-    bento2Title: 'Portapapeles OLE y DPI multi-monitor',
-    bento2Desc:
-      'Portapapeles OLE completo compatible con Windows Explorer y Escritorio Remoto (RDP), y soporte multi-monitor Per-Monitor V2 DPI.',
+    basicsTab1: 'Descargas',
+    basicsTab2: 'Proyectos',
+    basicsSearch: 'Buscar en la carpeta…',
+    appChipMore: '+ tus apps',
+    paletteKbd: 'Ctrl+K',
+    paletteSearch: 'Escribe un comando…',
     cmdOpenTerminal: 'Abrir terminal aquí',
-    cmdCopyPath: 'Copiar ruta completa',
-    cmdSha: 'Calcular SHA-256',
-    cmdQuickActions: 'Accesos rápidos personalizables',
-    bento3Title: 'Ctrl+K con acciones explícitas y accesos rápidos',
+    cmdChangeView: 'Cambiar vista',
+    cmdChangeTheme: 'Cambiar tema',
+    cmdRunIntegration: 'Ejecutar integración',
+    bento1Title: 'Integración con tus aplicaciones',
+    bento1Desc:
+      'Detecta automáticamente tus herramientas habituales (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) y añade integraciones personalizadas para abrir carpetas o archivos con cualquier app, terminal o herramienta de IA desde el menú contextual y Ctrl+K.',
+    bento2Title: 'Funcionalidades básicas del día a día',
+    bento2Desc:
+      'Pestañas en la barra superior, 5 modos de vista con zoom y miniaturas, búsqueda y filtrado instantáneo, vista previa, navegación de archivos .zip, renombrado en lote y papelera integrada.',
+    bento3Title: 'Paleta rápida Ctrl+K',
     bento3Desc:
-      'Paleta Ctrl+K con acciones explícitas, accesos rápidos personalizables y opción de explorador de carpetas predeterminado en la versión instalador/portable.',
+      'Pulsa Ctrl+K para lanzar acciones sobre el archivo o carpeta actual, abrir una terminal, cambiar de vista o de tema, o ejecutar cualquiera de tus integraciones sin soltar el teclado.',
+    pillStartup: 'Arranque instantáneo',
+    pillIdle: '0 % CPU en reposo',
+    pillNetwork: 'Carpetas de red',
     pillLangs: '7 idiomas',
     pillTelemetry: '0 telemetría',
     pillOpenSource: 'Código abierto',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB y Papelera',
-    pillCli: 'También con CLI',
-    bento4Title: 'Ligero y 100 % privado',
+    bento4Title: 'Ligero, rápido y privado',
     bento4Desc:
-      '~6 MB, código abierto, auto-refresco por eventos, Google Drive nativo, SMB y Papelera, 7 idiomas y cero telemetría.',
+      '~6 MB, arranque instantáneo, 0 % de CPU en reposo, carpetas de red, 7 idiomas, código abierto y cero telemetría.',
     ctaTitle: 'Cambia de explorador en 10 segundos.',
     ctaDownload: 'Descargar yex (.exe)',
+    ctaPortable: 'Portable (.zip)',
     docGuide: 'Guía de uso',
     docIntegrations: 'Integraciones personalizadas',
     docLlms: 'llms.txt (IA)',
@@ -115,13 +134,14 @@ const TRANSLATIONS = {
   },
   en: {
     decimal: '.',
-    pageTitle: 'yex — The Windows file explorer that never freezes',
+    pageTitle: 'yex — A fast, customizable file explorer written in Rust',
     pageDesc:
-      'yex is a lightweight, ultra-fast file explorer for Windows 10 and 11. Instant startup, 0% idle CPU, and effortless speed even with thousands of files.',
+      'yex is a fast, customizable file explorer written in Rust. A lightweight replacement for Windows Explorer with integrations for your apps.',
     brandAria: 'yex, home',
     navAria: 'Main navigation',
     langSelectAria: 'Language',
     navSpeed: 'Speed',
+    navSteps: 'Steps',
     navExperience: 'Experience',
     navDownload: 'Download',
     menuOpenAria: 'Open menu',
@@ -130,9 +150,9 @@ const TRANSLATIONS = {
     themeToDark: 'Switch to dark mode',
     themeLightLabel: 'Light',
     themeDarkLabel: 'Dark',
-    heroTitle: 'The Windows file explorer that never freezes.',
+    heroTitle: 'A fast, customizable file explorer written in Rust.',
     heroSubtitle:
-      'Starts instantly, uses 0% idle CPU, and flies even with thousands of files.',
+      'A lightweight replacement for Windows Explorer, built for speed and seamless integration with your apps.',
     heroDownload: 'Download free',
     copyWingetAria: 'Copy winget install hmsoft.yex command',
     copyBtn: 'Copy',
@@ -142,6 +162,7 @@ const TRANSLATIONS = {
     copyErrLive: 'Could not copy the command.',
     heroDarkAlt: 'yex dark mode interface on Windows',
     heroLightAlt: 'yex light mode interface on Windows',
+    ogImageAlt: 'Screenshot of yex in dark mode',
     speedTitle: 'No waiting. No fan noise.',
     metricStartup: 'Cold start ready',
     metricIdle: 'When idle',
@@ -156,43 +177,60 @@ const TRANSLATIONS = {
     compareDark: 'Dark mode',
     compareHint: 'Drag to compare',
     compareLight: 'Light mode',
-    whatsNewEyebrow: 'What’s new in v1.4.1',
+    stepsEyebrow: 'Ctrl+K & integrations',
+    stepsTitle: 'Three steps to work faster.',
+    stepsTabsAria: 'Usage steps',
+    step1Label: 'Step 1',
+    step1Title: 'Browse and select',
+    step1Desc:
+      'Browse your folders with tabs and fast views, then select any file or folder.',
+    step1Alt: 'yex in dark mode showing folders and files',
+    step2Label: 'Step 2',
+    step2Title: 'Press Ctrl+K and type',
+    step2Desc:
+      'Instantly filter commands, terminals and your integrated apps for the selected item.',
+    step2Alt: 'Ctrl+K palette filtering commands and integrations in yex',
+    step3Label: 'Step 3',
+    step3Title: 'Customize your integrations',
+    step3Desc:
+      'Enable or add your own tools (editors, terminals or AI assistants) from Settings or config.toml.',
+    step3Alt: 'yex integrations settings',
     viewDetails: 'Details',
     viewList: 'List',
     viewSmall: 'Small icons',
     viewLarge: 'Large icons',
     viewExtra: 'Extra large icons',
-    viewZoomMeta: 'Ctrl+wheel · zoom',
-    viewThumbMeta: 'Native thumbnail',
-    viewColumnsMeta: 'Resizable columns · double-click to autofit',
-    bento1Title: '5 view modes with zoom and custom columns',
-    bento1Desc:
-      'Details, List, Small, Large and Extra large icons; Ctrl+wheel zoom, resizable columns with double-click autofit, and native video/document thumbnails.',
-    oleChipTitle: 'OLE clipboard',
-    oleChipSub: 'Explorer & RDP compatible',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Sharp across monitors',
-    bento2Title: 'OLE clipboard & multi-monitor DPI',
-    bento2Desc:
-      'Full OLE clipboard compatible with Windows Explorer and Remote Desktop (RDP), plus Per-Monitor V2 DPI multi-monitor support.',
+    basicsTab1: 'Downloads',
+    basicsTab2: 'Projects',
+    basicsSearch: 'Search this folder…',
+    appChipMore: '+ your apps',
+    paletteKbd: 'Ctrl+K',
+    paletteSearch: 'Type a command…',
     cmdOpenTerminal: 'Open terminal here',
-    cmdCopyPath: 'Copy full path',
-    cmdSha: 'Compute SHA-256',
-    cmdQuickActions: 'Customizable quick actions',
-    bento3Title: 'Ctrl+K with explicit actions and quick actions',
+    cmdChangeView: 'Change view',
+    cmdChangeTheme: 'Change theme',
+    cmdRunIntegration: 'Run integration',
+    bento1Title: 'Integration with your apps',
+    bento1Desc:
+      'Automatically detects the tools you already use (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) and adds custom integrations to open folders or files with any app, terminal or AI tool from the context menu and Ctrl+K.',
+    bento2Title: 'Everyday essentials',
+    bento2Desc:
+      'Tabs in the top bar, 5 view modes with zoom and thumbnails, instant search and filtering, preview, browsing inside .zip files, batch rename, and an integrated Recycle Bin.',
+    bento3Title: 'Quick palette Ctrl+K',
     bento3Desc:
-      'Ctrl+K palette with explicit actions, customizable quick actions, and a default folder explorer option in the installer/portable build.',
+      'Press Ctrl+K to run actions on the current file or folder, open a terminal, change view or theme, or launch any of your integrations without leaving the keyboard.',
+    pillStartup: 'Instant startup',
+    pillIdle: '0% idle CPU',
+    pillNetwork: 'Network folders',
     pillLangs: '7 languages',
     pillTelemetry: '0 telemetry',
     pillOpenSource: 'Open source',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB & Recycle Bin',
-    pillCli: 'Built-in CLI',
-    bento4Title: 'Lightweight & 100% private',
+    bento4Title: 'Lightweight, fast & private',
     bento4Desc:
-      '~6 MB, open source, event-driven auto-refresh, native Google Drive, SMB & Recycle Bin, 7 languages, and zero telemetry.',
+      '~6 MB, instant startup, 0% idle CPU, network folders, 7 languages, open source, and zero telemetry.',
     ctaTitle: 'Switch file explorers in 10 seconds.',
     ctaDownload: 'Download yex (.exe)',
+    ctaPortable: 'Portable (.zip)',
     docGuide: 'User guide',
     docIntegrations: 'Custom integrations',
     docLlms: 'llms.txt (AI)',
@@ -206,13 +244,14 @@ const TRANSLATIONS = {
   },
   eu: {
     decimal: ',',
-    pageTitle: 'yex — Inoiz trabatzen ez den Windows esploratzailea',
+    pageTitle: 'yex — Rust-en idatzitako fitxategi-esploratzaile azkarra eta pertsonalizagarria',
     pageDesc:
-      'yex Windows 10 eta 11rako fitxategi-esploratzaile arin eta ultraazkarra da. Berehala irekitzen da, % 0 CPU kontsumitzen du eta milaka fitxategirekin ere hegan egiten du.',
+      'yex Rust-en idatzitako fitxategi-esploratzaile azkarra eta pertsonalizagarria da. Windows-eko Esploratzailearen alternatiba arina, zure aplikazioekin integratzeko.',
     brandAria: 'yex, hasiera',
     navAria: 'Nabigazio nagusia',
     langSelectAria: 'Hizkuntza',
     navSpeed: 'Abiadura',
+    navSteps: 'Urratsak',
     navExperience: 'Esperientzia',
     navDownload: 'Deskargatu',
     menuOpenAria: 'Ireki menua',
@@ -221,9 +260,9 @@ const TRANSLATIONS = {
     themeToDark: 'Aldatu modu ilunera',
     themeLightLabel: 'Argia',
     themeDarkLabel: 'Iluna',
-    heroTitle: 'Inoiz trabatzen ez den Windows esploratzailea.',
+    heroTitle: 'Rust-en idatzitako fitxategi-esploratzaile azkarra eta pertsonalizagarria.',
     heroSubtitle:
-      'Berehala irekitzen da, % 0 CPU erabiltzen du eta milaka fitxategirekin ere hegan egiten du.',
+      'Windows-eko Esploratzailearen ordezko arina, azkarrago lan egiteko eta zure aplikazioekin integratzeko prestatua.',
     heroDownload: 'Deskargatu doan',
     copyWingetAria: 'Kopiatu winget install hmsoft.yex komandoa',
     copyBtn: 'Kopiatu',
@@ -233,6 +272,7 @@ const TRANSLATIONS = {
     copyErrLive: 'Ezin izan da komandoa kopiatu.',
     heroDarkAlt: 'yex interfazea modu ilunean Windows-en',
     heroLightAlt: 'yex interfazea modu argian Windows-en',
+    ogImageAlt: 'yex modu iluneko pantaila-argazkia',
     speedTitle: 'Itxaronaldirik gabe. Haizagailurik gabe.',
     metricStartup: 'Hutsetik prest',
     metricIdle: 'Erabiltzen ez duzunean',
@@ -247,43 +287,60 @@ const TRANSLATIONS = {
     compareDark: 'Modu iluna',
     compareHint: 'Arrastatu konparatzeko',
     compareLight: 'Modu argia',
-    whatsNewEyebrow: 'v1.4.1 berrikuntzak',
+    stepsEyebrow: 'Ctrl+K eta integrazioak',
+    stepsTitle: 'Hiru urrats azkarrago lan egiteko.',
+    stepsTabsAria: 'Erabilera-urratsak',
+    step1Label: '1. urratsa',
+    step1Title: 'Arakatu eta hautatu',
+    step1Desc:
+      'Nabigatu zure karpetetan fitxa eta ikuspegi azkarrekin, eta hautatu edozein fitxategi edo karpeta.',
+    step1Alt: 'yex modu ilunean karpetak eta fitxategiak erakusten',
+    step2Label: '2. urratsa',
+    step2Title: 'Sakatu Ctrl+K eta idatzi',
+    step2Desc:
+      'Iragazi berehala komandoak, terminalak eta zure aplikazio integratuak hautatutako elementuan.',
+    step2Alt: 'Ctrl+K paleta komandoak eta integrazioak iragazten yex-en',
+    step3Label: '3. urratsa',
+    step3Title: 'Pertsonalizatu zure integrazioak',
+    step3Desc:
+      'Aktibatu edo gehitu zure tresnak (editoreak, terminalak edo AA laguntzaileak) Ezarpenetatik edo config.toml fitxategitik.',
+    step3Alt: 'yex integrazioen ezarpenak',
     viewDetails: 'Xehetasunak',
     viewList: 'Zerrenda',
     viewSmall: 'Ikono txikiak',
     viewLarge: 'Ikono handiak',
     viewExtra: 'Ikono erraldoiak',
-    viewZoomMeta: 'Ctrl+gurpila · zoom',
-    viewThumbMeta: 'Miniatura natiboa',
-    viewColumnsMeta: 'Zutabe aldagarriak · klik bikoitza doitzen',
-    bento1Title: '5 ikuspegi modu zoomarekin eta neurrira egindako zutabeekin',
-    bento1Desc:
-      'Xehetasunak, Zerrenda, Ikono txikiak, handiak eta erraldoiak; zoom Ctrl+gurpilarekin, zutabe aldagarriak klik bikoitzarekin automatikoki doituta eta bideo eta dokumentuen miniatura natiboak.',
-    oleChipTitle: 'OLE arbelea',
-    oleChipSub: 'Esploratzailearekin eta RDP-rekin bateragarria',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Zorrotza multi-monitoretan',
-    bento2Title: 'OLE arbelea eta DPI multimonitorea',
-    bento2Desc:
-      'Windows Explorer eta Urruneko Mahaigainarekin (RDP) bateragarria den OLE arbelea, eta Per-Monitor V2 DPI sostengua multi-monitoretan.',
+    basicsTab1: 'Deskargak',
+    basicsTab2: 'Proiektuak',
+    basicsSearch: 'Bilatu karpeta honetan…',
+    appChipMore: '+ zure aplikazioak',
+    paletteKbd: 'Ctrl+K',
+    paletteSearch: 'Idatzi komando bat…',
     cmdOpenTerminal: 'Ireki terminala hemen',
-    cmdCopyPath: 'Kopiatu bide osoa',
-    cmdSha: 'Kalkulatu SHA-256',
-    cmdQuickActions: 'Sarbide azkar pertsonalizagarriak',
-    bento3Title: 'Ctrl+K ekintza esplizituekin eta sarbide azkarrekin',
+    cmdChangeView: 'Aldatu ikuspegia',
+    cmdChangeTheme: 'Aldatu gaia',
+    cmdRunIntegration: 'Exekutatu integrazioa',
+    bento1Title: 'Integrazioa zure aplikazioekin',
+    bento1Desc:
+      'Zure ohiko tresnak automatikoki detektatzen ditu (VS Code, 7-Zip, VLC, Notepad++, Terminala, Google Drive) eta integrazio pertsonalizatuak gehitzen ditu karpetak edo fitxategiak edozein aplikazio, terminal edo AA tresnarekin irekitzeko, menu kontestualetik eta Ctrl+K-tik.',
+    bento2Title: 'Eguneroko oinarrizko funtzionalitateak',
+    bento2Desc:
+      'Goiko barran fitxak, 5 ikuspegi modu zoomarekin eta miniaturekin, berehalako bilaketa eta iragazketa, aurrebista, .zip fitxategien nabigazioa, lote-berrizendatzea eta zaborrontzi integratua.',
+    bento3Title: 'Ctrl+K paleta azkarra',
     bento3Desc:
-      'Ctrl+K paleta ekintza esplizituekin, sarbide azkar pertsonalizagarriekin eta karpeta-esploratzaile lehenetsia aukeratzeko aukerarekin instalatzaile/portable bertsioan.',
+      'Sakatu Ctrl+K uneko fitxategian edo karpetan ekintzak exekutatzeko, terminal bat irekitzeko, ikuspegia edo gaia aldatzeko, edo zure integrazioetako edozein abiarazteko teklatua utzi gabe.',
+    pillStartup: 'Berehalako abiaraztea',
+    pillIdle: '% 0 CPU atsedenean',
+    pillNetwork: 'Sare-karpetak',
     pillLangs: '7 hizkuntza',
     pillTelemetry: '0 telemetria',
     pillOpenSource: 'Kode irekia',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB eta Zakarrontzia',
-    pillCli: 'CLI-arekin ere bai',
-    bento4Title: 'Arina eta % 100 pribatua',
+    bento4Title: 'Arina, azkarra eta pribatua',
     bento4Desc:
-      '~6 MB, kode irekia, freskatze automatikoa, Google Drive natiboa, SMB eta Zakarrontzia, 7 hizkuntza eta zero telemetria.',
+      '~6 MB, berehalako abiaraztea, % 0 CPU atsedenean, sare-karpetak, 7 hizkuntza, kode irekia eta zero telemetria.',
     ctaTitle: 'Aldatu esploratzailea 10 segundotan.',
     ctaDownload: 'Deskargatu yex (.exe)',
+    ctaPortable: 'Portable (.zip)',
     docGuide: 'Erabilera-gida',
     docIntegrations: 'Integrazio pertsonalizatuak',
     docLlms: 'llms.txt (AA)',
@@ -297,13 +354,14 @@ const TRANSLATIONS = {
   },
   fr: {
     decimal: ',',
-    pageTitle: 'yex — L’explorateur Windows qui ne se fige jamais',
+    pageTitle: 'yex — Un explorateur de fichiers rapide et personnalisable en Rust',
     pageDesc:
-      'yex est l’explorateur de fichiers léger et ultrarapide pour Windows 10 et 11. Démarrage instantané, 0 % de CPU au repos et fluidité totale même avec des milliers de fichiers.',
+      'yex est un explorateur de fichiers rapide et personnalisable écrit en Rust. Une alternative légère à l’Explorateur Windows, avec des intégrations pour vos applications.',
     brandAria: 'yex, accueil',
     navAria: 'Navigation principale',
     langSelectAria: 'Langue',
     navSpeed: 'Vitesse',
+    navSteps: 'Étapes',
     navExperience: 'Expérience',
     navDownload: 'Télécharger',
     menuOpenAria: 'Ouvrir le menu',
@@ -312,9 +370,9 @@ const TRANSLATIONS = {
     themeToDark: 'Passer en mode sombre',
     themeLightLabel: 'Clair',
     themeDarkLabel: 'Sombre',
-    heroTitle: 'L’explorateur Windows qui ne se fige jamais.',
+    heroTitle: 'Un explorateur de fichiers rapide et personnalisable, écrit en Rust.',
     heroSubtitle:
-      'S’ouvre instantanément, consomme 0 % de CPU et file même avec des milliers de fichiers.',
+      'Une alternative légère à l’Explorateur Windows, conçue pour travailler plus vite et s’intégrer à vos applications.',
     heroDownload: 'Télécharger gratuitement',
     copyWingetAria: 'Copier la commande winget install hmsoft.yex',
     copyBtn: 'Copier',
@@ -324,6 +382,7 @@ const TRANSLATIONS = {
     copyErrLive: 'Impossible de copier la commande.',
     heroDarkAlt: 'Interface de yex en mode sombre sur Windows',
     heroLightAlt: 'Interface de yex en mode clair sur Windows',
+    ogImageAlt: 'Capture de yex en mode sombre',
     speedTitle: 'Sans attente. Sans ventilateurs.',
     metricStartup: 'Prêt à froid',
     metricIdle: 'Au repos',
@@ -338,43 +397,60 @@ const TRANSLATIONS = {
     compareDark: 'Mode sombre',
     compareHint: 'Glisser pour comparer',
     compareLight: 'Mode clair',
-    whatsNewEyebrow: 'Nouveautés de la v1.4.1',
+    stepsEyebrow: 'Ctrl+K et intégrations',
+    stepsTitle: 'Trois étapes pour travailler plus vite.',
+    stepsTabsAria: 'Étapes d’utilisation',
+    step1Label: 'Étape 1',
+    step1Title: 'Explorer et sélectionner',
+    step1Desc:
+      'Parcourez vos dossiers avec des onglets et des vues rapides, puis sélectionnez n’importe quel fichier ou dossier.',
+    step1Alt: 'yex en mode sombre affichant dossiers et fichiers',
+    step2Label: 'Étape 2',
+    step2Title: 'Appuyez sur Ctrl+K et tapez',
+    step2Desc:
+      'Filtrez instantanément les commandes, terminaux et applications intégrées pour l’élément sélectionné.',
+    step2Alt: 'Palette Ctrl+K filtrant commandes et intégrations dans yex',
+    step3Label: 'Étape 3',
+    step3Title: 'Personnalisez vos intégrations',
+    step3Desc:
+      'Activez ou ajoutez vos propres outils (éditeurs, terminaux ou assistants d’IA) depuis les Paramètres ou config.toml.',
+    step3Alt: 'Paramètres des intégrations de yex',
     viewDetails: 'Détails',
     viewList: 'Liste',
     viewSmall: 'Petites icônes',
     viewLarge: 'Grandes icônes',
     viewExtra: 'Très grandes icônes',
-    viewZoomMeta: 'Ctrl+molette · zoom',
-    viewThumbMeta: 'Miniature native',
-    viewColumnsMeta: 'Colonnes redimensionnables · double-clic pour ajuster',
-    bento1Title: '5 modes d’affichage avec zoom et colonnes sur mesure',
-    bento1Desc:
-      'Détails, Liste, Petites, Grandes et Très grandes icônes ; zoom avec Ctrl+molette, colonnes redimensionnables avec ajustement par double-clic et miniatures natives pour vidéos et documents.',
-    oleChipTitle: 'Presse-papiers OLE',
-    oleChipSub: 'Compatible Explorateur et RDP',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Net sur plusieurs écrans',
-    bento2Title: 'Presse-papiers OLE et DPI multi-écrans',
-    bento2Desc:
-      'Presse-papiers OLE complet compatible avec l’Explorateur Windows et le Bureau à distance (RDP), et prise en charge multi-écrans Per-Monitor V2 DPI.',
+    basicsTab1: 'Téléchargements',
+    basicsTab2: 'Projets',
+    basicsSearch: 'Rechercher dans le dossier…',
+    appChipMore: '+ vos apps',
+    paletteKbd: 'Ctrl+K',
+    paletteSearch: 'Tapez une commande…',
     cmdOpenTerminal: 'Ouvrir un terminal ici',
-    cmdCopyPath: 'Copier le chemin complet',
-    cmdSha: 'Calculer SHA-256',
-    cmdQuickActions: 'Actions rapides personnalisables',
-    bento3Title: 'Ctrl+K avec actions explicites et actions rapides',
+    cmdChangeView: 'Changer de vue',
+    cmdChangeTheme: 'Changer de thème',
+    cmdRunIntegration: 'Lancer une intégration',
+    bento1Title: 'Intégration avec vos applications',
+    bento1Desc:
+      'Détecte automatiquement vos outils habituels (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) et ajoute des intégrations personnalisées pour ouvrir dossiers ou fichiers avec n’importe quelle app, terminal ou outil d’IA depuis le menu contextuel et Ctrl+K.',
+    bento2Title: 'Fonctions essentielles du quotidien',
+    bento2Desc:
+      'Onglets dans la barre supérieure, 5 modes d’affichage avec zoom et miniatures, recherche et filtrage instantanés, aperçu, navigation dans les fichiers .zip, renommage par lot et corbeille intégrée.',
+    bento3Title: 'Palette rapide Ctrl+K',
     bento3Desc:
-      'Palette Ctrl+K avec actions explicites, actions rapides personnalisables et option d’explorateur de dossiers par défaut dans la version installateur/portable.',
+      'Appuyez sur Ctrl+K pour lancer des actions sur le fichier ou dossier actuel, ouvrir un terminal, changer de vue ou de thème, ou exécuter l’une de vos intégrations sans quitter le clavier.',
+    pillStartup: 'Démarrage instantané',
+    pillIdle: '0 % CPU au repos',
+    pillNetwork: 'Dossiers réseau',
     pillLangs: '7 langues',
     pillTelemetry: '0 télémétrie',
     pillOpenSource: 'Open source',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB et Corbeille',
-    pillCli: 'CLI intégrée',
-    bento4Title: 'Léger et 100 % privé',
+    bento4Title: 'Léger, rapide et privé',
     bento4Desc:
-      '~6 Mo, open source, rafraîchissement automatique, Google Drive natif, SMB et Corbeille, 7 langues et zéro télémétrie.',
+      '~6 Mo, démarrage instantané, 0 % de CPU au repos, dossiers réseau, 7 langues, open source et zéro télémétrie.',
     ctaTitle: 'Changez d’explorateur en 10 secondes.',
     ctaDownload: 'Télécharger yex (.exe)',
+    ctaPortable: 'Portable (.zip)',
     docGuide: 'Guide d’utilisation',
     docIntegrations: 'Intégrations personnalisées',
     docLlms: 'llms.txt (IA)',
@@ -388,13 +464,14 @@ const TRANSLATIONS = {
   },
   de: {
     decimal: ',',
-    pageTitle: 'yex — Der Windows-Explorer, der nie einfriert',
+    pageTitle: 'yex — Ein schneller, anpassbarer Datei-Explorer in Rust',
     pageDesc:
-      'yex ist der leichte, ultraschnelle Datei-Explorer für Windows 10 und 11. Sofortstart, 0 % CPU im Leerlauf und volle Geschwindigkeit selbst bei Tausenden Dateien.',
+      'yex ist ein schneller, anpassbarer Datei-Explorer, geschrieben in Rust. Eine leichte Alternative zum Windows-Explorer mit Integrationen für Ihre Apps.',
     brandAria: 'yex, Startseite',
     navAria: 'Hauptnavigation',
     langSelectAria: 'Sprache',
     navSpeed: 'Tempo',
+    navSteps: 'Schritte',
     navExperience: 'Erlebnis',
     navDownload: 'Download',
     menuOpenAria: 'Menü öffnen',
@@ -403,9 +480,9 @@ const TRANSLATIONS = {
     themeToDark: 'Zum dunklen Modus wechseln',
     themeLightLabel: 'Hell',
     themeDarkLabel: 'Dunkel',
-    heroTitle: 'Der Windows-Explorer, der nie einfriert.',
+    heroTitle: 'Ein schneller, anpassbarer Datei-Explorer, geschrieben in Rust.',
     heroSubtitle:
-      'Startet sofort, verbraucht 0 % CPU im Leerlauf und fliegt selbst bei Tausenden Dateien.',
+      'Eine leichte Alternative zum Windows-Explorer – für schnelleres Arbeiten und die nahtlose Integration in Ihre Apps.',
     heroDownload: 'Kostenlos laden',
     copyWingetAria: 'Befehl winget install hmsoft.yex kopieren',
     copyBtn: 'Kopieren',
@@ -415,6 +492,7 @@ const TRANSLATIONS = {
     copyErrLive: 'Befehl konnte nicht kopiert werden.',
     heroDarkAlt: 'yex im Dunkelmodus unter Windows',
     heroLightAlt: 'yex im Hellmodus unter Windows',
+    ogImageAlt: 'Screenshot von yex im Dunkelmodus',
     speedTitle: 'Kein Warten. Keine Lüfter.',
     metricStartup: 'Kaltstartbereit',
     metricIdle: 'Im Leerlauf',
@@ -429,43 +507,60 @@ const TRANSLATIONS = {
     compareDark: 'Dunkelmodus',
     compareHint: 'Zum Vergleichen ziehen',
     compareLight: 'Hellmodus',
-    whatsNewEyebrow: 'Neu in v1.4.1',
+    stepsEyebrow: 'Strg+K & Integrationen',
+    stepsTitle: 'Drei Schritte für schnelleres Arbeiten.',
+    stepsTabsAria: 'Bedienungsschritte',
+    step1Label: 'Schritt 1',
+    step1Title: 'Durchsuchen und auswählen',
+    step1Desc:
+      'Navigieren Sie mit Tabs und schnellen Ansichten durch Ihre Ordner und wählen Sie eine beliebige Datei oder einen Ordner aus.',
+    step1Alt: 'yex im Dunkelmodus mit Ordnern und Dateien',
+    step2Label: 'Schritt 2',
+    step2Title: 'Strg+K drücken und tippen',
+    step2Desc:
+      'Filtern Sie Befehle, Terminals und Ihre integrierten Apps für das ausgewählte Element sofort.',
+    step2Alt: 'Strg+K-Palette filtert Befehle und Integrationen in yex',
+    step3Label: 'Schritt 3',
+    step3Title: 'Integrationen anpassen',
+    step3Desc:
+      'Aktivieren oder fügen Sie eigene Tools hinzu (Editoren, Terminals oder KI-Assistenten) – über die Einstellungen oder config.toml.',
+    step3Alt: 'Integrationseinstellungen von yex',
     viewDetails: 'Details',
     viewList: 'Liste',
     viewSmall: 'Kleine Symbole',
     viewLarge: 'Große Symbole',
     viewExtra: 'Sehr große Symbole',
-    viewZoomMeta: 'Strg+Mausrad · Zoom',
-    viewThumbMeta: 'Native Miniaturansicht',
-    viewColumnsMeta: 'Breitenanpassbare Spalten · Doppelklick zum Autofit',
-    bento1Title: '5 Ansichten mit Zoom und anpassbaren Spalten',
-    bento1Desc:
-      'Details, Liste, Kleine, Große und Sehr große Symbole; Zoom per Strg+Mausrad, Spalten per Doppelklick automatisch anpassen und native Miniaturansichten für Videos und Dokumente.',
-    oleChipTitle: 'OLE-Zwischenablage',
-    oleChipSub: 'Kompatibel mit Explorer & RDP',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Scharf auf mehreren Monitoren',
-    bento2Title: 'OLE-Zwischenablage & Multi-Monitor-DPI',
-    bento2Desc:
-      'Vollständige OLE-Zwischenablage kompatibel mit Windows Explorer und Remotedesktop (RDP) sowie Per-Monitor-V2-DPI-Unterstützung für mehrere Monitore.',
+    basicsTab1: 'Downloads',
+    basicsTab2: 'Projekte',
+    basicsSearch: 'Ordner durchsuchen…',
+    appChipMore: '+ Ihre Apps',
+    paletteKbd: 'Strg+K',
+    paletteSearch: 'Befehl eingeben…',
     cmdOpenTerminal: 'Terminal hier öffnen',
-    cmdCopyPath: 'Vollständigen Pfad kopieren',
-    cmdSha: 'SHA-256 berechnen',
-    cmdQuickActions: 'Anpassbare Schnellaktionen',
-    bento3Title: 'Strg+K mit expliziten Aktionen und Schnellaktionen',
+    cmdChangeView: 'Ansicht wechseln',
+    cmdChangeTheme: 'Design wechseln',
+    cmdRunIntegration: 'Integration ausführen',
+    bento1Title: 'Integration mit Ihren Apps',
+    bento1Desc:
+      'Erkennt Ihre gewohnten Tools automatisch (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) und fügt eigene Integrationen hinzu, um Ordner oder Dateien mit jeder App, jedem Terminal oder KI-Tool über das Kontextmenü und Strg+K zu öffnen.',
+    bento2Title: 'Wichtige Grundfunktionen für jeden Tag',
+    bento2Desc:
+      'Tabs in der oberen Leiste, 5 Ansichten mit Zoom und Miniaturansichten, sofortige Suche und Filterung, Vorschau, Navigation in .zip-Dateien, Batch-Umbenennen und integrierter Papierkorb.',
+    bento3Title: 'Schnellpalette Strg+K',
     bento3Desc:
-      'Strg+K-Palette mit expliziten Aktionen, anpassbaren Schnellaktionen und Option für den Standard-Ordner-Explorer in der Installer-/Portable-Version.',
+      'Drücken Sie Strg+K, um Aktionen für die aktuelle Datei oder den aktuellen Ordner auszuführen, ein Terminal zu öffnen, Ansicht oder Design zu wechseln oder eine Ihrer Integrationen zu starten – ohne die Tastatur zu verlassen.',
+    pillStartup: 'Sofortstart',
+    pillIdle: '0 % CPU im Leerlauf',
+    pillNetwork: 'Netzwerkordner',
     pillLangs: '7 Sprachen',
     pillTelemetry: '0 Telemetrie',
     pillOpenSource: 'Open Source',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB & Papierkorb',
-    pillCli: 'Mit CLI',
-    bento4Title: 'Leicht & 100 % privat',
+    bento4Title: 'Leicht, schnell & privat',
     bento4Desc:
-      '~6 MB, Open Source, Auto-Aktualisierung per Events, natives Google Drive, SMB & Papierkorb, 7 Sprachen und null Telemetrie.',
+      '~6 MB, Sofortstart, 0 % CPU im Leerlauf, Netzwerkordner, 7 Sprachen, Open Source und null Telemetrie.',
     ctaTitle: 'Wechseln Sie den Explorer in 10 Sekunden.',
     ctaDownload: 'yex herunterladen (.exe)',
+    ctaPortable: 'Portable (.zip)',
     docGuide: 'Benutzerhandbuch',
     docIntegrations: 'Eigene Integrationen',
     docLlms: 'llms.txt (KI)',
@@ -479,13 +574,14 @@ const TRANSLATIONS = {
   },
   pt: {
     decimal: ',',
-    pageTitle: 'yex — O explorador do Windows que não trava',
+    pageTitle: 'yex — Um explorador de ficheiros rápido e personalizável em Rust',
     pageDesc:
-      'yex é o explorador de ficheiros leve e ultrarrápido para Windows 10 e 11. Abre num instante, consome 0 % de CPU e voa mesmo com milhares de ficheiros.',
+      'yex é um explorador de ficheiros rápido e personalizável escrito em Rust. Uma alternativa leve ao Explorador do Windows, com integrações para as suas aplicações.',
     brandAria: 'yex, início',
     navAria: 'Navegação principal',
     langSelectAria: 'Idioma',
     navSpeed: 'Velocidade',
+    navSteps: 'Passos',
     navExperience: 'Experiência',
     navDownload: 'Transferir',
     menuOpenAria: 'Abrir menu',
@@ -494,9 +590,9 @@ const TRANSLATIONS = {
     themeToDark: 'Mudar para modo escuro',
     themeLightLabel: 'Claro',
     themeDarkLabel: 'Escuro',
-    heroTitle: 'O explorador do Windows que não trava.',
+    heroTitle: 'Um explorador de ficheiros rápido e personalizável, escrito em Rust.',
     heroSubtitle:
-      'Abre num instante, consome 0 % de CPU e voa mesmo com milhares de ficheiros.',
+      'Uma alternativa leve ao Explorador do Windows, feita para trabalhar mais depressa e integrar-se com as suas aplicações.',
     heroDownload: 'Transferir grátis',
     copyWingetAria: 'Copiar comando winget install hmsoft.yex',
     copyBtn: 'Copiar',
@@ -506,6 +602,7 @@ const TRANSLATIONS = {
     copyErrLive: 'Não foi possível copiar o comando.',
     heroDarkAlt: 'Interface do yex em modo escuro no Windows',
     heroLightAlt: 'Interface do yex em modo claro no Windows',
+    ogImageAlt: 'Captura do yex em modo escuro',
     speedTitle: 'Sem esperas. Sem ventoinhas.',
     metricStartup: 'Pronto do zero',
     metricIdle: 'Em repouso',
@@ -520,43 +617,60 @@ const TRANSLATIONS = {
     compareDark: 'Modo escuro',
     compareHint: 'Arraste para comparar',
     compareLight: 'Modo claro',
-    whatsNewEyebrow: 'Novidades da v1.4.1',
+    stepsEyebrow: 'Ctrl+K e integrações',
+    stepsTitle: 'Três passos para trabalhar mais depressa.',
+    stepsTabsAria: 'Passos de utilização',
+    step1Label: 'Passo 1',
+    step1Title: 'Explorar e selecionar',
+    step1Desc:
+      'Navegue pelas suas pastas com separadores e vistas rápidas e selecione qualquer ficheiro ou pasta.',
+    step1Alt: 'yex em modo escuro a mostrar pastas e ficheiros',
+    step2Label: 'Passo 2',
+    step2Title: 'Prima Ctrl+K e escreva',
+    step2Desc:
+      'Filtre instantaneamente comandos, terminais e as suas aplicações integradas para o item selecionado.',
+    step2Alt: 'Paleta Ctrl+K a filtrar comandos e integrações no yex',
+    step3Label: 'Passo 3',
+    step3Title: 'Personalize as suas integrações',
+    step3Desc:
+      'Ative ou adicione as suas próprias ferramentas (editores, terminais ou assistentes de IA) nas Definições ou em config.toml.',
+    step3Alt: 'Definições de integrações do yex',
     viewDetails: 'Detalhes',
     viewList: 'Lista',
     viewSmall: 'Ícones pequenos',
     viewLarge: 'Ícones grandes',
     viewExtra: 'Ícones gigantes',
-    viewZoomMeta: 'Ctrl+roda · zoom',
-    viewThumbMeta: 'Miniatura nativa',
-    viewColumnsMeta: 'Colunas redimensionáveis · duplo clique para ajustar',
-    bento1Title: '5 modos de vista com zoom e colunas à medida',
-    bento1Desc:
-      'Detalhes, Lista, Ícones pequenos, grandes e gigantes; zoom com Ctrl+roda, colunas redimensionáveis com autoajuste por duplo clique e miniaturas nativas de vídeo e documentos.',
-    oleChipTitle: 'Área de transferência OLE',
-    oleChipSub: 'Compatível com Explorador e RDP',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Nítido em vários monitores',
-    bento2Title: 'Área de transferência OLE e DPI multimonitor',
-    bento2Desc:
-      'Área de transferência OLE completa compatível com o Explorador do Windows e o Ambiente de Trabalho Remoto (RDP), e suporte multimonitor Per-Monitor V2 DPI.',
+    basicsTab1: 'Transferências',
+    basicsTab2: 'Projetos',
+    basicsSearch: 'Pesquisar nesta pasta…',
+    appChipMore: '+ as suas apps',
+    paletteKbd: 'Ctrl+K',
+    paletteSearch: 'Escreva um comando…',
     cmdOpenTerminal: 'Abrir terminal aqui',
-    cmdCopyPath: 'Copiar caminho completo',
-    cmdSha: 'Calcular SHA-256',
-    cmdQuickActions: 'Ações rápidas personalizáveis',
-    bento3Title: 'Ctrl+K com ações explícitas e ações rápidas',
+    cmdChangeView: 'Mudar de vista',
+    cmdChangeTheme: 'Mudar de tema',
+    cmdRunIntegration: 'Executar integração',
+    bento1Title: 'Integração com as suas aplicações',
+    bento1Desc:
+      'Deteta automaticamente as suas ferramentas habituais (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) e adiciona integrações personalizadas para abrir pastas ou ficheiros com qualquer aplicação, terminal ou ferramenta de IA a partir do menu de contexto e Ctrl+K.',
+    bento2Title: 'Funcionalidades básicas do dia a dia',
+    bento2Desc:
+      'Separadores na barra superior, 5 modos de vista com zoom e miniaturas, pesquisa e filtragem instantâneas, pré-visualização, navegação em ficheiros .zip, renomeação em lote e reciclagem integrada.',
+    bento3Title: 'Paleta rápida Ctrl+K',
     bento3Desc:
-      'Paleta Ctrl+K com ações explícitas, ações rápidas personalizáveis e opção de explorador de pastas predefinido na versão instalador/portable.',
+      'Prima Ctrl+K para executar ações no ficheiro ou pasta atual, abrir um terminal, mudar de vista ou de tema, ou executar qualquer uma das suas integrações sem largar o teclado.',
+    pillStartup: 'Arranque instantâneo',
+    pillIdle: '0 % CPU em repouso',
+    pillNetwork: 'Pastas de rede',
     pillLangs: '7 idiomas',
     pillTelemetry: '0 telemetria',
     pillOpenSource: 'Código aberto',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB e Reciclagem',
-    pillCli: 'Também com CLI',
-    bento4Title: 'Leve e 100 % privado',
+    bento4Title: 'Leve, rápido e privado',
     bento4Desc:
-      '~6 MB, código aberto, atualização automática por eventos, Google Drive nativo, SMB e Reciclagem, 7 idiomas e zero telemetria.',
+      '~6 MB, arranque instantâneo, 0 % de CPU em repouso, pastas de rede, 7 idiomas, código aberto e zero telemetria.',
     ctaTitle: 'Mude de explorador em 10 segundos.',
     ctaDownload: 'Transferir yex (.exe)',
+    ctaPortable: 'Portátil (.zip)',
     docGuide: 'Guia de utilização',
     docIntegrations: 'Integrações personalizadas',
     docLlms: 'llms.txt (IA)',
@@ -570,13 +684,14 @@ const TRANSLATIONS = {
   },
   it: {
     decimal: ',',
-    pageTitle: 'yex — L’esplora file di Windows che non si blocca mai',
+    pageTitle: 'yex — Un esplora file veloce e personalizzabile scritto in Rust',
     pageDesc:
-      'yex è l’esplora file leggero e ultraveloce per Windows 10 e 11. Si apre all’istante, consuma 0 % di CPU e vola anche con migliaia di file.',
+      'yex è un esplora file veloce e personalizzabile scritto in Rust. Un’alternativa leggera a Esplora file di Windows, con integrazioni per le tue app.',
     brandAria: 'yex, inizio',
     navAria: 'Navigazione principale',
     langSelectAria: 'Lingua',
     navSpeed: 'Velocità',
+    navSteps: 'Passi',
     navExperience: 'Esperienza',
     navDownload: 'Scarica',
     menuOpenAria: 'Apri menu',
@@ -585,9 +700,9 @@ const TRANSLATIONS = {
     themeToDark: 'Passa alla modalità scura',
     themeLightLabel: 'Chiaro',
     themeDarkLabel: 'Scuro',
-    heroTitle: 'L’esplora file di Windows che non si blocca mai.',
+    heroTitle: 'Un esplora file veloce e personalizzabile, scritto in Rust.',
     heroSubtitle:
-      'Si apre all’istante, consuma 0 % di CPU e vola anche con migliaia di file.',
+      'Un’alternativa leggera a Esplora file di Windows, pensata per lavorare più velocemente e integrarsi con le tue app.',
     heroDownload: 'Scarica gratis',
     copyWingetAria: 'Copia comando winget install hmsoft.yex',
     copyBtn: 'Copia',
@@ -597,6 +712,7 @@ const TRANSLATIONS = {
     copyErrLive: 'Impossibile copiare il comando.',
     heroDarkAlt: 'Interfaccia di yex in modalità scura su Windows',
     heroLightAlt: 'Interfaccia di yex in modalità chiara su Windows',
+    ogImageAlt: 'Schermata di yex in modalità scura',
     speedTitle: 'Nessuna attesa. Nessuna ventola.',
     metricStartup: 'Pronto da zero',
     metricIdle: 'A riposo',
@@ -611,43 +727,60 @@ const TRANSLATIONS = {
     compareDark: 'Modalità scura',
     compareHint: 'Trascina per confrontare',
     compareLight: 'Modalità chiara',
-    whatsNewEyebrow: 'Novità della v1.4.1',
+    stepsEyebrow: 'Ctrl+K e integrazioni',
+    stepsTitle: 'Tre passi per lavorare più velocemente.',
+    stepsTabsAria: 'Passi di utilizzo',
+    step1Label: 'Passo 1',
+    step1Title: 'Esplora e seleziona',
+    step1Desc:
+      'Naviga le tue cartelle con schede e viste rapide e seleziona qualsiasi file o cartella.',
+    step1Alt: 'yex in modalità scura con cartelle e file',
+    step2Label: 'Passo 2',
+    step2Title: 'Premi Ctrl+K e scrivi',
+    step2Desc:
+      'Filtra istantaneamente comandi, terminali e le tue app integrate per l’elemento selezionato.',
+    step2Alt: 'Palette Ctrl+K che filtra comandi e integrazioni in yex',
+    step3Label: 'Passo 3',
+    step3Title: 'Personalizza le tue integrazioni',
+    step3Desc:
+      'Attiva o aggiungi i tuoi strumenti (editor, terminali o assistenti IA) dalle Impostazioni o da config.toml.',
+    step3Alt: 'Impostazioni delle integrazioni di yex',
     viewDetails: 'Dettagli',
     viewList: 'Elenco',
     viewSmall: 'Icone piccole',
     viewLarge: 'Icone grandi',
     viewExtra: 'Icone giganti',
-    viewZoomMeta: 'Ctrl+rotellina · zoom',
-    viewThumbMeta: 'Anteprima nativa',
-    viewColumnsMeta: 'Colonne ridimensionabili · doppio clic per adattare',
-    bento1Title: '5 modalità di visualizzazione con zoom e colonne su misura',
-    bento1Desc:
-      'Dettagli, Elenco, Icone piccole, grandi e giganti; zoom con Ctrl+rotellina, colonne ridimensionabili con adattamento al doppio clic e anteprime native di video e documenti.',
-    oleChipTitle: 'Appunti OLE',
-    oleChipSub: 'Compatibile con Esplora file e RDP',
-    dpiChipTitle: 'Per-Monitor V2 DPI',
-    dpiChipSub: 'Nitido su più monitor',
-    bento2Title: 'Appunti OLE e DPI multi-monitor',
-    bento2Desc:
-      'Appunti OLE completi compatibili con Esplora file di Windows e Desktop remoto (RDP), e supporto multi-monitor Per-Monitor V2 DPI.',
+    basicsTab1: 'Download',
+    basicsTab2: 'Progetti',
+    basicsSearch: 'Cerca nella cartella…',
+    appChipMore: '+ le tue app',
+    paletteKbd: 'Ctrl+K',
+    paletteSearch: 'Scrivi un comando…',
     cmdOpenTerminal: 'Apri terminale qui',
-    cmdCopyPath: 'Copia percorso completo',
-    cmdSha: 'Calcola SHA-256',
-    cmdQuickActions: 'Azioni rapide personalizzabili',
-    bento3Title: 'Ctrl+K con azioni esplicite e azioni rapide',
+    cmdChangeView: 'Cambia vista',
+    cmdChangeTheme: 'Cambia tema',
+    cmdRunIntegration: 'Esegui integrazione',
+    bento1Title: 'Integrazione con le tue app',
+    bento1Desc:
+      'Rileva automaticamente i tuoi strumenti abituali (VS Code, 7-Zip, VLC, Notepad++, Terminale, Google Drive) e aggiunge integrazioni personalizzate per aprire cartelle o file con qualsiasi app, terminale o strumento di IA dal menu contestuale e Ctrl+K.',
+    bento2Title: 'Funzioni essenziali di ogni giorno',
+    bento2Desc:
+      'Schede nella barra superiore, 5 modalità di visualizzazione con zoom e anteprime, ricerca e filtro istantanei, anteprima, navigazione nei file .zip, rinomina in blocco e cestino integrato.',
+    bento3Title: 'Palette rapida Ctrl+K',
     bento3Desc:
-      'Palette Ctrl+K con azioni esplicite, azioni rapide personalizzabili e opzione di esplora cartelle predefinito nella versione installer/portable.',
+      'Premi Ctrl+K per avviare azioni sul file o sulla cartella corrente, aprire un terminale, cambiare vista o tema o eseguire una delle tue integrazioni senza lasciare la tastiera.',
+    pillStartup: 'Avvio istantaneo',
+    pillIdle: '0 % di CPU a riposo',
+    pillNetwork: 'Cartelle di rete',
     pillLangs: '7 lingue',
     pillTelemetry: '0 telemetria',
     pillOpenSource: 'Open source',
-    pillDrive: 'Google Drive',
-    pillSmb: 'SMB e Cestino',
-    pillCli: 'Anche con CLI',
-    bento4Title: 'Leggero e 100 % privato',
+    bento4Title: 'Leggero, veloce e privato',
     bento4Desc:
-      '~6 MB, open source, aggiornamento automatico a eventi, Google Drive nativo, SMB e Cestino, 7 lingue e zero telemetria.',
+      '~6 MB, avvio istantaneo, 0 % di CPU a riposo, cartelle di rete, 7 lingue, open source e zero telemetria.',
     ctaTitle: 'Cambia esplora file in 10 secondi.',
     ctaDownload: 'Scarica yex (.exe)',
+    ctaPortable: 'Portable (.zip)',
     docGuide: 'Guida utente',
     docIntegrations: 'Integrazioni personalizzate',
     docLlms: 'llms.txt (IA)',
@@ -730,8 +863,19 @@ function applyLanguage(lang) {
   document.documentElement.lang = currentLang
   document.title = t('pageTitle')
 
-  const desc = document.querySelector('meta[name="description"]')
-  if (desc) desc.content = t('pageDesc')
+  const metaBindings = [
+    ['meta[name="description"]', 'pageDesc'],
+    ['meta[property="og:title"]', 'pageTitle'],
+    ['meta[property="og:description"]', 'pageDesc'],
+    ['meta[property="og:image:alt"]', 'ogImageAlt'],
+    ['meta[name="twitter:title"]', 'pageTitle'],
+    ['meta[name="twitter:description"]', 'pageDesc'],
+    ['meta[name="twitter:image:alt"]', 'ogImageAlt']
+  ]
+  for (const [selector, key] of metaBindings) {
+    const el = document.querySelector(selector)
+    if (el) el.setAttribute('content', t(key))
+  }
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.dataset.i18n
@@ -1086,6 +1230,50 @@ function initComparator() {
   setPercent(50)
 }
 
+function initSteps() {
+  const shell = document.querySelector('[data-steps]')
+  if (!shell) return
+
+  const tabs = Array.from(shell.querySelectorAll('[role="tab"]'))
+  const panels = Array.from(shell.querySelectorAll('[role="tabpanel"]'))
+  if (!tabs.length || !panels.length) return
+
+  const activate = (index, focusTab) => {
+    const next = ((index % tabs.length) + tabs.length) % tabs.length
+    tabs.forEach((tab, i) => {
+      const active = i === next
+      tab.classList.toggle('is-active', active)
+      tab.setAttribute('aria-selected', String(active))
+      tab.tabIndex = active ? 0 : -1
+      if (active && focusTab) tab.focus()
+    })
+    panels.forEach((panel, i) => {
+      const active = i === next
+      panel.classList.toggle('is-active', active)
+      panel.hidden = !active
+    })
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(index, false))
+    tab.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        event.preventDefault()
+        activate(index + 1, true)
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        activate(index - 1, true)
+      } else if (event.key === 'Home') {
+        event.preventDefault()
+        activate(0, true)
+      } else if (event.key === 'End') {
+        event.preventDefault()
+        activate(tabs.length - 1, true)
+      }
+    })
+  })
+}
+
 function initBentoSpotlight() {
   const cards = document.querySelectorAll('.bento-card')
   if (!cards.length || prefersReducedMotion()) return
@@ -1281,7 +1469,6 @@ function readReleaseCache() {
       return null
     }
     return {
-      version: typeof cached.version === 'string' ? cached.version : '',
       assets: cached.assets && typeof cached.assets === 'object' ? cached.assets : {}
     }
   } catch {
@@ -1295,7 +1482,6 @@ function writeReleaseCache(release) {
       RELEASE_CACHE_KEY,
       JSON.stringify({
         timestamp: Date.now(),
-        version: release.version,
         assets: release.assets
       })
     )
@@ -1316,12 +1502,6 @@ function releaseAssetUrl(assets, name) {
 }
 
 function applyRelease(release) {
-  const versionEl = document.getElementById('versionBadge')
-  if (versionEl && release?.version) {
-    const version = release.version.trim()
-    versionEl.textContent = /^v/i.test(version) ? version : `v${version}`
-  }
-
   const assets = release?.assets ?? {}
   for (const [elementId, assetName] of RELEASE_LINKS) {
     const el = document.getElementById(elementId)
@@ -1358,10 +1538,7 @@ async function loadLatestRelease() {
       }
     }
 
-    const release = {
-      version: typeof data?.tag_name === 'string' ? data.tag_name : '',
-      assets
-    }
+    const release = { assets }
     writeReleaseCache(release)
     applyRelease(release)
   } catch {
@@ -1378,6 +1555,7 @@ function init() {
   initHeroPerspective()
   initCounters()
   initComparator()
+  initSteps()
   initBentoSpotlight()
   initCopyButtons()
 

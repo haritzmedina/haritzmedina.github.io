@@ -1,0 +1,340 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import '../styles/tokens.css'
+import '../styles/main.css'
+import Navbar from '../components/Navbar.astro'
+import Footer from '../components/Footer.astro'
+import {
+  getAlternateLinks,
+  getLocalizedPath,
+  getTranslations,
+  type Locale,
+  type PageKey
+} from '../data/i18n'
+import { SITE_NAME, SITE_URL, SOCIAL_LINKS } from '../data/site'
+
+interface Props {
+  locale?: Locale
+  page: PageKey
+  title?: string
+  description?: string
+  jsonLd?: Record<string, unknown>
+}
+
+const {
+  locale = 'en',
+  page,
+  title,
+  description,
+  jsonLd
+} = Astro.props
+const t = getTranslations(locale)
+const meta = t.pages[page]
+const pageTitle = title ?? meta.title
+const pageDescription = description ?? meta.description
+const canonicalPath = getLocalizedPath(locale, page)
+const canonical = `${SITE_URL}${canonicalPath}`
+const alternates = getAlternateLinks(page)
+const defaultHref =
+  alternates.find((alternate) => alternate.locale === 'en')?.href ?? canonical
+const ogImage = `${SITE_URL}/images/big/bg0.jpg`
+const ogLocaleMap: Record<Locale, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  eu: 'eu_ES'
+}
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Haritz Medina',
+  jobTitle: 'Software Engineer',
+  url: `${SITE_URL}/`,
+  image: `${SITE_URL}/images/icons/info.png`,
+  sameAs: SOCIAL_LINKS.filter((social) => social.id !== 'email').map(
+    (social) => social.href
+  )
+}
+
+const defaultJsonLd =
+  page === 'home' || page === 'about'
+    ? personJsonLd
+    : {
+        '@context': 'https://schema.org',
+        '@type': page === 'cookies' ? 'WebPage' : 'CollectionPage',
+        name: pageTitle,
+        description: pageDescription,
+        url: canonical,
+        inLanguage: locale,
+        isPartOf: {
+          '@type': 'WebSite',
+          name: SITE_NAME,
+          url: `${SITE_URL}/`
+        },
+        about: {
+          '@type': 'Person',
+          name: 'Haritz Medina',
+          url: `${SITE_URL}/`
+        }
+      }
+
+const jsonLdString = JSON.stringify(jsonLd ?? defaultJsonLd, null, 2).replace(
+  /</g,
+  '\\u003c'
+)
+
+const csp =
+  "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+---
+
+<!doctype html>
+<html lang={locale} data-locale={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0f1115" />
+    <link rel="canonical" href={canonical} />
+    {
+      alternates.map((alternate) => (
+        <link
+          rel="alternate"
+          hreflang={alternate.locale}
+          href={alternate.href}
+        />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={defaultHref} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1920" />
+    <meta property="og:image:height" content="1080" />
+    <meta property="og:locale" content={ogLocaleMap[locale]} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style is:inline>
+      html,
+      body {
+        background: #0f1115;
+        color: #eef0f4;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+    <ClientRouter />
+    <script type="application/ld+json" set:html={jsonLdString}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-container">{t.skipLink}</a>
+    <Navbar locale={locale} currentPage={page} />
+    <main id="main-container" class="container" role="main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <div
+      id="hm-live-region"
+      class="sr-only"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+    </div>
+    <script>
+      import { initCookieConsent } from '../scripts/cookieConsent'
+      import {
+        getLocalizedPath,
+        isLocale,
+        type Locale,
+        type PageKey
+      } from '../data/i18n'
+
+      type HmWindow = Window & {
+        __hmSiteInit?: boolean
+        __hmResizeTimer?: number
+      }
+
+      const PAGE_ORDER: PageKey[] = ['home', 'about', 'projects', 'research']
+      type BackgroundSize = 'small' | 'medium' | 'big'
+      let currentBackgroundSize: BackgroundSize | '' = ''
+
+      function getLocale(): Locale {
+        const value = document.documentElement.dataset.locale
+        return isLocale(value) ? value : 'en'
+      }
+
+      function getBackgroundSize(): BackgroundSize {
+        const maxSize = Math.max(
+          window.screen.availHeight,
+          window.screen.availWidth,
+          window.innerWidth,
+          window.innerHeight
+        )
+        if (maxSize <= 720) {
+          return 'small'
+        }
+        if (maxSize <= 1080) {
+          return 'medium'
+        }
+        return 'big'
+      }
+
+      function applyBackground(forceNew = false): void {
+        const size = getBackgroundSize()
+        let backgroundPath = ''
+        try {
+          backgroundPath = window.sessionStorage.getItem('hm_bg') || ''
+        } catch {
+          backgroundPath = ''
+        }
+        const isValid =
+          /^\/images\/(small|medium|big)\/bg[0-4]\.webp$/.test(backgroundPath)
+        const matchesSize = backgroundPath.startsWith(`/images/${size}/`)
+        if (forceNew || !isValid || !matchesSize) {
+          const index = Math.floor(Math.random() * 5)
+          backgroundPath = `/images/${size}/bg${index}.webp`
+          try {
+            window.sessionStorage.setItem('hm_bg', backgroundPath)
+          } catch {
+            // Ignore storage errors in restricted contexts
+          }
+        }
+        currentBackgroundSize = size
+        document.body.classList.add('bg-transition')
+        document.body.style.backgroundImage = `url('${backgroundPath}')`
+      }
+
+      function getCurrentPage(): PageKey | null {
+        const rawPath = window.location.pathname
+        const path = rawPath.endsWith('/') ? rawPath : `${rawPath}/`
+        const locale = getLocale()
+        return (
+          PAGE_ORDER.find(
+            (candidate) => getLocalizedPath(locale, candidate) === path
+          ) ?? null
+        )
+      }
+
+      function showCopyFeedback(button: HTMLButtonElement): void {
+        button.classList.add('is-copied')
+        const liveRegion = document.getElementById('hm-live-region')
+        if (liveRegion) {
+          liveRegion.textContent = button.dataset.copiedLabel || ''
+        }
+        window.setTimeout(() => button.classList.remove('is-copied'), 1800)
+      }
+
+      async function copyText(text: string): Promise<boolean> {
+        if (navigator.clipboard?.writeText) {
+          try {
+            await navigator.clipboard.writeText(text)
+            return true
+          } catch {
+            // Fall back to legacy copy below
+          }
+        }
+        const textarea = document.createElement('textarea')
+        textarea.value = text
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        let copied = false
+        try {
+          copied = document.execCommand('copy')
+        } catch {
+          copied = false
+        }
+        textarea.remove()
+        return copied
+      }
+
+      async function handleDocumentClick(event: MouseEvent): Promise<void> {
+        const target = event.target instanceof Element ? event.target : null
+        const button = target?.closest<HTMLButtonElement>(
+          'button.websiteButton[data-website="copyClipboard"]'
+        )
+        if (!button) return
+        const text = button.dataset.copy || ''
+        if (!text) return
+        event.preventDefault()
+        const copied = await copyText(text)
+        if (copied) {
+          showCopyFeedback(button)
+        }
+      }
+
+      const hmWindow = window as HmWindow
+      if (!hmWindow.__hmSiteInit) {
+        hmWindow.__hmSiteInit = true
+
+        window.addEventListener('keydown', (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+          const active = document.activeElement
+          if (
+            active instanceof HTMLElement &&
+            (active.tagName === 'INPUT' ||
+              active.tagName === 'TEXTAREA' ||
+              active.tagName === 'SELECT' ||
+              active.isContentEditable)
+          ) {
+            return
+          }
+          const languageMenu = document.getElementById('languageMenu')
+          if (languageMenu && !languageMenu.hasAttribute('hidden')) return
+          const currentPage = getCurrentPage()
+          if (!currentPage) return
+          const currentIndex = PAGE_ORDER.indexOf(currentPage)
+          const nextIndex =
+            event.key === 'ArrowRight' ? currentIndex + 1 : currentIndex - 1
+          if (nextIndex < 0 || nextIndex >= PAGE_ORDER.length) return
+          event.preventDefault()
+          window.location.href = getLocalizedPath(
+            getLocale(),
+            PAGE_ORDER[nextIndex]
+          )
+        })
+
+        window.addEventListener('resize', () => {
+          window.clearTimeout(hmWindow.__hmResizeTimer)
+          hmWindow.__hmResizeTimer = window.setTimeout(() => {
+            if (getBackgroundSize() !== currentBackgroundSize) {
+              applyBackground(true)
+            }
+          }, 200)
+        })
+
+        document.addEventListener('click', (event) => {
+          void handleDocumentClick(event)
+        })
+
+        document.addEventListener('astro:page-load', () => {
+          applyBackground()
+          initCookieConsent({ locale: getLocale() })
+        })
+      }
+
+      applyBackground()
+      initCookieConsent({ locale: getLocale() })
+    </script>
+  </body>
+</html>

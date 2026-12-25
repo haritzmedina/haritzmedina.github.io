@@ -1,0 +1,33 @@
+---
+import { getLocalizedPath, getTranslations, type Locale } from '../data/i18n'
+import { SOURCE_REPOSITORY_URL } from '../data/site'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getTranslations(locale)
+---
+
+<footer class="footer">
+  <div class="container">
+    <span>{t.footer.crafted}</span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <span>
+      {t.footer.sourceLabel}
+      <a
+        class="websiteButton websiteSourceCodeButton"
+        data-website="github"
+        href={SOURCE_REPOSITORY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={t.footer.sourceAriaLabel}
+      ></a>
+    </span>
+    <span class="footer-sep" aria-hidden="true">·</span>
+    <a class="footer-link" href={getLocalizedPath(locale, 'cookies')}>
+      {t.footer.cookies}
+    </a>
+  </div>
+</footer>

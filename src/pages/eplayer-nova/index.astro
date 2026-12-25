@@ -1,0 +1,593 @@
+---
+import { Image } from 'astro:assets'
+import AppLandingLayout from '../../layouts/AppLandingLayout.astro'
+import {
+  EP_DEFAULT_LANG,
+  EP_FEATURE_ICONS,
+  EP_LANG_OPTIONS,
+  EP_LINKS,
+  EP_THEMES,
+  EP_TRANSLATIONS
+} from '../../data/apps/eplayerNova'
+import { SITE_URL } from '../../data/site'
+import icon from '../../assets/apps/eplayer-nova/icon.png'
+import shot3 from '../../assets/apps/eplayer-nova/03_visualizer_lyrics.jpg'
+import shot4 from '../../assets/apps/eplayer-nova/04_visualizer_cyberpunk.jpg'
+import shot5 from '../../assets/apps/eplayer-nova/05_visualizer_minecraft.jpg'
+import androidShot3 from '../../assets/apps/eplayer-nova/android/03_lyrics.png'
+
+const lang = EP_DEFAULT_LANG
+const t = EP_TRANSLATIONS[lang]
+const ogImage = `${SITE_URL}/eplayer-nova/og.jpg`
+const defaultTheme = 'midnight'
+const themeScreenshotFiles = ['01_library.webp', '02_now_playing.webp'] as const
+const windowsStaticImages = [shot3, shot4, shot5]
+const androidStaticImages = [androidShot3]
+
+function themeScreenshot(
+  platform: 'windows' | 'android',
+  theme: string,
+  file: string
+): string {
+  return `/eplayer-nova/themes/${platform}/${theme}/${file}`
+}
+
+const windowsSlides = t.showcase.items.map((item, index) => {
+  const themeFile = themeScreenshotFiles[index] ?? null
+  const image = themeFile ? null : (windowsStaticImages[index - 2] ?? null)
+  const src = themeFile
+    ? themeScreenshot('windows', defaultTheme, themeFile)
+    : (image?.src ?? '')
+  return {
+    image,
+    themeFile,
+    src,
+    platform: 'windows' as const,
+    orientation: 'landscape' as const,
+    index,
+    tab: item.tab,
+    title: item.title,
+    desc: item.desc,
+    alt: item.alt,
+    titleKey: `showcase.items.${index}.title`,
+    descKey: `showcase.items.${index}.desc`,
+    altKey: `showcase.items.${index}.alt`
+  }
+})
+
+const androidSlides = t.androidShowcase.map((item, index) => {
+  const themeFile = themeScreenshotFiles[index] ?? null
+  const image = themeFile ? null : (androidStaticImages[index - 2] ?? null)
+  const src = themeFile
+    ? themeScreenshot('android', defaultTheme, themeFile)
+    : (image?.src ?? '')
+  return {
+    image,
+    themeFile,
+    src,
+    platform: 'android' as const,
+    orientation: 'portrait' as const,
+    index,
+    tab: item.tab,
+    title: item.title,
+    desc: item.desc,
+    alt: item.alt,
+    titleKey: `androidShowcase.${index}.title`,
+    descKey: `androidShowcase.${index}.desc`,
+    altKey: `androidShowcase.${index}.alt`
+  }
+})
+---
+
+<AppLandingLayout
+  lang={lang}
+  appClass="app-eplayer-nova"
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath="/eplayer-nova/"
+  favicon="/eplayer-nova/favicon.png"
+  ogImage={ogImage}
+  ogImageAlt={t.ogImageAlt}
+  ogImageWidth={1200}
+  ogImageHeight={675}
+  themeColor="#0f1115"
+  appName="EPlayer Nova"
+  appCategory="MultimediaApplication"
+  operatingSystem="Windows, Android, Wear OS, Linux, Web"
+  url={`${SITE_URL}/eplayer-nova/`}
+  image={ogImage}
+  brandName="EPlayer Nova"
+  brandHref="#top"
+  brandAria={t.brandAria}
+  brandIcon={icon}
+  navAria={t.navAria}
+  navProjects={t.navProjects}
+  menuOpenLabel={t.menuOpenAria}
+  navLinks={[
+    { href: '#showcase', label: t.navShowcase, i18nKey: 'navShowcase' },
+    { href: '#features', label: t.navFeatures, i18nKey: 'navFeatures' },
+    { href: '#download', label: t.navDownload, i18nKey: 'navDownload' },
+    {
+      href: '/eplayer-nova/privacy/',
+      label: t.navPrivacy,
+      i18nKey: 'navPrivacy'
+    },
+    { href: '/eplayer-nova/terms/', label: t.navTerms, i18nKey: 'navTerms' },
+    {
+      href: EP_LINKS.microsoftStore,
+      label: t.navStore,
+      i18nKey: 'navStore',
+      external: true,
+      cta: true
+    }
+  ]}
+  showLangSelect={true}
+  langOptions={EP_LANG_OPTIONS}
+  langSelectLabel={t.langSelectAria}
+  footerNavLabel={t.footerNavAria}
+  footerLinks={[
+    {
+      href: '/eplayer-nova/privacy/',
+      label: t.footerPrivacy,
+      i18nKey: 'footerPrivacy'
+    },
+    {
+      href: '/eplayer-nova/terms/',
+      label: t.footerTerms,
+      i18nKey: 'footerTerms'
+    },
+    {
+      href: EP_LINKS.microsoftStore,
+      label: 'Microsoft Store',
+      external: true
+    },
+    { href: EP_LINKS.github, label: 'GitHub', external: true }
+  ]}
+  footerProjects={t.footerProjects}
+  footerContact={t.footerContact}
+  footerNote={t.footerAiNote}
+  lightboxLabel={t.showcase.aria}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">{t.hero.title1}</span><br />
+        <span data-i18n="hero.title2">{t.hero.title2}</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        {t.hero.subtitle}
+      </p>
+      <div class="hero-actions">
+        <a
+          href={EP_LINKS.microsoftStore}
+          class="btn btn-primary btn-lg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 21 21"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="1" y="1" width="9" height="9" rx="1"></rect>
+            <rect x="11" y="1" width="9" height="9" rx="1"></rect>
+            <rect x="1" y="11" width="9" height="9" rx="1"></rect>
+            <rect x="11" y="11" width="9" height="9" rx="1"></rect>
+          </svg>
+          <span data-i18n="hero.storeCta">{t.hero.storeCta}</span>
+        </a>
+        <a
+          href={EP_LINKS.github}
+          class="btn btn-ghost btn-lg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span data-i18n="hero.githubCta">{t.hero.githubCta}</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        {
+          t.hero.stats.map((stat, index) => (
+            <span>
+              <strong data-i18n={`hero.stats.${index}.value`}>
+                {stat.value}
+              </strong>
+              <span data-i18n={`hero.stats.${index}.label`}>{stat.label}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="showcase"
+    class="showcase-section container"
+    aria-label={t.showcase.aria}
+    data-i18n-aria="showcase.aria"
+  >
+    <div class="showcase-controls ep-showcase-toolbar">
+      <div
+        class="ep-platform-switch"
+        role="group"
+        aria-label={t.showcasePlatformLabel}
+        data-i18n-aria="showcasePlatformLabel"
+      >
+        <button
+          type="button"
+          class="ep-platform-btn is-active"
+          id="ep-platform-windows"
+          data-ep-platform="windows"
+          aria-pressed="true"
+          aria-controls="ep-carousel"
+        >
+          Windows
+        </button>
+        <button
+          type="button"
+          class="ep-platform-btn"
+          id="ep-platform-android"
+          data-ep-platform="android"
+          aria-pressed="false"
+          aria-controls="ep-carousel"
+        >
+          Android
+        </button>
+      </div>
+
+      <div
+        class="ep-theme-picker"
+        role="group"
+        aria-label={t.showcaseThemeLabel}
+        data-i18n-aria="showcaseThemeLabel"
+      >
+        <div class="ep-theme-options">
+          {
+            EP_THEMES.map((theme) => (
+              <button
+                type="button"
+                class={`ep-theme-option${theme.id === 'midnight' ? ' is-active' : ''}`}
+                data-ep-theme-option={theme.id}
+                aria-pressed={theme.id === 'midnight' ? 'true' : 'false'}
+                aria-label={theme.name}
+                title={theme.name}
+                style={`--swatch-accent: ${theme.accent}; --swatch-bg: ${theme.bg}; --swatch-surface: ${theme.surface}; --swatch-text: ${theme.text};`}
+              >
+                <span class="ep-theme-swatch" aria-hidden="true" />
+              </button>
+            ))
+          }
+        </div>
+        <span class="ep-theme-active-name" data-ep-theme-name aria-live="polite">
+          Midnight
+        </span>
+      </div>
+    </div>
+
+    <div
+      class="carousel ep-carousel"
+      id="ep-carousel"
+      data-carousel
+      data-platform="windows"
+    >
+      <div class="carousel-stage">
+        <button
+          type="button"
+          class="carousel-arrow carousel-prev"
+          data-carousel-prev
+          aria-label={t.carouselPrev}
+          data-i18n-aria="carouselPrev"
+        >
+          <span aria-hidden="true">‹</span>
+        </button>
+
+        <div class="carousel-track">
+          {
+            windowsSlides.map((slide) => (
+              <figure
+                class={`carousel-slide${slide.index === 0 ? ' is-active' : ''}`}
+                data-carousel-slide
+                data-platform={slide.platform}
+                data-slide-index={slide.index}
+                data-orientation={slide.orientation}
+                aria-hidden={slide.index === 0 ? 'false' : 'true'}
+              >
+                <button
+                  type="button"
+                  class="carousel-media"
+                  data-lightbox-src={slide.src}
+                  aria-label={slide.alt}
+                  data-i18n-aria={slide.altKey}
+                >
+                  {slide.themeFile ? (
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      data-i18n-alt={slide.altKey}
+                      data-ep-theme-file={slide.themeFile}
+                      width="1280"
+                      height="720"
+                      loading={slide.index === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  ) : slide.image ? (
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt}
+                      data-i18n-alt={slide.altKey}
+                      widths={[480, 800, 1200, 1440]}
+                      sizes="(max-width: 760px) 100vw, 1020px"
+                      loading={slide.index === 0 ? 'eager' : 'lazy'}
+                    />
+                  ) : null}
+                </button>
+                <figcaption class="carousel-caption">
+                  <strong data-i18n={slide.titleKey}>{slide.title}</strong>
+                  <span data-i18n={slide.descKey}>{slide.desc}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+          {
+            androidSlides.map((slide) => (
+              <figure
+                class="carousel-slide"
+                data-carousel-slide
+                data-platform={slide.platform}
+                data-slide-index={slide.index}
+                data-orientation={slide.orientation}
+                aria-hidden="true"
+                hidden
+              >
+                <button
+                  type="button"
+                  class="carousel-media"
+                  data-lightbox-src={slide.src}
+                  aria-label={slide.alt}
+                  data-i18n-aria={slide.altKey}
+                >
+                  {slide.themeFile ? (
+                    <img
+                      src={slide.src}
+                      alt={slide.alt}
+                      data-i18n-alt={slide.altKey}
+                      data-ep-theme-file={slide.themeFile}
+                      width="412"
+                      height="860"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : slide.image ? (
+                    <Image
+                      src={slide.image}
+                      alt={slide.alt}
+                      data-i18n-alt={slide.altKey}
+                      widths={[291, 436, 582]}
+                      sizes="(max-width: 760px) 60vw, 330px"
+                      loading="lazy"
+                    />
+                  ) : null}
+                </button>
+                <figcaption class="carousel-caption">
+                  <strong data-i18n={slide.titleKey}>{slide.title}</strong>
+                  <span data-i18n={slide.descKey}>{slide.desc}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        <button
+          type="button"
+          class="carousel-arrow carousel-next"
+          data-carousel-next
+          aria-label={t.carouselNext}
+          data-i18n-aria="carouselNext"
+        >
+          <span aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div class="carousel-footer">
+        <div
+          class="carousel-dots"
+          role="group"
+          aria-label={t.showcase.aria}
+          data-i18n-aria="showcase.aria"
+        >
+          {
+            windowsSlides.map((slide) => (
+              <button
+                type="button"
+                class={`carousel-dot${slide.index === 0 ? ' is-active' : ''}`}
+                data-carousel-dot
+                data-platform={slide.platform}
+                data-slide-index={slide.index}
+                aria-label={t.showcaseThumbAria.replace('{tab}', slide.tab)}
+                aria-current={slide.index === 0 ? 'true' : 'false'}
+              />
+            ))
+          }
+          {
+            androidSlides.map((slide) => (
+              <button
+                type="button"
+                class="carousel-dot"
+                data-carousel-dot
+                data-platform={slide.platform}
+                data-slide-index={slide.index}
+                aria-label={t.showcaseThumbAria.replace('{tab}', slide.tab)}
+                aria-current="false"
+                hidden
+              />
+            ))
+          }
+        </div>
+        <span
+          class="carousel-counter"
+          data-carousel-counter
+          aria-live="polite"
+        >
+          1 / {windowsSlides.length}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="features.kicker">
+          {t.features.kicker}
+        </div>
+        <h2 class="section-title" data-i18n="features.title">
+          {t.features.title}
+        </h2>
+        <p class="section-subtitle" data-i18n="features.subtitle">
+          {t.features.subtitle}
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        {
+          t.features.items.map((feature, index) => (
+            <article
+              class={`bento-card ${index < 2 ? 'bento-half' : 'bento-third'}`}
+            >
+              <div class="bento-copy">
+                <div class="card-badge" aria-hidden="true">
+                  {EP_FEATURE_ICONS[index]}
+                </div>
+                <h3 data-i18n={`features.items.${index}.title`}>
+                  {feature.title}
+                </h3>
+                <p
+                  data-i18n-html={`features.items.${index}.desc`}
+                  set:html={feature.desc}
+                />
+                {feature.chips.length > 0 && (
+                  <div class="chip-row">
+                    {feature.chips.map((chip, chipIndex) => (
+                      <span
+                        class="chip"
+                        data-i18n={`features.items.${index}.chips.${chipIndex}`}
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker" data-i18n="download.kicker">
+          {t.download.kicker}
+        </div>
+        <h2 class="section-title" data-i18n="download.title">
+          {t.download.title}
+        </h2>
+        <p class="section-subtitle" data-i18n="download.subtitle">
+          {t.download.subtitle}
+        </p>
+      </div>
+
+      <div class="download-grid">
+        {
+          t.download.platforms.map((platform, index) => (
+            <article
+              class={
+                index === 0 ? 'download-card featured' : 'download-card'
+              }
+            >
+              <div>
+                <span
+                  class={`status-tag status-${platform.status}`}
+                  data-i18n={`download.platforms.${index}.statusLabel`}
+                >
+                  {platform.statusLabel}
+                </span>
+                <h3 data-i18n={`download.platforms.${index}.title`}>
+                  {platform.title}
+                </h3>
+                <p data-i18n={`download.platforms.${index}.desc`}>
+                  {platform.desc}
+                </p>
+              </div>
+              {index === 0 && (
+                <a
+                  href={EP_LINKS.microsoftStore}
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n={`download.platforms.${index}.cta`}>
+                    {platform.cta}
+                  </span>
+                </a>
+              )}
+              {index === 1 && (
+                <span
+                  class="btn btn-ghost btn-disabled"
+                  aria-disabled="true"
+                  data-i18n={`download.platforms.${index}.cta`}
+                >
+                  {platform.cta}
+                </span>
+              )}
+              {index === 2 && (
+                <a
+                  href={EP_LINKS.github}
+                  class="btn btn-ghost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-i18n={`download.platforms.${index}.cta`}>
+                    {platform.cta}
+                  </span>
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="section">
+    <div class="container">
+      <section class="trust-panel">
+        <h2 data-i18n="trust.title">{t.trust.title}</h2>
+        <p data-i18n="trust.intro">{t.trust.intro}</p>
+        <div class="trust-grid">
+          {
+            t.trust.items.map((item, index) => (
+              <div class="trust-item">
+                <strong data-i18n={`trust.items.${index}.title`}>
+                  {item.title}
+                </strong>
+                <span
+                  data-i18n-html={`trust.items.${index}.desc`}
+                  set:html={item.desc}
+                />
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </div>
+  </section>
+</AppLandingLayout>
+
+<script>
+  import '../../scripts/eplayerNovaLanding'
+</script>

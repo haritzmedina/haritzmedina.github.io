@@ -1,0 +1,57 @@
+# Haritz Medina
+
+> Haritz Medina is a software engineer and researcher focused on web development, distributed systems, and web annotation. He works at Elecnor and completed his PhD at the University of the Basque Country (UPV/EHU).
+
+## About
+
+- Role: Software Engineer at Elecnor, developing applications and information systems for electrical engineering and energy projects.
+- Education: Bachelor's Degree in Computer Science (Software Engineering), Master's Degree in Advanced Computer Systems, and PhD in Computer Science at UPV/EHU.
+- Research: Adoption of W3C Web Annotation techniques in domain-specific settings and software product lines.
+- Profile: https://haritzmedina.com/about/
+- Contact: me@haritzmedina.com
+- LinkedIn: https://www.linkedin.com/in/haritzmedina
+- X (Twitter): https://x.com/haritzmedina
+- GitHub: https://github.com/haritzmedina
+- ORCID: https://orcid.org/0000-0003-2545-9216
+
+## Projects
+
+- [yex](https://haritzmedina.com/yex/): Fast, customizable Windows file explorer written in Rust, built as a lightweight replacement for the default Windows Explorer. GitHub: https://github.com/haritzmedina/yex, Microsoft Store: https://apps.microsoft.com/detail/9p3xm8bprh5q
+- [EPlayer Nova](https://haritzmedina.com/eplayer-nova/): Open-source, local-first cross-platform music player for Windows, Android, Wear OS, Linux, and Web with 3D audio visualizers, Lyrics Studio, metadata editing, and private Google Drive sync.
+- [NovaSync](https://haritzmedina.com/novasync/): Lightweight Windows file synchronizer with a clean interface and zero-RAM scheduled runs using rclone, robocopy and Windows Task Scheduler. Supports local folders, SMB/NAS, SSH/SFTP, NFS, FTP/FTPS and S3. GitHub: https://github.com/haritzmedina/novasync, Microsoft Store: https://apps.microsoft.com/detail/9PBMXK37RLGM
+- [SimpleBTC](https://haritzmedina.com/simple-btc/): Minimalist, non-custodial Bitcoin and Lightning Network wallet designed with the simplicity of everyday mobile payment apps.
+- [zeroclaw_config](https://haritzmedina.com/zeroclaw_config/): Pure HTML/CSS/JS builder for ZeroClaw's config.toml, auto-generated from the official JSON Schemas with live preview, draft save/load, TOML import, multilingual UI, and full-text search. GitHub: https://github.com/haritzmedina/zeroclaw_config
+- [hypothesis-api-client](https://github.com/haritzmedina/hypothesis-api-client): Tiny npm module to simplify operations over the Hypothes.is API in JavaScript. npm: https://www.npmjs.com/package/hypothesis-api-client
+- [crypto-tax](https://github.com/haritzmedina/crypto-tax): Archived — exchanges' ledgers parser to facilitate tax calculation across multiple crypto platforms; no longer maintained.
+- [dca-kraken](https://github.com/haritzmedina/dca-kraken): Node.js DCA automation for Kraken with SIMPLE and SMART modes, multiple price strategies, Binance price comparison, and Telegram notifications.
+- [EPlayer](https://github.com/haritzmedina/EPlayer): Archived Electron-based multiplatform music player, superseded by EPlayer Nova.
+- [DBusBot](https://github.com/haritzmedina/dbusbot): Archived DBus bus arrival times chatbot built with Microsoft Bot Framework.
+- [Kaixo Mundua](https://github.com/haritzmedina/DSSWKaixoMundua): Archived Python photo sharing portal for Google App Engine.
+- [Radio](https://github.com/haritzmedina/radio): Archived online radio station player written in PHP, HTML, CSS, and JavaScript.
+- Full project list: https://haritzmedina.com/projects/
+
+## Research and Scientific Contributions
+
+- [Research page](https://haritzmedina.com/research/)
+- PhD thesis: Haritz Medina. "Harnessing heterogeneity in Web Annotation: A Software Product Line Approach". PDF: https://haritzmedina.com/assets/PhD_Thesis.pdf, Slides: https://haritzmedina.com/assets/PhD_Dissertation_ppt.pdf
+- Haritz Medina, Oscar Díaz and Xabier Garmendia. "Wacline: A Software Product Line to Harness Heterogeneity in Web Annotation". SoftwareX, 2022. DOI: https://doi.org/10.1016/j.softx.2022.101090, Code: https://github.com/onekin/wacline
+- Oscar Díaz, Haritz Medina and Jeremías P. Contell. "Promoting Design Knowledge Accumulation Through Systematic Reuse: The Case for Product Line Engineering". HICSS'21. https://aisel.aisnet.org/hicss-54/os/design_science_research/6/
+- Díaz, Oscar, Jeremías P. Contell, and Haritz Medina. "Software scaffolds for quality feedback in peer review". PEERE'20. https://underline.io/events/25/sessions/411/lecture/2867-software-scaffolds-for-quality-feedback-in-peer-review
+- Díaz, Oscar, Haritz Medina, and Felipe I. Anfurrutia. "Coding-Data Portability in Systematic Literature Reviews: a W3C's Open Annotation Approach." EASE'19. DOI: https://doi.org/10.1145/3319008.3319025
+- Díaz, Oscar, Jeremías P. Contell, and Haritz Medina. "Performant Peer Review for Design Science Manuscripts: A Pilot Study on Dedicated Highlighters." DESRIST'19. DOI: https://doi.org/10.1007/978-3-030-19504-5_5
+- Presentation at IAnnotate19: "Web annotations for assignments marking." https://haritzmedina.com/research/
+- Presentation at JISBD18: "Highlight&Go: una extensión para automatizar la extracción de datos en revisiones sistemáticas de la literatura utilizando Google Sheets." https://biblioteca.sistedes.es/articulo/highlightgo-una-extension-para-automatizar-la-extraccion-de-datos-en-revisiones-sistematicas-de-la-literatura-utilizando-google-sheets/
+- Presentation at IAnnotate18: "The Cold-star Challenge: Introducing annotation at the University of the Basque Country."
+- Master's thesis: "SheetChat - Generación de chatbots a partir de hojas de cálculo." PDF: https://haritzmedina.com/assets/MasterThesis.pdf, Slides: https://haritzmedina.com/assets/MasterPPT.pdf, Code: https://github.com/haritzmedina/SheetBot
+- Bachelor's thesis: "Editor específico para extensiones de aumentación web." PDF: https://haritzmedina.com/assets/BachelorThesis.pdf, Slides: https://haritzmedina.com/assets/BachelorPPT.pdf
+
+## Site
+
+- Home (English): https://haritzmedina.com/
+- Home (Spanish): https://haritzmedina.com/es/
+- Home (Basque): https://haritzmedina.com/eu/
+- About: https://haritzmedina.com/about/ (ES: https://haritzmedina.com/es/about/, EU: https://haritzmedina.com/eu/about/)
+- Projects: https://haritzmedina.com/projects/ (ES: https://haritzmedina.com/es/projects/, EU: https://haritzmedina.com/eu/projects/)
+- Research: https://haritzmedina.com/research/ (ES: https://haritzmedina.com/es/research/, EU: https://haritzmedina.com/eu/research/)
+- Cookies policy: https://haritzmedina.com/cookies/ (ES: https://haritzmedina.com/es/cookies/, EU: https://haritzmedina.com/eu/cookies/)
+- Sitemap: https://haritzmedina.com/sitemap-index.xml

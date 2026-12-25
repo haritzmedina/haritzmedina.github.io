@@ -1,0 +1,175 @@
+---
+import { Image, type ImageMetadata } from 'astro:assets'
+import '../styles/tokens.css'
+import '../styles/app-landing.css'
+import { CONTACT_EMAIL, SITE_URL } from '../data/site'
+
+export interface LegalLink {
+  href: string
+  label: string
+}
+
+interface Props {
+  lang?: string
+  appClass: string
+  appName: string
+  appHref: string
+  appIcon?: ImageMetadata
+  title: string
+  heading?: string
+  description: string
+  canonicalPath: string
+  ogImage?: string
+  ogImageAlt?: string
+  themeColor?: string
+  favicon?: string
+  faviconType?: string
+  badge?: string
+  backLabel?: string
+  links?: LegalLink[]
+  footerNote?: string
+}
+
+const {
+  lang = 'en',
+  appClass,
+  appName,
+  appHref,
+  appIcon,
+  title,
+  heading = title,
+  description,
+  canonicalPath,
+  ogImage = '/images/big/bg0.jpg',
+  ogImageAlt = appName,
+  themeColor = '#0f1115',
+  favicon = '/favicon.png',
+  faviconType = favicon.endsWith('.svg') ? 'image/svg+xml' : 'image/png',
+  badge = 'Legal Documentation',
+  backLabel = `Back to ${appName}`,
+  links = [],
+  footerNote
+} = Astro.props
+
+function toAbsolute(value: string): string {
+  if (value.startsWith('http://') || value.startsWith('https://')) return value
+  return `${SITE_URL}${value.startsWith('/') ? value : `/${value}`}`
+}
+
+const normalizedPath = canonicalPath.startsWith('/')
+  ? canonicalPath
+  : `/${canonicalPath}`
+const canonical = `${SITE_URL}${normalizedPath}`
+const absoluteOgImage = toAbsolute(ogImage)
+const csp =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+const webpageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: lang
+}
+const jsonLdString = JSON.stringify(webpageJsonLd, null, 2).replace(
+  /</g,
+  '\\u003c'
+)
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="icon" type={faviconType} href={favicon} />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content={appName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <script type="application/ld+json" set:html={jsonLdString}></script>
+  </head>
+  <body class={`app-landing legal-page ${appClass}`}>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <header class="legal-header">
+      <div class="legal-nav-shell">
+        <a class="app-brand" href={appHref}>
+          {
+            appIcon && (
+              <Image
+                src={appIcon}
+                alt=""
+                width={32}
+                height={32}
+                class="app-brand-icon"
+              />
+            )
+          }
+          <span>{appName}</span>
+        </a>
+        <nav class="legal-nav" aria-label="Legal navigation">
+          <a class="btn btn-ghost btn-sm" href={appHref}>{backLabel}</a>
+          {
+            links.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))
+          }
+          <a href="/projects/">Projects</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="legal-main">
+      <div class="policy-header">
+        <div class="policy-badge">{badge}</div>
+        <h1>{heading}</h1>
+        <slot name="meta" />
+      </div>
+      <slot />
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>
+            © <span id="year">2026</span> {appName} · Haritz Medina
+          </span>
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href={appHref}>{backLabel}</a>
+            {
+              links.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))
+            }
+            <a href="/projects/">Projects</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </nav>
+        </div>
+        {
+          footerNote && (
+            <p class="footer-ai-note">{footerNote}</p>
+          )
+        }
+      </div>
+    </footer>
+  </body>
+</html>

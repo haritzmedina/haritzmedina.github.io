@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import ContributionCard from '../components/ContributionCard.astro'
+import { getTranslations } from '../data/i18n'
+import { getContributions } from '../data/contributions'
+
+const locale = 'en' as const
+const t = getTranslations(locale)
+const contributions = getContributions()
+---
+
+<BaseLayout locale={locale} page="research">
+  <section class="pageContainer">
+    <div class="page-header">
+      <h2 class="display-5">{t.headings.research}</h2>
+    </div>
+    {
+      contributions.map((contribution) => (
+        <ContributionCard contribution={contribution} locale={locale} />
+      ))
+    }
+  </section>
+</BaseLayout>

@@ -1,0 +1,266 @@
+---
+import { Image } from 'astro:assets'
+import AppLandingLayout from '../../layouts/AppLandingLayout.astro'
+import {
+  SIMPLE_BTC_DEFAULT_LANG,
+  SIMPLE_BTC_FEATURE_ICONS,
+  SIMPLE_BTC_LANG_OPTIONS,
+  SIMPLE_BTC_TRANSLATIONS
+} from '../../data/apps/simpleBtc'
+import { SITE_URL } from '../../data/site'
+import icon from '../../assets/apps/simple-btc/icon.png'
+import featureGraphic from '../../assets/apps/simple-btc/feature-graphic.png'
+import shot1 from '../../assets/apps/simple-btc/screenshots/01.png'
+import shot2 from '../../assets/apps/simple-btc/screenshots/02.png'
+import shot3 from '../../assets/apps/simple-btc/screenshots/03.png'
+import shot4 from '../../assets/apps/simple-btc/screenshots/04.png'
+
+const lang = SIMPLE_BTC_DEFAULT_LANG
+const t = SIMPLE_BTC_TRANSLATIONS[lang]
+const ogImage = `${SITE_URL}/simple-btc/og.jpg`
+const galleryItems = [shot1, shot2, shot3, shot4]
+---
+
+<AppLandingLayout
+  lang={lang}
+  appClass="app-simple-btc"
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath="/simple-btc/"
+  ogImage={ogImage}
+  ogImageAlt={t.ogImageAlt}
+  ogImageWidth={1024}
+  ogImageHeight={500}
+  themeColor="#0f1115"
+  appName="SimpleBTC"
+  appCategory="FinanceApplication"
+  operatingSystem="Android"
+  url={`${SITE_URL}/simple-btc/`}
+  image={ogImage}
+  brandName="SimpleBTC"
+  brandHref="#top"
+  brandAria={t.brandAria}
+  brandIcon={icon}
+  navAria={t.navAria}
+  navProjects={t.navProjects}
+  menuOpenLabel={t.menuOpenAria}
+  navLinks={[
+    { href: '#features', label: t.navFeatures, i18nKey: 'navFeatures' },
+    {
+      href: '/simple-btc/privacy/',
+      label: t.navPrivacy,
+      i18nKey: 'navPrivacy'
+    },
+    { href: '/about/', label: t.navAbout, i18nKey: 'navAbout' }
+  ]}
+  showLangSelect={true}
+  langOptions={SIMPLE_BTC_LANG_OPTIONS}
+  langSelectLabel={t.langSelectAria}
+  footerNavLabel={t.footerNavAria}
+  footerLinks={[
+    {
+      href: '/simple-btc/privacy/',
+      label: t.footerPrivacy,
+      i18nKey: 'footerPrivacy'
+    }
+  ]}
+  footerProjects={t.footerProjects}
+  footerContact={t.footerContact}
+  footerNote={t.footerAiNote}
+>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="badge" data-reveal data-i18n="hero.badge">
+        {t.hero.badge}
+      </div>
+      <h1 class="hero-title hero-title--plain" data-reveal data-delay="60">
+        <span data-i18n="hero.titleStart">{t.hero.titleStart}</span>
+        <span class="accent" data-i18n="hero.titleAccent">
+          {t.hero.titleAccent}
+        </span>
+      </h1>
+      <p
+        class="hero-subtitle"
+        data-reveal
+        data-delay="100"
+        data-i18n="hero.subtitle"
+      >
+        {t.hero.subtitle}
+      </p>
+      <div class="hero-actions" data-reveal data-delay="140">
+        <a href="#features" class="btn btn-primary btn-lg">
+          <span data-i18n="hero.ctaPrimary">{t.hero.ctaPrimary}</span>
+        </a>
+        <a href="/about/" class="btn btn-secondary btn-lg">
+          <span data-i18n="hero.ctaSecondary">{t.hero.ctaSecondary}</span>
+        </a>
+      </div>
+      <div class="hero-feature-frame" data-reveal data-delay="180">
+        <Image
+          src={featureGraphic}
+          alt={t.hero.imageAlt}
+          data-i18n-alt="hero.imageAlt"
+          widths={[512, 768, 1024]}
+          sizes="(max-width: 760px) 100vw, 900px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="gallery"
+    class="section gallery-section"
+    aria-labelledby="gallery-title"
+  >
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <h2
+          id="gallery-title"
+          class="section-title"
+          data-i18n="gallery.title"
+        >
+          {t.gallery.title}
+        </h2>
+      </header>
+      <div class="carousel" data-carousel data-reveal data-delay="100">
+        <div class="carousel-stage">
+          <button
+            type="button"
+            class="carousel-arrow carousel-prev"
+            data-carousel-prev
+            aria-label={t.carouselPrev}
+            data-i18n-aria="carouselPrev"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="carousel-track">
+            {
+              galleryItems.map((image, index) => (
+                <figure
+                  class={`carousel-slide${index === 0 ? ' is-active' : ''}`}
+                  data-carousel-slide
+                  data-slide-index={index}
+                  data-orientation="portrait"
+                  aria-hidden={index === 0 ? 'false' : 'true'}
+                >
+                  <button
+                    type="button"
+                    class="carousel-media"
+                    data-lightbox-src={image.src}
+                    aria-label={t.gallery.items[index].alt}
+                    data-i18n-aria={`gallery.items.${index}.alt`}
+                  >
+                    <Image
+                      src={image}
+                      alt={t.gallery.items[index].alt}
+                      data-i18n-alt={`gallery.items.${index}.alt`}
+                      widths={[360, 540, 720]}
+                      sizes="(max-width: 760px) 70vw, 360px"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                  </button>
+                  <figcaption class="carousel-caption">
+                    <strong data-i18n={`gallery.items.${index}.title`}>
+                      {t.gallery.items[index].title}
+                    </strong>
+                    <span data-i18n={`gallery.items.${index}.desc`}>
+                      {t.gallery.items[index].desc}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            class="carousel-arrow carousel-next"
+            data-carousel-next
+            aria-label={t.carouselNext}
+            data-i18n-aria="carouselNext"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="carousel-footer">
+          <div
+            class="carousel-dots"
+            role="group"
+            aria-label={t.gallery.title}
+            data-i18n-aria="gallery.title"
+          >
+            {
+              galleryItems.map((image, index) => (
+                <button
+                  type="button"
+                  class={`carousel-dot${index === 0 ? ' is-active' : ''}`}
+                  data-carousel-dot
+                  data-slide-index={index}
+                  aria-label={t.gallery.items[index].alt}
+                  data-i18n-aria={`gallery.items.${index}.alt`}
+                  aria-current={index === 0 ? 'true' : 'false'}
+                />
+              ))
+            }
+          </div>
+          <span
+            class="carousel-counter"
+            data-carousel-counter
+            aria-live="polite"
+          >
+            1 / {galleryItems.length}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="features"
+    class="section"
+    aria-labelledby="features-title"
+  >
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="features.kicker">
+          {t.features.kicker}
+        </p>
+        <h2
+          id="features-title"
+          class="section-title"
+          data-i18n="features.title"
+        >
+          {t.features.title}
+        </h2>
+      </div>
+      <div class="bento-grid">
+        {
+          t.features.items.map((feature, index) => (
+            <article
+              class="bento-card bento-third"
+              data-reveal
+              data-delay={String(index * 80)}
+            >
+              <div class="bento-copy">
+                <div class="card-icon" aria-hidden="true">
+                  {SIMPLE_BTC_FEATURE_ICONS[index]}
+                </div>
+                <h3 data-i18n={`features.items.${index}.title`}>
+                  {feature.title}
+                </h3>
+                <p data-i18n={`features.items.${index}.desc`}>
+                  {feature.desc}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</AppLandingLayout>
+
+<script>
+  import '../../scripts/simpleBtcLanding'
+</script>

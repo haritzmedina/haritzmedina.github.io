@@ -1,0 +1,288 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro'
+import { SITE_URL } from '../../data/site'
+---
+
+<LegalLayout
+  appClass="app-novasync"
+  appName="NovaSync"
+  appHref="/novasync/"
+  title="Privacy Policy - NovaSync"
+  heading="Privacy Policy"
+  description="Privacy Policy for NovaSync, detailing local storage in %USERPROFILE%\.novasync\novasync.db, Windows DPAPI credential encryption, user-configured sync destinations, optional GitHub release checks, and zero telemetry."
+  canonicalPath="/novasync/privacy/"
+  ogImage={`${SITE_URL}/novasync/og.webp`}
+  ogImageAlt="NovaSync"
+  favicon="/novasync/logo.svg"
+  badge="Legal Documentation"
+  backLabel="Back to NovaSync"
+>
+  <div class="meta-info" slot="meta">
+    <span><strong>Application:</strong> NovaSync</span> •
+    <span><strong>Developer:</strong> Haritz Medina</span> •
+    <span><strong>Effective Date:</strong> December 25, 2026</span>
+  </div>
+
+  <section class="legal-section">
+    <h2>1. Introduction &amp; Overview</h2>
+    <p>
+      This Privacy Policy governs the use of <strong>NovaSync</strong>
+      (&ldquo;the Application&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or
+      &ldquo;us&rdquo;), a lightweight file synchronizer for Windows developed
+      and maintained by <strong>Haritz Medina</strong>.
+    </p>
+    <p>
+      NovaSync is designed as a local-first desktop application. Its job is to
+      copy and synchronize files between locations that you configure yourself,
+      using local engines such as <code>rclone</code> and <code>robocopy</code>
+      together with Windows Task Scheduler. The application does not require an
+      account, does not include advertising, does not collect telemetry, and
+      does not send your files, credentials, or settings to the developer.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>2. Local Data Storage</h2>
+    <p>
+      NovaSync stores its application data locally on your Windows device in a
+      SQLite database located at:
+    </p>
+    <ul>
+      <li><code>%USERPROFILE%\.novasync\novasync.db</code></li>
+    </ul>
+    <p>This local database contains the information you enter to operate the app:</p>
+    <ul>
+      <li>
+        <strong>Connections:</strong> Names, types, paths, hostnames, ports,
+        remote paths, and buckets for local folders, SMB/NAS, SSH/SFTP, NFS,
+        FTP/FTPS, and S3-compatible storage that you configure.
+      </li>
+      <li>
+        <strong>Sync jobs:</strong> Source and destination references, sync mode
+        (bidirectional or unidirectional), deletion and conflict policies,
+        schedules, and engine options.
+      </li>
+      <li>
+        <strong>Run history:</strong> Local logs of scheduled, manual, and
+        dry-run executions, including file counts, transferred bytes, errors,
+        and event details.
+      </li>
+      <li>
+        <strong>Preferences:</strong> Interface settings and application
+        options.
+      </li>
+    </ul>
+    <p>
+      This data remains on your device. It is not uploaded to any
+      developer-operated server or cloud service.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>3. Credentials and Windows DPAPI Encryption</h2>
+    <p>
+      Passwords, access keys, tokens, and other secrets that you enter for
+      connections (for example, SMB/NAS, SSH/SFTP, FTP/FTPS, or S3 credentials)
+      are encrypted locally using the <strong
+        >Windows Data Protection API (DPAPI)</strong
+      >. DPAPI protects the encrypted values with keys tied to your Windows
+      user account.
+    </p>
+    <ul>
+      <li>
+        Encrypted credentials are stored locally in NovaSync&rsquo;s database
+        and are never transmitted to the developer.
+      </li>
+      <li>
+        Credentials are decrypted only on your device when needed to test a
+        connection or run a sync job that you configured.
+      </li>
+      <li>
+        The developer cannot decrypt, recover, or access your stored
+        credentials.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>4. Network Connections</h2>
+    <p>
+      NovaSync only communicates over the network with endpoints that you
+      explicitly configure, plus one optional version check:
+    </p>
+    <ul>
+      <li>
+        <strong>User-configured destinations:</strong> When you test a
+        connection or run a sync job, NovaSync connects to the local network
+        shares, NAS devices, SSH/SFTP servers, NFS exports, FTP/FTPS servers,
+        or S3-compatible endpoints that you have added. The data transferred is
+        determined solely by the jobs you create.
+      </li>
+      <li>
+        <strong>Optional GitHub Releases check:</strong> To display the latest
+        version label on the download button, the landing page and the app may
+        request public release metadata from
+        <code>https://api.github.com/repos/haritzmedina/novasync/releases/latest</code>.
+        This request is optional; if it fails or is unavailable, NovaSync still
+        works normally. The request contains no personal data or account
+        identifiers, but GitHub receives standard HTTP request information
+        (such as your IP address) under GitHub&rsquo;s own privacy policy.
+      </li>
+    </ul>
+    <p>
+      NovaSync does not connect to any analytics, advertising, crash-reporting,
+      or developer-owned servers.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>5. Zero Telemetry</h2>
+    <p>NovaSync does not collect, store, or transmit:</p>
+    <ul>
+      <li>Usage analytics, telemetry, diagnostics, or crash reports.</li>
+      <li>Advertising identifiers or tracking data.</li>
+      <li>Account information, names, email addresses, or contact details.</li>
+      <li>File contents, file names, or directory listings to the developer.</li>
+    </ul>
+    <p>
+      There are no third-party tracking SDKs embedded in the application.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>6. Third-Party Components and Distribution</h2>
+    <ul>
+      <li>
+        <strong
+          >rclone, robocopy, and Windows Task Scheduler:</strong
+        >
+        Sync jobs run locally using these tools on your Windows system.
+        NovaSync passes them only the paths, endpoints, and options needed for
+        the jobs you configure.
+      </li>
+      <li>
+        <strong>Remote storage providers:</strong> Data sent to third-party
+        destinations (such as S3 providers, NAS devices, or remote servers) is
+        governed by the privacy practices of those providers and your own
+        configuration.
+      </li>
+      <li>
+        <strong>Microsoft Store:</strong> If you install NovaSync from the
+        Microsoft Store, Microsoft processes store-related information under
+        its own privacy policy. NovaSync does not receive personal data from
+        Microsoft.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>7. Data Retention, Control, and Deletion</h2>
+    <p>You remain in full control of your NovaSync data at all times:</p>
+    <ul>
+      <li>
+        <strong>Manage in the app:</strong> You can edit or delete connections,
+        jobs, and run history entries from the NovaSync interface.
+      </li>
+      <li>
+        <strong>Delete all local data:</strong> Remove the file
+        <code>%USERPROFILE%\.novasync\novasync.db</code> while NovaSync is
+        closed, or uninstall the application, to erase all stored connections,
+        jobs, history, settings, and encrypted credentials from your device.
+      </li>
+      <li>
+        <strong>Scheduled tasks:</strong> Jobs created in Windows Task
+        Scheduler can be removed from NovaSync or from Windows Task Scheduler.
+      </li>
+      <li>
+        <strong>Remote copies:</strong> Deleted local data does not delete
+        files that were already synchronized to destinations you configured.
+        Manage those copies directly at their destinations.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>8. Security Practices</h2>
+    <p>
+      NovaSync includes safeguards intended to reduce accidental data loss and
+      credential exposure:
+    </p>
+    <ul>
+      <li>Endpoint reachability checks before running sync jobs.</li>
+      <li>
+        A configurable <code>--max-delete</code> safety brake that stops a job
+        if too many files would be deleted.
+      </li>
+      <li>Conflict resolution surfaced in the application GUI.</li>
+      <li>
+        Windows DPAPI encryption for stored credentials.
+      </li>
+    </ul>
+    <div class="callout">
+      <div class="callout-title">
+        <span>🛡️</span> <strong>Your responsibility</strong>
+      </div>
+      <p>
+        You are responsible for protecting access to your Windows user account
+        and for the permissions and security of the destinations you configure.
+        Because credentials are protected with DPAPI, anyone with access to your
+        Windows session may be able to use stored connections unless your
+        account and device are properly secured.
+      </p>
+    </div>
+  </section>
+
+  <section class="legal-section">
+    <h2>9. Children&rsquo;s Privacy</h2>
+    <p>
+      NovaSync is a general-purpose file synchronization utility and does not
+      knowingly collect personal information from anyone, including children
+      under the age of 13 (or under 16 in the European Union).
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>10. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy to reflect changes in the application or
+      legal requirements. Updates will be posted on this page with a revised
+      &ldquo;Effective Date&rdquo;.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>11. Contact</h2>
+    <p>
+      If you have questions, concerns, or requests regarding this Privacy Policy
+      or NovaSync, please contact the developer:
+    </p>
+    <ul>
+      <li><strong>Developer:</strong> Haritz Medina</li>
+      <li>
+        <strong>Email:</strong>
+        <a href="mailto:me@haritzmedina.com">me@haritzmedina.com</a>
+      </li>
+      <li>
+        <strong>Website:</strong>
+        <a href="https://haritzmedina.com/">https://haritzmedina.com/</a>
+      </li>
+      <li>
+        <strong>Source Code &amp; Issues:</strong>
+        <a
+          href="https://github.com/haritzmedina/novasync"
+          target="_blank"
+          rel="noopener noreferrer">https://github.com/haritzmedina/novasync</a
+        >
+      </li>
+      <li>
+        <strong>GitHub Issues:</strong>
+        <a
+          href="https://github.com/haritzmedina/novasync/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          >https://github.com/haritzmedina/novasync/issues</a
+        >
+      </li>
+    </ul>
+  </section>
+</LegalLayout>

@@ -1,0 +1,202 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro'
+import { SITE_URL } from '../../data/site'
+import icon from '../../assets/apps/eplayer-nova/icon.png'
+---
+
+<LegalLayout
+  appClass="app-eplayer-nova"
+  appName="EPlayer Nova"
+  appHref="/eplayer-nova/"
+  appIcon={icon}
+  title="Terms of Service - EPlayer Nova"
+  heading="Terms of Service"
+  description="Terms of Service for EPlayer Nova, covering software licensing, acceptable use, and third-party integrations."
+  canonicalPath="/eplayer-nova/terms/"
+  ogImage={`${SITE_URL}/eplayer-nova/og.jpg`}
+  favicon="/eplayer-nova/favicon.png"
+  ogImageAlt="EPlayer Nova"
+  badge="Legal Terms"
+  backLabel="Back to EPlayer Nova"
+  links={[{ href: '/eplayer-nova/privacy/', label: 'Privacy Policy' }]}
+>
+  <div class="meta-info" slot="meta">
+    Effective Date: December 1, 2026 • Publisher: Haritz Medina (hmsoft)
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>Summary:</strong> EPlayer Nova is an open-source, local-first
+      media player application. By installing or using EPlayer Nova on any
+      platform (Android, Wear OS, Windows, Linux, or Web), you agree to these
+      Terms of Service.
+    </p>
+  </div>
+
+  <section class="legal-section">
+    <h2>1. Acceptance of Terms</h2>
+    <p>
+      These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use
+      of EPlayer Nova (&ldquo;the Application&rdquo;), developed by Haritz
+      Medina (&ldquo;the Developer&rdquo;). If you do not agree to these Terms,
+      please do not install, download, or use the Application.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>2. Description of the Service</h2>
+    <p>
+      EPlayer Nova is a modern cross-platform music player designed for local
+      audio playback, audio visualization, playlist management, and optional
+      cloud synchronization across Android, Wear OS, Windows, Linux, and Web
+      environments.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>3. License &amp; Intellectual Property</h2>
+    <p>
+      The Application&rsquo;s source code is distributed under an open-source
+      software license hosted at
+      <a
+        href="https://github.com/haritzmedina/EPlayerNova"
+        target="_blank"
+        rel="noopener">GitHub</a
+      >. You may inspect, modify, and build the software subject to the terms of
+      that license.
+    </p>
+    <p>
+      The name &ldquo;EPlayer Nova&rdquo;, original application logos, and
+      distinct visual artwork remain the intellectual property of the Developer.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>4. User Responsibilities &amp; Audio Content</h2>
+    <p>
+      EPlayer Nova does not provide, host, or distribute copyrighted audio or
+      media files. You are solely responsible for:
+    </p>
+    <ul>
+      <li>
+        Any audio files, metadata, or media content you import, play, or
+        synchronize with the Application.
+      </li>
+      <li>
+        Ensuring you possess all necessary rights, licenses, or permissions to
+        play and store your audio files.
+      </li>
+      <li>
+        Maintaining local and external backups of your media files and music
+        collection.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>5. Optional Third-Party Services</h2>
+    <p>
+      EPlayer Nova may offer optional integrations with external services. The
+      use of these services is subject to their respective terms and policies:
+    </p>
+    <ul>
+      <li>
+        <strong
+          >Lyrics Providers (<a
+            href="https://lrclib.net"
+            target="_blank"
+            rel="noopener">LRCLIB</a
+          >, NetEase, lyrics.ovh):</strong
+        >
+        Used exclusively to retrieve public synchronized lyrics for locally
+        played songs.
+      </li>
+      <li>
+        <strong>Google Drive:</strong> Optional cloud synchronization service.
+        Synchronization files are placed solely in your private Application
+        Data folder (<code>spaces=appDataFolder</code>) and app-created
+        <code>.epbak</code> backups governed by Google&rsquo;s Terms of Service.
+      </li>
+      <li>
+        <strong>Last.fm:</strong> Optional scrobbling integration enabled only
+        when you sign in to your Last.fm account, subject to Last.fm&rsquo;s
+        Terms of Use.
+      </li>
+      <li>
+        <strong>MusicBrainz, Discogs &amp; AcoustID:</strong> Optional manual
+        metadata lookup invoked only from the Metadata Editor.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>6. Disclaimer of Warranties</h2>
+    <p>
+      THE APPLICATION IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS
+      AVAILABLE&rdquo;, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR
+      IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+      FITNESS FOR A PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT.
+    </p>
+    <p>
+      The Developer does not guarantee that the Application will be completely
+      error-free, uninterrupted, or free from bugs across all hardware
+      configurations and operating systems.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>7. Limitation of Liability</h2>
+    <p>
+      TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+      DEVELOPER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+      OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, REVENUE, OR PROFIT ARISING OUT
+      OF OR IN CONNECTION WITH YOUR USE OF OR INABILITY TO USE THE APPLICATION.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>8. Store Terms and Distribution</h2>
+    <p>
+      If you download the Application via Google Play (including Wear OS) or the
+      Microsoft Store, you also agree to comply with the applicable terms,
+      rules, and conditions established by Google LLC and Microsoft Corporation
+      respectively.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>9. Modifications to Terms</h2>
+    <p>
+      The Developer reserves the right to modify or update these Terms at any
+      time. Any changes will be posted on this page with an updated Effective
+      Date. Continued use of the Application following such changes constitutes
+      your acceptance of the updated Terms.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>10. Contact Information</h2>
+    <p>
+      For any questions regarding these Terms of Service, please reach out:
+    </p>
+    <ul>
+      <li><strong>Developer:</strong> Haritz Medina</li>
+      <li>
+        <strong>Email:</strong>
+        <a href="mailto:me@haritzmedina.com">me@haritzmedina.com</a>
+      </li>
+      <li>
+        <strong>Website:</strong>
+        <a href="https://haritzmedina.com/">https://haritzmedina.com/</a>
+      </li>
+      <li>
+        <strong>Repository:</strong>
+        <a
+          href="https://github.com/haritzmedina/EPlayerNova"
+          target="_blank"
+          rel="noopener">https://github.com/haritzmedina/EPlayerNova</a
+        >
+      </li>
+    </ul>
+  </section>
+</LegalLayout>

@@ -59,10 +59,19 @@ jobs:
             echo "Build failed: dist directory not found"
             exit 1
           fi
-          if [ ! -f "dist/index.html" ]; then
-            echo "Build failed: index.html not found"
-            exit 1
-          fi
+          for file in \
+            dist/index.html \
+            dist/about/index.html \
+            dist/projects/index.html \
+            dist/research/index.html \
+            dist/es/index.html \
+            dist/eu/index.html
+          do
+            if [ ! -f "$file" ]; then
+              echo "Build failed: $file not found"
+              exit 1
+            fi
+          done
           echo "✓ Build successful"
 
   security:

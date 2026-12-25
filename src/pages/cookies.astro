@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getTranslations } from '../data/i18n'
+
+const locale = 'en' as const
+const t = getTranslations(locale)
+const cookies = t.cookies
+---
+
+<BaseLayout locale={locale} page="cookies">
+  <section class="pageContainer">
+    <div class="page-header">
+      <h1 class="display-4">{cookies.heading}</h1>
+    </div>
+    {
+      cookies.sections.map((section) => (
+        <div class="cookie-section">
+          <h2>{section.heading}</h2>
+          <Fragment set:html={section.html} />
+        </div>
+      ))
+    }
+  </section>
+</BaseLayout>

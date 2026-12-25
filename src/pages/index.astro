@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getTranslations } from '../data/i18n'
+
+const locale = 'en' as const
+const t = getTranslations(locale)
+---
+
+<BaseLayout locale={locale} page="home">
+  <section class="pageContainer">
+    <div class="page-header">
+      <h2 class="display-5">{t.home.heading}</h2>
+    </div>
+    <Fragment set:html={t.home.html} />
+  </section>
+  <script is:inline>
+    ;(function () {
+      var redirects = {
+        '#aboutme': '/about/',
+        '#projects': '/projects/',
+        '#contributions': '/research/',
+        '#cookies': '/cookies/'
+      }
+      var target = redirects[window.location.hash]
+      if (target) {
+        window.location.replace(target)
+      }
+    })()
+  </script>
+</BaseLayout>

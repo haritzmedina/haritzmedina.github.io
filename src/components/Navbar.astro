@@ -1,0 +1,215 @@
+---
+import {
+  LANGUAGE_OPTIONS,
+  getLocalizedPath,
+  getTranslations,
+  type Locale,
+  type PageKey
+} from '../data/i18n'
+
+interface Props {
+  locale: Locale
+  currentPage: PageKey
+}
+
+const { locale, currentPage } = Astro.props
+const t = getTranslations(locale)
+const navItems: { id: string; page: PageKey; label: string }[] = [
+  { id: 'aboutme', page: 'about', label: t.nav.about },
+  { id: 'projects', page: 'projects', label: t.nav.projects },
+  { id: 'contributions', page: 'research', label: t.nav.research }
+]
+---
+
+<nav class="navbar fixed-top" aria-label={t.nav.ariaLabel}>
+  <div class="navbar-container">
+    <a
+      id="home"
+      class="navbar-brand"
+      href={getLocalizedPath(locale, 'home')}
+      aria-current={currentPage === 'home' ? 'page' : undefined}>Haritz Medina</a
+    >
+    <button
+      class="navbar-toggler"
+      type="button"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label={t.nav.toggleLabel}
+    >
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <div class="navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav">
+        {
+          navItems.map((item) => (
+            <li class="nav-item">
+              <a
+                id={item.id}
+                class="nav-link"
+                href={getLocalizedPath(locale, item.page)}
+                aria-current={currentPage === item.page ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="navbar-nav navbar-nav-right">
+        <li class="nav-item dropdown" data-language-dropdown>
+          <button
+            type="button"
+            class="nav-link dropdown-toggle"
+            id="languageDropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="languageMenu"
+            aria-label={`${t.nav.languageLabel}: ${t.nav.currentLanguage}`}
+          >
+            <span id="currentLanguageLabel">{t.nav.currentLanguage}</span>
+          </button>
+          <ul
+            class="dropdown-menu"
+            id="languageMenu"
+            aria-labelledby="languageDropdown"
+            hidden
+          >
+            {
+              LANGUAGE_OPTIONS.map((option) => (
+                <li>
+                  <a
+                    id={option.id}
+                    class="dropdown-item langItem"
+                    href={getLocalizedPath(option.locale, currentPage)}
+                    lang={option.locale}
+                    hreflang={option.locale}
+                    data-locale={option.locale}
+                    data-cookie={option.cookieValue}
+                    aria-current={option.locale === locale ? 'true' : undefined}
+                  >
+                    {option.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script>
+  type NavbarWindow = Window & { __hmNavbarInit?: boolean }
+
+  const navbarWindow = window as NavbarWindow
+  if (!navbarWindow.__hmNavbarInit) {
+    navbarWindow.__hmNavbarInit = true
+
+    const closeDropdown = (): void => {
+      const menu = document.getElementById('languageMenu')
+      const button = document.getElementById('languageDropdown')
+      if (menu) {
+        menu.setAttribute('hidden', '')
+        menu.classList.remove('show')
+      }
+      if (button) {
+        button.setAttribute('aria-expanded', 'false')
+      }
+    }
+
+    const closeMobileMenu = (): void => {
+      const menu = document.getElementById('navbarSupportedContent')
+      const toggler = document.querySelector('.navbar-toggler')
+      if (menu) {
+        menu.classList.remove('show')
+      }
+      if (toggler) {
+        toggler.setAttribute('aria-expanded', 'false')
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null
+      if (!target) return
+
+      const toggler = target.closest('.navbar-toggler')
+      if (toggler) {
+        const menu = document.getElementById('navbarSupportedContent')
+        if (menu) {
+          const isOpen = menu.classList.toggle('show')
+          toggler.setAttribute('aria-expanded', isOpen ? 'true' : 'false')
+          if (!isOpen) {
+            closeDropdown()
+          }
+        }
+        return
+      }
+
+      const languageButton = target.closest('#languageDropdown')
+      if (languageButton) {
+        const menu = document.getElementById('languageMenu')
+        if (menu) {
+          const willOpen = menu.hasAttribute('hidden')
+          if (willOpen) {
+            menu.removeAttribute('hidden')
+            menu.classList.add('show')
+          } else {
+            menu.setAttribute('hidden', '')
+            menu.classList.remove('show')
+          }
+          languageButton.setAttribute(
+            'aria-expanded',
+            willOpen ? 'true' : 'false'
+          )
+        }
+        return
+      }
+
+      const languageLink = target.closest('a.langItem')
+      if (languageLink) {
+        const cookieValue = languageLink.getAttribute('data-cookie')
+        if (cookieValue) {
+          const date = new Date()
+          date.setTime(date.getTime() + 365 * 24 * 60 * 60 * 1000)
+          const secureFlag =
+            window.location.protocol === 'https:' ? '; Secure' : ''
+          document.cookie = `lang=${cookieValue}; expires=${date.toUTCString()}; path=/; SameSite=Strict${secureFlag}`
+        }
+        closeDropdown()
+        return
+      }
+
+      const navLink = target.closest('.navbar-collapse a.nav-link')
+      if (navLink) {
+        closeMobileMenu()
+        return
+      }
+
+      if (!target.closest('[data-language-dropdown]')) {
+        closeDropdown()
+      }
+    })
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return
+      const languageMenu = document.getElementById('languageMenu')
+      const languageButton = document.getElementById('languageDropdown')
+      if (languageMenu && !languageMenu.hasAttribute('hidden')) {
+        closeDropdown()
+        if (languageButton instanceof HTMLElement) {
+          languageButton.focus()
+        }
+        return
+      }
+      const mobileMenu = document.getElementById('navbarSupportedContent')
+      if (mobileMenu?.classList.contains('show')) {
+        closeMobileMenu()
+        const toggler = document.querySelector('.navbar-toggler')
+        if (toggler instanceof HTMLElement) {
+          toggler.focus()
+        }
+      }
+    })
+  }
+</script>

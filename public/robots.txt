@@ -3,4 +3,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haritzmedina.com/sitemap.xml
+Sitemap: https://haritzmedina.com/sitemap-index.xml

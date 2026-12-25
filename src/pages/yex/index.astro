@@ -1,0 +1,982 @@
+---
+import { Image, type ImageMetadata } from 'astro:assets'
+import AppLandingLayout from '../../layouts/AppLandingLayout.astro'
+import {
+  YEX_DEFAULT_LANG,
+  YEX_LANG_OPTIONS,
+  YEX_LINKS,
+  YEX_TRANSLATIONS,
+  type YexTranslationKey
+} from '../../data/apps/yex'
+import { SITE_URL } from '../../data/site'
+import imgDark from '../../assets/apps/yex/01-dark-mode.webp'
+import imgLight from '../../assets/apps/yex/02-light-mode.webp'
+import imgPalette from '../../assets/apps/yex/03-ctrl-k-palette.webp'
+import imgFilter from '../../assets/apps/yex/04-ctrl-k-filter.webp'
+import imgIntegrations from '../../assets/apps/yex/05-integrations.webp'
+
+const lang = YEX_DEFAULT_LANG
+const t = YEX_TRANSLATIONS[lang]
+
+function tr(key: YexTranslationKey): string {
+  return t[key]
+}
+
+const ogImage = `${SITE_URL}/yex/og.webp`
+const galleryItems: Array<{
+  image: ImageMetadata
+  src: string
+  altKey: YexTranslationKey
+}> = [
+  { image: imgDark, src: imgDark.src, altKey: 'heroDarkAlt' },
+  { image: imgLight, src: imgLight.src, altKey: 'heroLightAlt' },
+  { image: imgPalette, src: imgPalette.src, altKey: 'galleryAlt3' },
+  { image: imgFilter, src: imgFilter.src, altKey: 'step2Alt' },
+  { image: imgIntegrations, src: imgIntegrations.src, altKey: 'step3Alt' }
+]
+---
+
+<AppLandingLayout
+  lang={lang}
+  appClass="app-yex"
+  title={t.pageTitle}
+  description={t.pageDesc}
+  canonicalPath="/yex/"
+  ogImage={ogImage}
+  ogImageAlt={t.ogImageAlt}
+  ogImageWidth={1600}
+  ogImageHeight={900}
+  themeColor="#0f1115"
+  favicon="/yex/yex.svg"
+  faviconType="image/svg+xml"
+  cspConnectSrc={['https://api.github.com']}
+  appName="yex"
+  appCategory="UtilitiesApplication"
+  operatingSystem="Windows 10, Windows 11"
+  url={`${SITE_URL}/yex/`}
+  image={ogImage}
+  brandName="yex"
+  brandHref="#top"
+  brandAria={t.brandAria}
+  brandIconSrc="/yex/yex.svg"
+  navAria={t.navAria}
+  navProjects={t.navProjects}
+  menuOpenLabel={t.menuOpenAria}
+  navLinks={[
+    { href: '#velocidad', label: t.navSpeed, i18nKey: 'navSpeed' },
+    { href: '#experiencia', label: t.navExperience, i18nKey: 'navExperience' },
+    { href: '#pasos', label: t.navSteps, i18nKey: 'navSteps' },
+    { href: '#descargar', label: t.navDownload, i18nKey: 'navDownload' },
+    { href: YEX_LINKS.github, label: 'GitHub', external: true }
+  ]}
+  showLangSelect={true}
+  langOptions={YEX_LANG_OPTIONS}
+  langSelectLabel={t.langSelectAria}
+  showThemeToggle={true}
+  themeLabels={{
+    toLight: t.themeToLight,
+    toDark: t.themeToDark,
+    light: t.themeLightLabel,
+    dark: t.themeDarkLabel
+  }}
+  footerNavLabel={t.footerNavAria}
+  footerLinks={[
+    { href: YEX_LINKS.github, label: 'GitHub', external: true },
+    {
+      href: YEX_LINKS.privacy,
+      label: t.footerPrivacy,
+      i18nKey: 'footerPrivacy',
+      external: true
+    }
+  ]}
+  footerProjects={t.footerProjects}
+  footerContact={t.footerContact}
+  footerNote={t.footerAiNote}
+  license="MIT"
+  lightboxLabel={t.galleryTitle}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="badge" data-reveal data-i18n="heroBadge">
+        {t.heroBadge}
+      </div>
+
+      <h1
+        id="hero-title"
+        class="hero-title"
+        data-reveal
+        data-i18n="heroTitle"
+      >
+        {t.heroTitle}
+      </h1>
+
+      <p
+        class="hero-subtitle"
+        data-reveal
+        data-delay="80"
+        data-i18n="heroSubtitle"
+      >
+        {t.heroSubtitle}
+      </p>
+
+      <div class="hero-actions" data-reveal data-delay="160">
+        <a
+          id="downloadExe"
+          class="btn btn-primary btn-lg"
+          href={YEX_LINKS.releasesLatest}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"></path>
+          </svg>
+          <span data-i18n="heroDownload">{t.heroDownload}</span>
+          <span class="btn-ext">.exe</span>
+        </a>
+
+        <a
+          class="btn btn-secondary btn-lg"
+          href={YEX_LINKS.store}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 8h14l-1 12H6L5 8z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+            <rect x="9.2" y="11.4" width="2.3" height="2.3" fill="currentColor" stroke="none"></rect>
+            <rect x="12.5" y="11.4" width="2.3" height="2.3" fill="currentColor" stroke="none"></rect>
+            <rect x="9.2" y="14.7" width="2.3" height="2.3" fill="currentColor" stroke="none"></rect>
+            <rect x="12.5" y="14.7" width="2.3" height="2.3" fill="currentColor" stroke="none"></rect>
+          </svg>
+          Microsoft Store
+        </a>
+
+        <a
+          class="btn btn-ghost btn-lg"
+          href={YEX_LINKS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-github-link
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"></path>
+          </svg>
+          GitHub
+        </a>
+      </div>
+
+      <div class="hero-winget" data-reveal data-delay="220">
+        <button
+          class="winget-btn copy-btn"
+          type="button"
+          data-copy-winget
+          aria-label={t.copyWingetAria}
+          data-i18n-aria="copyWingetAria"
+        >
+          <span class="winget-prompt" aria-hidden="true">&gt;</span>
+          <code class="js-winget-command"
+            >winget install {YEX_LINKS.wingetId}</code
+          >
+          <span class="copy-state" data-i18n="copyBtn">{t.copyBtn}</span>
+        </button>
+      </div>
+
+      <div class="hero-visual-wrap" data-reveal data-delay="280">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-stage" id="heroStage">
+          <div class="hero-shot hero-shot-dark">
+            <Image
+              src={imgDark}
+              alt={t.heroDarkAlt}
+              data-i18n-alt="heroDarkAlt"
+              widths={[640, 960, 1280, 1600]}
+              sizes="(max-width: 760px) 100vw, 1080px"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <div class="hero-shot hero-shot-light">
+            <Image
+              src={imgLight}
+              alt={t.heroLightAlt}
+              data-i18n-alt="heroLightAlt"
+              widths={[640, 960, 1280, 1600]}
+              sizes="(max-width: 760px) 100vw, 1080px"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="velocidad"
+    class="section speed-section"
+    aria-labelledby="speed-title"
+  >
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <h2
+          id="speed-title"
+          class="section-title"
+          data-i18n="speedTitle"
+        >
+          {t.speedTitle}
+        </h2>
+      </header>
+
+      <div class="metrics-row" id="metricsRow">
+        <article class="metric-item" data-reveal data-delay="0">
+          <div class="metric-number">
+            <span
+              class="counter"
+              data-target="0.3"
+              data-decimals="1"
+              data-suffix=" s">0,3 s</span
+            >
+          </div>
+          <p class="metric-label" data-i18n="metricStartup">
+            {t.metricStartup}
+          </p>
+          <div class="metric-track" aria-hidden="true">
+            <span class="metric-fill" style="--fill: 96%"></span>
+          </div>
+        </article>
+
+        <article class="metric-item" data-reveal data-delay="100">
+          <div class="metric-number">
+            <span
+              class="counter"
+              data-from="14"
+              data-target="0"
+              data-decimals="3"
+              data-suffix=" % CPU">0,000 % CPU</span
+            >
+          </div>
+          <p class="metric-label" data-i18n="metricIdle">{t.metricIdle}</p>
+          <div class="metric-track" aria-hidden="true">
+            <span class="metric-fill" style="--fill: 100%"></span>
+          </div>
+        </article>
+
+        <article class="metric-item" data-reveal data-delay="200">
+          <div class="metric-number">
+            <span
+              class="counter"
+              data-target="0.1"
+              data-decimals="1"
+              data-suffix=" s">0,1 s</span
+            >
+          </div>
+          <p class="metric-label" data-i18n="metricSearch">
+            {t.metricSearch}
+          </p>
+          <div class="metric-track" aria-hidden="true">
+            <span class="metric-fill" style="--fill: 94%"></span>
+          </div>
+        </article>
+      </div>
+
+      <div
+        class="speed-strip"
+        id="speedStrip"
+        data-reveal
+        data-delay="120"
+      >
+        <div class="speed-bar-row">
+          <div class="speed-bar-meta">
+            <span data-i18n="speedBar1Label">{t.speedBar1Label}</span>
+            <strong data-i18n="speedBar1Value">{t.speedBar1Value}</strong>
+          </div>
+          <div class="speed-bar-track" aria-hidden="true">
+            <span
+              class="speed-bar-fill speed-bar-fast"
+              style="--fill: 98%"></span>
+          </div>
+        </div>
+        <div class="speed-bar-row">
+          <div class="speed-bar-meta">
+            <span data-i18n="speedBar2Label">{t.speedBar2Label}</span>
+            <strong data-i18n="speedBar2Value">{t.speedBar2Value}</strong>
+          </div>
+          <div class="speed-bar-track" aria-hidden="true">
+            <span
+              class="speed-bar-fill speed-bar-accent"
+              style="--fill: 92%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="experiencia"
+    class="section experience-section"
+    aria-labelledby="compare-title"
+  >
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <h2
+          id="compare-title"
+          class="section-title"
+          data-i18n="compareTitle"
+        >
+          {t.compareTitle}
+        </h2>
+      </header>
+
+      <div class="compare-shell" data-reveal data-delay="100">
+        <div
+          class="compare-frame"
+          id="themeComparator"
+          style="--pos: 50%"
+        >
+          <div class="compare-layer compare-base">
+            <Image
+              src={imgLight}
+              alt={t.compareLightAlt}
+              data-i18n-alt="compareLightAlt"
+              widths={[640, 960, 1280, 1600]}
+              sizes="(max-width: 760px) 100vw, 1060px"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="compare-overlay" aria-hidden="true">
+            <div class="compare-layer">
+              <Image
+                src={imgDark}
+                alt=""
+                widths={[640, 960, 1280, 1600]}
+                sizes="(max-width: 760px) 100vw, 1060px"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div
+            class="compare-divider"
+            id="compareSlider"
+            role="slider"
+            tabindex="0"
+            aria-label={t.compareSliderAria}
+            data-i18n-aria="compareSliderAria"
+            aria-valuemin="5"
+            aria-valuemax="95"
+            aria-valuenow="50"
+          >
+            <span class="compare-handle" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9 18l-6-6 6-6M15 6l6 6-6 6"></path>
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="compare-legend" aria-hidden="true">
+          <span data-i18n="compareDark">{t.compareDark}</span>
+          <span class="compare-hint" data-i18n="compareHint">
+            {t.compareHint}
+          </span>
+          <span data-i18n="compareLight">{t.compareLight}</span>
+        </div>
+      </div>
+
+      <div class="steps-section" id="pasos">
+        <header class="section-head steps-head" data-reveal>
+          <p class="section-eyebrow" data-i18n="stepsEyebrow">
+            {t.stepsEyebrow}
+          </p>
+          <h2
+            id="steps-title"
+            class="section-title"
+            data-i18n="stepsTitle"
+          >
+            {t.stepsTitle}
+          </h2>
+        </header>
+
+        <div
+          class="steps-shell"
+          data-steps
+          data-reveal
+          data-delay="100"
+        >
+          <div
+            class="steps-tabs"
+            role="tablist"
+            aria-label={t.stepsTabsAria}
+            data-i18n-aria="stepsTabsAria"
+          >
+            <button
+              class="step-tab is-active"
+              type="button"
+              role="tab"
+              id="step-tab-1"
+              aria-controls="step-panel-1"
+              aria-selected="true"
+              data-step="0"
+            >
+              <span class="step-tab-num" data-i18n="step1Label">
+                {t.step1Label}
+              </span>
+              <span class="step-tab-title" data-i18n="step1Title">
+                {t.step1Title}
+              </span>
+            </button>
+            <button
+              class="step-tab"
+              type="button"
+              role="tab"
+              id="step-tab-2"
+              aria-controls="step-panel-2"
+              aria-selected="false"
+              tabindex="-1"
+              data-step="1"
+            >
+              <span class="step-tab-num" data-i18n="step2Label">
+                {t.step2Label}
+              </span>
+              <span class="step-tab-title" data-i18n="step2Title">
+                {t.step2Title}
+              </span>
+            </button>
+            <button
+              class="step-tab"
+              type="button"
+              role="tab"
+              id="step-tab-3"
+              aria-controls="step-panel-3"
+              aria-selected="false"
+              tabindex="-1"
+              data-step="2"
+            >
+              <span class="step-tab-num" data-i18n="step3Label">
+                {t.step3Label}
+              </span>
+              <span class="step-tab-title" data-i18n="step3Title">
+                {t.step3Title}
+              </span>
+            </button>
+          </div>
+
+          <div class="steps-stage">
+            <div
+              class="step-panel is-active"
+              id="step-panel-1"
+              role="tabpanel"
+              aria-labelledby="step-tab-1"
+              data-step-panel="0"
+              tabindex="0"
+            >
+              <div class="step-media">
+                <Image
+                  src={imgDark}
+                  alt={t.step1Alt}
+                  data-i18n-alt="step1Alt"
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 960px) 100vw, 640px"
+                  loading="lazy"
+                />
+              </div>
+              <div class="step-copy">
+                <span class="step-badge" data-i18n="step1Label">
+                  {t.step1Label}
+                </span>
+                <h3 data-i18n="step1Title">{t.step1Title}</h3>
+                <p data-i18n="step1Desc">{t.step1Desc}</p>
+              </div>
+            </div>
+
+            <div
+              class="step-panel"
+              id="step-panel-2"
+              role="tabpanel"
+              aria-labelledby="step-tab-2"
+              data-step-panel="1"
+              tabindex="0"
+              hidden
+            >
+              <div class="step-media">
+                <Image
+                  src={imgFilter}
+                  alt={t.step2Alt}
+                  data-i18n-alt="step2Alt"
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 960px) 100vw, 640px"
+                  loading="lazy"
+                />
+              </div>
+              <div class="step-copy">
+                <span class="step-badge" data-i18n="step2Label">
+                  {t.step2Label}
+                </span>
+                <h3 data-i18n="step2Title">{t.step2Title}</h3>
+                <p data-i18n="step2Desc">{t.step2Desc}</p>
+              </div>
+            </div>
+
+            <div
+              class="step-panel"
+              id="step-panel-3"
+              role="tabpanel"
+              aria-labelledby="step-tab-3"
+              data-step-panel="2"
+              tabindex="0"
+              hidden
+            >
+              <div class="step-media">
+                <Image
+                  src={imgIntegrations}
+                  alt={t.step3Alt}
+                  data-i18n-alt="step3Alt"
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 960px) 100vw, 640px"
+                  loading="lazy"
+                />
+              </div>
+              <div class="step-copy">
+                <span class="step-badge" data-i18n="step3Label">
+                  {t.step3Label}
+                </span>
+                <h3 data-i18n="step3Title">{t.step3Title}</h3>
+                <p data-i18n="step3Desc">{t.step3Desc}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid" id="bentoGrid">
+        <article class="bento-card bento-wide" data-reveal data-delay="0">
+          <div class="bento-visual visual-apps" aria-hidden="true">
+            <div class="app-chips">
+              <span class="app-chip">
+                <span class="app-chip-mark chip-vscode">VS</span>
+                VS Code
+              </span>
+              <span class="app-chip">
+                <span class="app-chip-mark chip-terminal">&gt;_</span>
+                Terminal
+              </span>
+              <span class="app-chip">
+                <span class="app-chip-mark chip-7zip">7z</span>
+                7-Zip
+              </span>
+              <span class="app-chip">
+                <span class="app-chip-mark chip-vlc">VLC</span>
+                VLC
+              </span>
+              <span class="app-chip">
+                <span class="app-chip-mark chip-drive">G</span>
+                Google Drive
+              </span>
+              <span class="app-chip app-chip-more" data-i18n="appChipMore">
+                {t.appChipMore}
+              </span>
+            </div>
+          </div>
+          <div class="bento-copy">
+            <h3 data-i18n="bento1Title">{t.bento1Title}</h3>
+            <p data-i18n="bento1Desc">{t.bento1Desc}</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-narrow" data-reveal data-delay="100">
+          <div class="bento-visual visual-basics" aria-hidden="true">
+            <div class="mini-tabs">
+              <span class="mini-tab is-active" data-i18n="basicsTab1">
+                {t.basicsTab1}
+              </span>
+              <span class="mini-tab" data-i18n="basicsTab2">
+                {t.basicsTab2}
+              </span>
+              <span class="mini-tab-plus">+</span>
+            </div>
+            <div class="mini-search">
+              <span class="mini-search-icon">⌕</span>
+              <span data-i18n="basicsSearch">{t.basicsSearch}</span>
+            </div>
+            <div class="view-modes">
+              <span class="view-mode is-active" data-i18n="viewDetails">
+                {t.viewDetails}
+              </span>
+              <span class="view-mode" data-i18n="viewList">
+                {t.viewList}
+              </span>
+              <span class="view-mode" data-i18n="viewSmall">
+                {t.viewSmall}
+              </span>
+              <span class="view-mode" data-i18n="viewLarge">
+                {t.viewLarge}
+              </span>
+              <span class="view-mode" data-i18n="viewExtra">
+                {t.viewExtra}
+              </span>
+            </div>
+          </div>
+          <div class="bento-copy">
+            <h3 data-i18n="bento2Title">{t.bento2Title}</h3>
+            <p data-i18n="bento2Desc">{t.bento2Desc}</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-narrow" data-reveal data-delay="180">
+          <div class="bento-visual visual-palette" aria-hidden="true">
+            <div class="cmd-palette">
+              <div class="cmd-search">
+                <span class="cmd-kbd" data-i18n="paletteKbd">
+                  {t.paletteKbd}
+                </span>
+                <span data-i18n="paletteSearch">{t.paletteSearch}</span>
+              </div>
+              <div class="win-menu-item is-highlight">
+                <span class="mini-dot"></span>
+                <span data-i18n="cmdOpenTerminal">{t.cmdOpenTerminal}</span>
+              </div>
+              <div class="win-menu-item">
+                <span class="mini-dot folder"></span>
+                <span data-i18n="cmdChangeView">{t.cmdChangeView}</span>
+              </div>
+              <div class="win-menu-item">
+                <span class="mini-dot"></span>
+                <span data-i18n="cmdChangeTheme">{t.cmdChangeTheme}</span>
+              </div>
+              <div class="win-menu-item">
+                <span class="mini-dot folder"></span>
+                <span data-i18n="cmdRunIntegration">
+                  {t.cmdRunIntegration}
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="bento-copy">
+            <h3 data-i18n="bento3Title">{t.bento3Title}</h3>
+            <p data-i18n="bento3Desc">{t.bento3Desc}</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-wide" data-reveal data-delay="260">
+          <div class="bento-visual visual-light" aria-hidden="true">
+            <div class="light-pills">
+              <span class="stat-pill"><strong>v1.4.2</strong></span>
+              <span class="stat-pill"><strong>~6 MB</strong></span>
+              <span class="stat-pill" data-i18n="pillStartup">
+                {t.pillStartup}
+              </span>
+              <span class="stat-pill" data-i18n="pillIdle">
+                {t.pillIdle}
+              </span>
+              <span class="stat-pill" data-i18n="pillNetwork">
+                {t.pillNetwork}
+              </span>
+              <span class="stat-pill" data-i18n="pillLangs">
+                {t.pillLangs}
+              </span>
+              <span class="stat-pill" data-i18n="pillOpenSource">
+                {t.pillOpenSource}
+              </span>
+              <span class="stat-pill" data-i18n="pillTelemetry">
+                {t.pillTelemetry}
+              </span>
+            </div>
+          </div>
+          <div class="bento-copy">
+            <h3 data-i18n="bento4Title">{t.bento4Title}</h3>
+            <p data-i18n="bento4Desc">{t.bento4Desc}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="novedades"
+    class="section whats-new-section"
+    aria-labelledby="whats-new-title"
+  >
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="section-eyebrow" data-i18n="whatsNewEyebrow">
+          {t.whatsNewEyebrow}
+        </p>
+        <h2
+          id="whats-new-title"
+          class="section-title"
+          data-i18n="whatsNewTitle"
+        >
+          {t.whatsNewTitle}
+        </h2>
+      </header>
+
+      <div class="bento-grid">
+        <article class="bento-card bento-third" data-reveal data-delay="0">
+          <div class="bento-copy">
+            <div class="card-badge" aria-hidden="true">🖱️</div>
+            <h3 data-i18n="whatsNew1Title">{t.whatsNew1Title}</h3>
+            <p data-i18n="whatsNew1Desc">{t.whatsNew1Desc}</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-third" data-reveal data-delay="100">
+          <div class="bento-copy">
+            <div class="card-badge" aria-hidden="true">⌨️</div>
+            <h3 data-i18n="whatsNew2Title">{t.whatsNew2Title}</h3>
+            <p data-i18n="whatsNew2Desc">{t.whatsNew2Desc}</p>
+          </div>
+        </article>
+
+        <article class="bento-card bento-third" data-reveal data-delay="180">
+          <div class="bento-copy">
+            <div class="card-badge" aria-hidden="true">⚡</div>
+            <h3 data-i18n="whatsNew3Title">{t.whatsNew3Title}</h3>
+            <p data-i18n="whatsNew3Desc">{t.whatsNew3Desc}</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="capturas"
+    class="section gallery-section"
+    aria-labelledby="gallery-title"
+  >
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <h2
+          id="gallery-title"
+          class="section-title"
+          data-i18n="galleryTitle"
+        >
+          {t.galleryTitle}
+        </h2>
+      </header>
+      <div class="carousel" data-carousel data-reveal data-delay="100">
+        <div class="carousel-stage">
+          <button
+            type="button"
+            class="carousel-arrow carousel-prev"
+            data-carousel-prev
+            aria-label={tr('carouselPrev')}
+            data-i18n-aria="carouselPrev"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="carousel-track">
+            {
+              galleryItems.map((item, index) => (
+                <figure
+                  class={`carousel-slide${index === 0 ? ' is-active' : ''}`}
+                  data-carousel-slide
+                  data-slide-index={index}
+                  data-orientation="landscape"
+                  aria-hidden={index === 0 ? 'false' : 'true'}
+                >
+                  <button
+                    type="button"
+                    class="carousel-media"
+                    data-lightbox-src={item.src}
+                    aria-label={tr(item.altKey)}
+                    data-i18n-aria={item.altKey}
+                  >
+                    <Image
+                      src={item.image}
+                      alt={tr(item.altKey)}
+                      data-i18n-alt={item.altKey}
+                      widths={[480, 800, 1200, 1600]}
+                      sizes="(max-width: 960px) 100vw, 960px"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                  </button>
+                  <figcaption class="carousel-caption">
+                    <span
+                      class="carousel-caption-title"
+                      data-i18n={item.altKey}
+                    >
+                      {tr(item.altKey)}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            class="carousel-arrow carousel-next"
+            data-carousel-next
+            aria-label={tr('carouselNext')}
+            data-i18n-aria="carouselNext"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="carousel-footer">
+          <div
+            class="carousel-dots"
+            role="group"
+            aria-label={t.galleryTitle}
+            data-i18n-aria="galleryTitle"
+          >
+            {
+              galleryItems.map((item, index) => (
+                <button
+                  type="button"
+                  class={`carousel-dot${index === 0 ? ' is-active' : ''}`}
+                  data-carousel-dot
+                  data-slide-index={index}
+                  aria-label={tr(item.altKey)}
+                  data-i18n-aria={item.altKey}
+                  aria-current={index === 0 ? 'true' : 'false'}
+                />
+              ))
+            }
+          </div>
+          <span
+            class="carousel-counter"
+            data-carousel-counter
+            aria-live="polite"
+          >
+            1 / {galleryItems.length}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="descargar"
+    class="section cta-section"
+    aria-labelledby="cta-title"
+  >
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="container cta-inner">
+      <h2 id="cta-title" class="cta-title" data-reveal data-i18n="ctaTitle">
+        {t.ctaTitle}
+      </h2>
+
+      <div class="cta-primary" data-reveal data-delay="100">
+        <a
+          id="installExeLink"
+          class="btn btn-primary btn-xl"
+          href={YEX_LINKS.releasesLatest}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"></path>
+          </svg>
+          <span data-i18n="ctaDownload">{t.ctaDownload}</span>
+        </a>
+      </div>
+
+      <div class="cta-links-row" data-reveal data-delay="180">
+        <a
+          id="installPortableLink"
+          class="quick-link"
+          href={YEX_LINKS.releasesLatest}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="ctaPortable">{t.ctaPortable}</a
+        >
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <button
+          class="winget-btn copy-btn"
+          type="button"
+          data-copy-winget
+          aria-label={t.copyWingetAria}
+          data-i18n-aria="copyWingetAria"
+        >
+          <code class="js-winget-command"
+            >winget install {YEX_LINKS.wingetId}</code
+          >
+          <span class="copy-state" data-i18n="copyBtn">{t.copyBtn}</span>
+        </button>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <span class="store-slot">
+          <a
+            class="quick-link"
+            href={YEX_LINKS.store}
+            target="_blank"
+            rel="noopener noreferrer">Microsoft Store</a
+          >
+        </span>
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <a
+          id="checksumsLink"
+          class="quick-link"
+          href={YEX_LINKS.releasesLatest}
+          target="_blank"
+          rel="noopener noreferrer">SHA-256</a
+        >
+      </div>
+
+      <div
+        class="cta-links-row cta-docs-row"
+        data-reveal
+        data-delay="220"
+      >
+        <a
+          class="quick-link"
+          href={YEX_LINKS.guide}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="docGuide">{t.docGuide}</a
+        >
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <a
+          class="quick-link"
+          href={YEX_LINKS.customIntegrations}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="docIntegrations">{t.docIntegrations}</a
+        >
+        <span class="dot-sep" aria-hidden="true">·</span>
+        <a
+          class="quick-link"
+          href={YEX_LINKS.llms}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="docLlms">{t.docLlms}</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <div id="copyStatus" class="sr-only" aria-live="polite"></div>
+</AppLandingLayout>
+
+<script>
+  import '../../scripts/yexLanding'
+</script>

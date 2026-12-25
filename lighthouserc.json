@@ -3,9 +3,9 @@
     "collect": {
       "url": [
         "http://localhost:9000/",
-        "http://localhost:9000/#aboutme",
-        "http://localhost:9000/#projects",
-        "http://localhost:9000/#contributions"
+        "http://localhost:9000/about/",
+        "http://localhost:9000/projects/",
+        "http://localhost:9000/research/"
       ],
       "numberOfRuns": 3,
       "startServerCommand": "npm run preview",

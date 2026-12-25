@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import ProjectCard from '../components/ProjectCard.astro'
+import { getTranslations } from '../data/i18n'
+import { getProjects } from '../data/projects'
+
+const locale = 'en' as const
+const t = getTranslations(locale)
+const projects = getProjects()
+---
+
+<BaseLayout locale={locale} page="projects">
+  <section class="pageContainer">
+    <div class="page-header">
+      <h2 class="display-5">{t.headings.projects}</h2>
+    </div>
+    {
+      projects.map((project) => (
+        <ProjectCard project={project} locale={locale} />
+      ))
+    }
+  </section>
+</BaseLayout>

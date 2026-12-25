@@ -1,0 +1,238 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro'
+import { SITE_URL } from '../../data/site'
+import icon from '../../assets/apps/simple-btc/icon.png'
+---
+
+<LegalLayout
+  appClass="app-simple-btc"
+  appName="SimpleBTC"
+  appHref="/simple-btc/"
+  appIcon={icon}
+  title="Privacy Policy - SimpleBTC"
+  heading="Privacy Policy"
+  description="Privacy Policy for SimpleBTC, detailing our non-custodial architecture, zero-tracking philosophy, and hardware security practices."
+  canonicalPath="/simple-btc/privacy/"
+  ogImage={`${SITE_URL}/simple-btc/og.jpg`}
+  ogImageAlt="SimpleBTC"
+  badge="Legal Documentation"
+  backLabel="Back to SimpleBTC"
+>
+  <div class="meta-info" slot="meta">
+    <span><strong>Application:</strong> SimpleBTC</span> •
+    <span><strong>Package:</strong> com.hmdroid.simple_btc</span> •
+    <span><strong>Developer:</strong> Haritz Medina</span> •
+    <span><strong>Effective Date:</strong> October 7, 2026</span>
+  </div>
+
+  <section class="legal-section">
+    <h2>1. Introduction &amp; Core Philosophy</h2>
+    <p>
+      This Privacy Policy governs the use of <strong>SimpleBTC</strong>
+      (&ldquo;the Application&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;, or
+      &ldquo;us&rdquo;), a mobile Bitcoin and Lightning Network software wallet
+      developed and maintained by <strong>Haritz Medina</strong>.
+    </p>
+    <p>
+      SimpleBTC is built on the core principle of financial privacy and
+      sovereign self-custody. We believe you should not have to sacrifice
+      privacy to send or receive money easily. SimpleBTC is a <strong
+        >purely non-custodial, decentralized application</strong
+      >. We do not operate customer accounts, we do not perform identity
+      verification (KYC/AML), we do not include advertising, we do not track or
+      profile users, and we do not collect, monetize, or transmit your personal
+      data.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>2. Non-Custodial Architecture &amp; Key Management</h2>
+    <p>
+      Unlike custodial financial institutions, SimpleBTC never holds, custody,
+      or has access to your digital assets or cryptographic keys:
+    </p>
+    <ul>
+      <li>
+        <strong>Local Key Generation:</strong> All private keys, master seeds,
+        and addresses are generated cryptographically on your local device
+        following the BIP-39 standard (12 or 24 words).
+      </li>
+      <li>
+        <strong>Hardware-Backed Storage:</strong> Your private keys and mnemonic
+        recovery words are encrypted and stored in the secure hardware enclave
+        of your device (Android Keystore / Trusted Execution Environment (TEE)).
+        Keys never leave your physical device unencrypted.
+      </li>
+      <li>
+        <strong>Exclusive User Ownership:</strong> The developer has no technical
+        ability to access, freeze, recover, or confiscate your funds. You alone
+        control your recovery phrase and your wallet.
+      </li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-title">
+        <span>🔐</span> <strong>Self-Custody Responsibility</strong>
+      </div>
+      <p>
+        Because SimpleBTC is strictly non-custodial, the developer cannot reset
+        passwords or recover lost seed phrases. If you uninstall the application
+        or lose your physical device without having your 12 or 24 words backed
+        up, your funds cannot be recovered.
+      </p>
+    </div>
+  </section>
+
+  <section class="legal-section">
+    <h2>3. Data We Do NOT Collect</h2>
+    <p>
+      To ensure total transparency, SimpleBTC <strong
+        >does NOT collect, store, or transmit</strong
+      > any of the following:
+    </p>
+    <ul>
+      <li>
+        <strong>Personal Identifiable Information (PII):</strong> No names, email
+        addresses, phone numbers, postal addresses, or government
+        identification.
+      </li>
+      <li>
+        <strong>Financial Account Information:</strong> No bank account numbers,
+        credit/debit card numbers, or fiat account logins.
+      </li>
+      <li>
+        <strong>Device &amp; Telemetry Data:</strong> No advertising IDs (GAID),
+        IMEI, MAC addresses, or diagnostic telemetry profiles.
+      </li>
+      <li>
+        <strong>Analytics &amp; Trackers:</strong> No third-party analytical SDKs
+        (no Google Analytics, Firebase Analytics, Facebook SDK, or similar
+        trackers).
+      </li>
+      <li>
+        <strong>Private Keys or Seed Phrases:</strong> Your cryptographic secrets
+        never leave your device.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>4. Device Permissions &amp; Hardware Usage</h2>
+    <p>
+      The Application requests specific Android operating system permissions
+      strictly to perform intended user-requested functions:
+    </p>
+    <ul>
+      <li>
+        <strong>Camera (<code>android.permission.CAMERA</code>):</strong>
+        Required only when you opt to scan a QR code (BIP-21, BOLT-11, BOLT-12,
+        or On-Chain Bitcoin address). The camera feed is analyzed in real time
+        on-device. No images, photos, or videos are captured, stored, or
+        transmitted.
+      </li>
+      <li>
+        <strong>NFC (<code>android.permission.NFC</code>):</strong> Used
+        exclusively to communicate via contactless radio frequency with
+        hardware payment cards (such as Bolt Cards or LNURL-w tags) and NDEF
+        payment tags when you explicitly choose the NFC payment option.
+      </li>
+      <li>
+        <strong>Biometrics (<code>android.permission.USE_BIOMETRIC</code>):</strong
+        >
+        Used via standard system biometric prompts (Fingerprint / Face Unlock)
+        to unlock your wallet or authorize payments locally. Biometric data is
+        processed exclusively by the secure hardware of your operating system
+        and is never accessible to the Application.
+      </li>
+      <li>
+        <strong>Internet Access (<code>android.permission.INTERNET</code>):</strong
+        >
+        Used to synchronize blockchain balance data, communicate with Lightning
+        nodes, broadcast signed transactions, and retrieve public currency
+        exchange rates (EUR/BTC).
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>5. Network Communications &amp; Third-Party Services</h2>
+    <p>
+      To broadcast transactions and display up-to-date wallet balances,
+      SimpleBTC interacts with public decentralized networks:
+    </p>
+    <ul>
+      <li>
+        <strong>Blockchain Explorers &amp; Indexers:</strong> The application
+        queries public Electrum/Esplora APIs (such as Mempool.space) to fetch
+        unspent transaction outputs (UTXOs) and transaction confirmations. These
+        requests contain solely public blockchain addresses.
+      </li>
+      <li>
+        <strong>Lightning Network Routing:</strong> Lightning payments
+        communicate with peer nodes across the Lightning Network via encrypted
+        P2P gossip and payment routing channels.
+      </li>
+      <li>
+        <strong>Fiat Exchange Rates:</strong> The app fetches public market
+        price tickers (EUR/BTC) from public market data providers to compute
+        approximate fiat equivalents. No user identifier is sent with these
+        ticker requests.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>6. Data Security, Erasure &amp; Wallet Deletion</h2>
+    <p>You have absolute sovereignty over your wallet data:</p>
+    <ul>
+      <li>
+        <strong>Instant Deletion:</strong> You can completely wipe all private
+        keys, cryptographic credentials, and transaction logs from your device
+        at any time by navigating to <strong
+          >Settings &gt; Cerrar sesión / Eliminar monedero</strong
+        >. This action irrevocably erases the key from the hardware keystore.
+      </li>
+      <li>
+        <strong>Local Data Isolation:</strong> All sensitive values are isolated
+        in sandboxed application storage and protected by Android OS
+        app-sandboxing rules and hardware encryption.
+      </li>
+    </ul>
+  </section>
+
+  <section class="legal-section">
+    <h2>7. Children&rsquo;s Privacy</h2>
+    <p>
+      SimpleBTC does not knowingly collect or solicit personal information from
+      individuals under the age of 18.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>8. Changes to this Privacy Policy</h2>
+    <p>
+      We may update this policy periodically to reflect new features, protocol
+      upgrades, or regulatory clarifications. Any modifications will be
+      published on this page with an updated &ldquo;Effective Date&rdquo;.
+    </p>
+  </section>
+
+  <section class="legal-section">
+    <h2>9. Contact &amp; Open Source Information</h2>
+    <p>
+      If you have questions or suggestions regarding this Privacy Policy or the
+      security of SimpleBTC, please contact the developer:
+    </p>
+    <ul>
+      <li><strong>Developer:</strong> Haritz Medina</li>
+      <li>
+        <strong>Email:</strong>
+        <a href="mailto:me@haritzmedina.com">me@haritzmedina.com</a>
+      </li>
+      <li>
+        <strong>Website:</strong>
+        <a href="https://haritzmedina.com/">https://haritzmedina.com/</a>
+      </li>
+    </ul>
+  </section>
+</LegalLayout>

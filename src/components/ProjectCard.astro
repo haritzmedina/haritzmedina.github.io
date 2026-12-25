@@ -1,0 +1,34 @@
+---
+import { getTranslations, type Locale } from '../data/i18n'
+import type { Project } from '../data/projects'
+
+interface Props {
+  project: Project
+  locale: Locale
+}
+
+const { project, locale } = Astro.props
+const t = getTranslations(locale)
+const description = project.description[locale]
+---
+
+<article class="card">
+  <div class="card-header">{project.name}{project.archived && (<span class="badge-archived">{t.projectCard.archived}</span>)}</div>
+  <div class="card-body">
+    <Fragment set:html={description} />
+    <div class="card-links">
+      {
+        project.links.map((link) => (
+          <a
+            class="websiteButton"
+            data-website={link.type}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.name} — ${t.linkLabels[link.type]}`}
+          />
+        ))
+      }
+    </div>
+  </div>
+</article>

@@ -1,0 +1,50 @@
+---
+import { getTranslations, type Locale } from '../data/i18n'
+import type { Contribution } from '../data/contributions'
+
+interface Props {
+  contribution: Contribution
+  locale: Locale
+}
+
+const { contribution, locale } = Astro.props
+const t = getTranslations(locale)
+const header = contribution.header[locale]
+const body = contribution.body[locale]
+---
+
+<article class="card">
+  <div class="card-header">
+    <Fragment set:html={header} />
+  </div>
+  <div class="card-body">
+    <Fragment set:html={body} />
+    <div class="card-links">
+      {
+        contribution.links.map((link) => (
+          <a
+            class="websiteButton"
+            data-website={link.type}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.linkLabels[link.type]}
+          />
+        ))
+      }
+      {
+        contribution.citation && (
+          <button
+            type="button"
+            class="websiteButton"
+            data-website="copyClipboard"
+            data-copy={contribution.citation}
+            data-copied-label={t.linkLabels.citationCopied}
+            aria-label={t.linkLabels.copyCitation}
+            title={t.linkLabels.copyCitation}
+          />
+        )
+      }
+    </div>
+  </div>
+</article>

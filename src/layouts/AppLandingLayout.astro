@@ -1,0 +1,407 @@
+---
+import { Image, type ImageMetadata } from 'astro:assets'
+import '../styles/tokens.css'
+import '../styles/app-landing.css'
+import { CONTACT_EMAIL, SITE_URL } from '../data/site'
+
+export interface AppNavLink {
+  href: string
+  label: string
+  i18nKey?: string
+  external?: boolean
+  cta?: boolean
+}
+
+export interface AppFooterLink {
+  href: string
+  label: string
+  i18nKey?: string
+  external?: boolean
+}
+
+export interface AppLangOption {
+  value: string
+  label: string
+}
+
+export interface AppThemeLabels {
+  toLight: string
+  toDark: string
+  light: string
+  dark: string
+}
+
+interface Props {
+  lang?: string
+  appClass: string
+  title: string
+  description: string
+  canonicalPath: string
+  ogImage: string
+  ogImageAlt?: string
+  ogImageWidth?: number
+  ogImageHeight?: number
+  themeColor?: string
+  favicon?: string
+  faviconType?: string
+  robots?: string
+  cspConnectSrc?: string[]
+  appName: string
+  appCategory: string
+  operatingSystem: string
+  url?: string
+  image?: string
+  brandName: string
+  brandHref?: string
+  brandAria: string
+  brandIcon?: ImageMetadata
+  brandIconSrc?: string
+  navAria: string
+  navProjects: string
+  menuOpenLabel?: string
+  navLinks?: AppNavLink[]
+  showLangSelect?: boolean
+  langOptions?: AppLangOption[]
+  langSelectLabel?: string
+  showThemeToggle?: boolean
+  themeLabels?: AppThemeLabels
+  footerNavLabel: string
+  footerLinks?: AppFooterLink[]
+  footerProjects: string
+  footerContact: string
+  footerNote?: string
+  license?: string
+  lightboxLabel?: string
+}
+
+const {
+  lang = 'en',
+  appClass,
+  title,
+  description,
+  canonicalPath,
+  ogImage,
+  ogImageAlt = description,
+  ogImageWidth,
+  ogImageHeight,
+  themeColor = '#0f1115',
+  favicon = '/favicon.png',
+  faviconType = favicon.endsWith('.svg') ? 'image/svg+xml' : 'image/png',
+  robots = 'index, follow',
+  cspConnectSrc = [],
+  appName,
+  appCategory,
+  operatingSystem,
+  url,
+  image,
+  brandName,
+  brandHref = '#top',
+  brandAria,
+  brandIcon,
+  brandIconSrc,
+  navAria,
+  menuOpenLabel = 'Open menu',
+  navLinks = [],
+  showLangSelect = false,
+  langOptions = [],
+  langSelectLabel = 'Language',
+  showThemeToggle = false,
+  themeLabels,
+  footerNavLabel,
+  footerLinks = [],
+  footerProjects,
+  footerContact,
+  footerNote,
+  license,
+  lightboxLabel = 'Screenshot preview'
+} = Astro.props
+
+function toAbsolute(value: string): string {
+  if (value.startsWith('http://') || value.startsWith('https://')) return value
+  return `${SITE_URL}${value.startsWith('/') ? value : `/${value}`}`
+}
+
+const normalizedPath = canonicalPath.startsWith('/')
+  ? canonicalPath
+  : `/${canonicalPath}`
+const canonical = `${SITE_URL}${normalizedPath}`
+const absoluteOgImage = toAbsolute(ogImage)
+const absoluteImage = image ? toAbsolute(image) : absoluteOgImage
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: appName,
+  applicationCategory: appCategory,
+  operatingSystem,
+  url: url ?? canonical,
+  description,
+  image: absoluteImage,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD'
+  },
+  author: {
+    '@type': 'Person',
+    name: 'Haritz Medina',
+    url: `${SITE_URL}/`
+  }
+}
+const jsonLdString = JSON.stringify(softwareJsonLd, null, 2).replace(
+  /</g,
+  '\\u003c'
+)
+const connectSrc = ["'self'", ...cspConnectSrc].join(' ')
+const csp = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ${connectSrc}; object-src 'none'; base-uri 'self'; form-action 'self';`
+const ogLocaleMap: Record<string, string> = {
+  en: 'en_US',
+  es: 'es_ES',
+  eu: 'eu_ES',
+  fr: 'fr_FR',
+  de: 'de_DE',
+  pt: 'pt_PT',
+  it: 'it_IT'
+}
+const ogLocale = ogLocaleMap[lang] ?? 'en_US'
+const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
+---
+
+<!doctype html>
+<html lang={lang} data-theme="dark" data-ep-theme={defaultEpTheme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content={themeColor} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    <link rel="icon" type={faviconType} href={favicon} />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={appName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteOgImage} />
+    {
+      ogImageWidth && (
+        <meta property="og:image:width" content={String(ogImageWidth)} />
+      )
+    }
+    {
+      ogImageHeight && (
+        <meta property="og:image:height" content={String(ogImageHeight)} />
+      )
+    }
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <script is:inline>
+      try {
+        var savedTheme = localStorage.getItem('yex-theme')
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme
+        }
+        if (document.documentElement.dataset.epTheme) {
+          var epThemes = [
+            'midnight',
+            'full_black',
+            'neon_drive',
+            'terminal',
+            'daylight',
+            'arctic',
+            'cloud',
+            'pearl'
+          ]
+          var savedEpTheme = localStorage.getItem('eplayer-nova-theme')
+          if (savedEpTheme && epThemes.indexOf(savedEpTheme) !== -1) {
+            document.documentElement.dataset.epTheme = savedEpTheme
+          }
+        }
+      } catch (e) {}
+      document.documentElement.classList.add('js-ready')
+    </script>
+    <script type="application/ld+json" set:html={jsonLdString}></script>
+  </head>
+  <body class={`app-landing ${appClass}`}>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <header class="app-header">
+      <div class="app-nav-shell">
+        <a
+          class="app-brand"
+          href={brandHref}
+          aria-label={brandAria}
+          data-i18n-aria="brandAria"
+        >
+          {
+            brandIcon && (
+              <Image
+                src={brandIcon}
+                alt=""
+                width={30}
+                height={30}
+                class="app-brand-icon"
+              />
+            )
+          }
+          {
+            !brandIcon && brandIconSrc && (
+              <img
+                src={brandIconSrc}
+                alt=""
+                width="30"
+                height="30"
+                class="app-brand-icon"
+              />
+            )
+          }
+          <span>{brandName}</span>
+        </a>
+
+        <button
+          class="app-menu-toggle"
+          type="button"
+          aria-label={menuOpenLabel}
+          data-i18n-aria="menuOpenAria"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+
+        <nav
+          id="primary-nav"
+          class="app-nav-links"
+          aria-label={navAria}
+          data-i18n-aria="navAria"
+        >
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class={link.cta ? 'app-nav-cta' : undefined}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                data-i18n={link.i18nKey}
+              >
+                {link.label}
+              </a>
+            ))
+          }
+          {
+            showLangSelect && langOptions.length > 0 && (
+              <select
+                id="langSelect"
+                class="lang-select"
+                aria-label={langSelectLabel}
+                data-i18n-aria="langSelectAria"
+              >
+                {langOptions.map((option) => (
+                  <option value={option.value} selected={option.value === lang}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            )
+          }
+          {
+            showThemeToggle && themeLabels && (
+              <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label={themeLabels.toLight}
+                title={themeLabels.toLight}
+              >
+                <span class="theme-icon" aria-hidden="true">
+                  ◐
+                </span>
+                <span class="theme-label">{themeLabels.light}</span>
+              </button>
+            )
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="app-main">
+      <slot />
+    </main>
+
+    <footer class="app-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <span>
+            © <span id="year">2026</span> {appName}{license ? ` · ${license}` : ''}
+          </span>
+          <nav
+            class="footer-links"
+            aria-label={footerNavLabel}
+            data-i18n-aria="footerNavAria"
+          >
+            {
+              footerLinks.map((link) => (
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  data-i18n={link.i18nKey}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
+            <a
+              href="/projects/"
+              class="footer-secondary-link"
+              data-i18n="footerProjects"
+            >
+              {footerProjects}
+            </a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>
+              <span data-i18n="footerContact">{footerContact}</span> · {
+                CONTACT_EMAIL
+              }
+            </a>
+          </nav>
+        </div>
+        {
+          footerNote && (
+            <p class="footer-ai-note" data-i18n="footerAiNote">
+              {footerNote}
+            </p>
+          )
+        }
+      </div>
+    </footer>
+
+    <div
+      id="lightbox"
+      class="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label={lightboxLabel}
+      aria-hidden="true"
+    >
+      <button
+        class="lightbox-close"
+        id="lightbox-close"
+        type="button"
+        aria-label="Close preview"
+      >
+        &times;
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </body>
+</html>

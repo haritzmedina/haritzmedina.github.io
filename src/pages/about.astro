@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getAboutContent } from '../data/about'
+import { getTranslations } from '../data/i18n'
+import { SOCIAL_LINKS } from '../data/site'
+
+const locale = 'en' as const
+const t = getTranslations(locale)
+const about = getAboutContent(locale)
+---
+
+<BaseLayout locale={locale} page="about">
+  <section class="pageContainer">
+    <div class="page-header">
+      <h2 class="display-5">{about.heading}</h2>
+    </div>
+    {
+      about.paragraphs.map((paragraph) => (
+        <p class="text-justify" set:html={paragraph} />
+      ))
+    }
+    <p class="text-justify">{about.contactIntro}</p>
+    <div class="text-center social-links">
+      {
+        SOCIAL_LINKS.map((social) => (
+          <a
+            class="websiteButton"
+            data-website={social.id}
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

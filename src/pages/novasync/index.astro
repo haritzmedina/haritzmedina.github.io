@@ -1,0 +1,431 @@
+---
+import { Image } from 'astro:assets'
+import AppLandingLayout from '../../layouts/AppLandingLayout.astro'
+import {
+  NOVASYNC_DEFAULT_LANG,
+  NOVASYNC_FEATURE_ICONS,
+  NOVASYNC_LANG_OPTIONS,
+  NOVASYNC_LINKS,
+  NOVASYNC_TRANSLATIONS
+} from '../../data/apps/novasync'
+import { SITE_URL } from '../../data/site'
+import shot1 from '../../assets/apps/novasync/01_overview.png'
+import shot2 from '../../assets/apps/novasync/02_jobs.png'
+import shot3 from '../../assets/apps/novasync/03_connections.png'
+import shot4 from '../../assets/apps/novasync/04_history.png'
+
+const lang = NOVASYNC_DEFAULT_LANG
+const t = NOVASYNC_TRANSLATIONS[lang]
+const ogImage = `${SITE_URL}/novasync/og.webp`
+const galleryItems = [shot1, shot2, shot3, shot4]
+---
+
+<AppLandingLayout
+  lang={lang}
+  appClass="app-novasync"
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath="/novasync/"
+  favicon="/novasync/logo.svg"
+  ogImage={ogImage}
+  ogImageAlt={t.ogImageAlt}
+  ogImageWidth={1200}
+  ogImageHeight={675}
+  themeColor="#0f1115"
+  cspConnectSrc={['https://api.github.com']}
+  appName="NovaSync"
+  appCategory="UtilitiesApplication"
+  operatingSystem="Windows 10, Windows 11"
+  url={`${SITE_URL}/novasync/`}
+  image={ogImage}
+  brandName="NovaSync"
+  brandHref="#top"
+  brandAria={t.brandAria}
+  brandIconSrc="/novasync/logo.svg"
+  navAria={t.navAria}
+  navProjects={t.navProjects}
+  menuOpenLabel={t.menuOpenAria}
+  navLinks={[
+    { href: '#showcase', label: t.navShowcase, i18nKey: 'navShowcase' },
+    { href: '#features', label: t.navFeatures, i18nKey: 'navFeatures' },
+    { href: '#security', label: t.navSecurity, i18nKey: 'navSecurity' },
+    { href: '#download', label: t.navDownload, i18nKey: 'navDownload' }
+  ]}
+  showLangSelect={true}
+  langOptions={NOVASYNC_LANG_OPTIONS}
+  langSelectLabel={t.langSelectAria}
+  footerNavLabel={t.footerNavAria}
+  footerLinks={[
+    {
+      href: NOVASYNC_LINKS.privacy,
+      label: t.footerPrivacy,
+      i18nKey: 'footerPrivacy'
+    },
+    { href: NOVASYNC_LINKS.github, label: 'GitHub', external: true },
+    { href: NOVASYNC_LINKS.store, label: 'Microsoft Store', external: true }
+  ]}
+  footerProjects={t.footerProjects}
+  footerContact={t.footerContact}
+  footerNote={t.footerAiNote}
+  license="MIT"
+  lightboxLabel={t.showcase.kicker}
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <h1
+        id="hero-title"
+        class="hero-title"
+        data-reveal
+        data-i18n="hero.title"
+      >
+        {t.hero.title}
+      </h1>
+      <p
+        class="hero-subtitle"
+        data-reveal
+        data-delay="80"
+        data-i18n="hero.subtitle"
+      >
+        {t.hero.subtitle}
+      </p>
+      <div class="hero-actions" data-reveal data-delay="140">
+        <a
+          href={NOVASYNC_LINKS.store}
+          class="btn btn-primary btn-lg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 21 21"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <rect x="1" y="1" width="9" height="9" rx="1"></rect>
+            <rect x="11" y="1" width="9" height="9" rx="1"></rect>
+            <rect x="1" y="11" width="9" height="9" rx="1"></rect>
+            <rect x="11" y="11" width="9" height="9" rx="1"></rect>
+          </svg>
+          <span data-i18n="hero.storeCta">{t.hero.storeCta}</span>
+        </a>
+        <a
+          href={NOVASYNC_LINKS.releasesLatest}
+          class="btn btn-secondary btn-lg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"></path>
+          </svg>
+          <span data-i18n="hero.installerCta">{t.hero.installerCta}</span>
+          <span class="release-version" data-release-version hidden></span>
+        </a>
+        <a
+          href={NOVASYNC_LINKS.github}
+          class="btn btn-ghost btn-lg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"
+            ></path>
+          </svg>
+          <span data-i18n="hero.githubCta">{t.hero.githubCta}</span>
+        </a>
+      </div>
+      <p
+        class="technologies-line"
+        data-reveal
+        data-delay="180"
+        data-i18n="hero.techLine"
+      >
+        {t.hero.techLine}
+      </p>
+    </div>
+  </section>
+
+  <section
+    id="showcase"
+    class="section gallery-section"
+    aria-labelledby="showcase-title"
+  >
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="section-kicker" data-i18n="showcase.kicker">
+          {t.showcase.kicker}
+        </p>
+        <h2
+          id="showcase-title"
+          class="section-title"
+          data-i18n="showcase.title"
+        >
+          {t.showcase.title}
+        </h2>
+        <p class="section-subtitle" data-i18n="showcase.subtitle">
+          {t.showcase.subtitle}
+        </p>
+      </header>
+
+      <div class="carousel" data-carousel data-reveal data-delay="100">
+        <div class="carousel-stage">
+          <button
+            type="button"
+            class="carousel-arrow carousel-prev"
+            data-carousel-prev
+            aria-label={t.carouselPrev}
+            data-i18n-aria="carouselPrev"
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div class="carousel-track">
+            {
+              galleryItems.map((image, index) => (
+                <figure
+                  class={`carousel-slide${index === 0 ? ' is-active' : ''}`}
+                  data-carousel-slide
+                  data-slide-index={index}
+                  data-orientation="landscape"
+                  aria-hidden={index === 0 ? 'false' : 'true'}
+                >
+                  <button
+                    type="button"
+                    class="carousel-media"
+                    data-lightbox-src={image.src}
+                    aria-label={t.showcase.items[index].alt}
+                    data-i18n-aria={`showcase.items.${index}.alt`}
+                  >
+                    <Image
+                      src={image}
+                      alt={t.showcase.items[index].alt}
+                      data-i18n-alt={`showcase.items.${index}.alt`}
+                      widths={[480, 800, 1200, 1440]}
+                      sizes="(max-width: 960px) 100vw, 1000px"
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                  </button>
+                  <figcaption class="carousel-caption">
+                    <strong data-i18n={`showcase.items.${index}.title`}>
+                      {t.showcase.items[index].title}
+                    </strong>
+                    <span data-i18n={`showcase.items.${index}.desc`}>
+                      {t.showcase.items[index].desc}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))
+            }
+          </div>
+          <button
+            type="button"
+            class="carousel-arrow carousel-next"
+            data-carousel-next
+            aria-label={t.carouselNext}
+            data-i18n-aria="carouselNext"
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <div class="carousel-footer">
+          <div
+            class="carousel-dots"
+            role="group"
+            aria-label={t.showcase.kicker}
+            data-i18n-aria="showcase.kicker"
+          >
+            {
+              galleryItems.map((image, index) => (
+                <button
+                  type="button"
+                  class={`carousel-dot${index === 0 ? ' is-active' : ''}`}
+                  data-carousel-dot
+                  data-slide-index={index}
+                  aria-label={t.showcase.items[index].alt}
+                  data-i18n-aria={`showcase.items.${index}.alt`}
+                  aria-current={index === 0 ? 'true' : 'false'}
+                />
+              ))
+            }
+          </div>
+          <span
+            class="carousel-counter"
+            data-carousel-counter
+            aria-live="polite"
+          >
+            1 / {galleryItems.length}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-kicker" data-i18n="features.kicker">
+          {t.features.kicker}
+        </div>
+        <h2
+          id="features-title"
+          class="section-title"
+          data-i18n="features.title"
+        >
+          {t.features.title}
+        </h2>
+        <p class="section-subtitle" data-i18n="features.subtitle">
+          {t.features.subtitle}
+        </p>
+      </div>
+      <div class="bento-grid">
+        {
+          t.features.items.map((feature, index) => (
+            <article
+              class="bento-card bento-half"
+              data-reveal
+              data-delay={String(index * 80)}
+            >
+              <div class="bento-copy">
+                <div class="card-badge" aria-hidden="true">
+                  {NOVASYNC_FEATURE_ICONS[index]}
+                </div>
+                <h3 data-i18n={`features.items.${index}.title`}>
+                  {feature.title}
+                </h3>
+                <p
+                  data-i18n-html={`features.items.${index}.desc`}
+                  set:html={feature.desc}
+                />
+                {feature.chips.length > 0 && (
+                  <div class="chip-row">
+                    {feature.chips.map((chip, chipIndex) => (
+                      <span
+                        class="chip"
+                        data-i18n={`features.items.${index}.chips.${chipIndex}`}
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="section" aria-labelledby="security-title">
+    <div class="container">
+      <section class="trust-panel" data-reveal>
+        <div class="section-kicker" data-i18n="security.kicker">
+          {t.security.kicker}
+        </div>
+        <h2 id="security-title" data-i18n="security.title">
+          {t.security.title}
+        </h2>
+        <p data-i18n="security.intro">{t.security.intro}</p>
+        <div class="trust-grid">
+          {
+            t.security.items.map((item, index) => (
+              <div class="trust-item">
+                <strong data-i18n={`security.items.${index}.title`}>
+                  {item.title}
+                </strong>
+                <span
+                  data-i18n-html={`security.items.${index}.desc`}
+                  set:html={item.desc}
+                />
+              </div>
+            ))
+          }
+        </div>
+        <p class="security-privacy-link">
+          <a
+            class="quick-link"
+            href={NOVASYNC_LINKS.privacy}
+            data-i18n="security.linkLabel"
+          >
+            {t.security.linkLabel}
+          </a>
+        </p>
+      </section>
+    </div>
+  </section>
+
+  <section id="download" class="section" aria-labelledby="download-title">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <div class="section-kicker" data-i18n="download.kicker">
+          {t.download.kicker}
+        </div>
+        <h2
+          id="download-title"
+          class="section-title"
+          data-i18n="download.title"
+        >
+          {t.download.title}
+        </h2>
+        <p class="section-subtitle" data-i18n="download.subtitle">
+          {t.download.subtitle}
+        </p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card featured" data-reveal>
+          <div>
+            <span
+              class="status-tag status-live"
+              data-i18n="download.store.statusLabel"
+            >
+              {t.download.store.statusLabel}
+            </span>
+            <h3 data-i18n="download.store.title">{t.download.store.title}</h3>
+            <p data-i18n="download.store.desc">{t.download.store.desc}</p>
+          </div>
+          <a
+            href={NOVASYNC_LINKS.store}
+            class="btn btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="download.store.cta">{t.download.store.cta}</span>
+          </a>
+        </article>
+        <article class="download-card" data-reveal data-delay="100">
+          <div>
+            <span
+              class="status-tag status-live"
+              data-i18n="download.github.statusLabel"
+            >
+              {t.download.github.statusLabel}
+            </span>
+            <h3 data-i18n="download.github.title">{t.download.github.title}</h3>
+            <p data-i18n="download.github.desc">{t.download.github.desc}</p>
+          </div>
+          <a
+            href={NOVASYNC_LINKS.releasesLatest}
+            class="btn btn-secondary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span data-i18n="download.github.cta">{t.download.github.cta}</span>
+            <span class="release-version" data-release-version hidden></span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</AppLandingLayout>
+
+<script>
+  import '../../scripts/novasyncLanding'
+</script>

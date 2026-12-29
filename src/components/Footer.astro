@@ -46,6 +46,18 @@ const authorSuffix = craftedParts[1] ? ` — ${craftedParts[1]}` : ''
       >
         <Fragment set:html={PLATFORM_ICONS.cookies} />
       </a>
+      <a
+        class="hm-icon-btn hm-tip"
+        data-website="llms"
+        href="/llms.txt"
+        type="text/plain"
+        aria-label="llms.txt"
+        title="llms.txt"
+        data-tooltip="llms.txt"
+      >
+        <Fragment set:html={PLATFORM_ICONS.llms} />
+        <span class="sr-only">llms.txt</span>
+      </a>
       <span class="footer-divider" aria-hidden="true"></span>
       <div class="hm-icon-row footer-socials" aria-label={SOCIAL_NAV_ARIA[locale]}>
         {

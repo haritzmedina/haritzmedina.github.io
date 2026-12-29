@@ -231,12 +231,15 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
     }
     {
       absoluteLlms && (
-        <link
-          rel="alternate"
-          type="text/plain"
-          href={absoluteLlms}
-          title={`${appName} LLM Context`}
-        />
+        <>
+          <link
+            rel="alternate"
+            type="text/plain"
+            href={absoluteLlms}
+            title={`${appName} LLM Context`}
+          />
+          <link rel="llms" href={absoluteLlms} />
+        </>
       )
     }
     {
@@ -482,6 +485,17 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
             >
               {footerProjects}
             </a>
+            {
+              llmsPath && (
+                <a
+                  href={llmsPath}
+                  type="text/plain"
+                  class="footer-secondary-link"
+                >
+                  llms.txt
+                </a>
+              )
+            }
             <a href={`mailto:${CONTACT_EMAIL}`}>
               <span data-i18n="footerContact">{footerContact}</span> · {
                 CONTACT_EMAIL

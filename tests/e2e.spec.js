@@ -2926,6 +2926,13 @@ test.describe('AI Discovery & Agent SEO', () => {
       await expect(
         head.locator('link[rel="alternate"][type="text/plain"]')
       ).toHaveAttribute('title', 'LLM Context Index')
+      await expect(head.locator('link[rel="llms"]')).toHaveAttribute(
+        'href',
+        'https://haritzmedina.com/llms.txt'
+      )
+      await expect(
+        page.locator('footer a[href="/llms.txt"]')
+      ).toHaveCount(1)
       await expect(
         head.locator('link[rel="alternate"][type="application/json"]')
       ).toHaveAttribute('href', item.api)
@@ -3065,6 +3072,13 @@ test.describe('AI Discovery & Agent SEO', () => {
       await expect(
         head.locator('link[rel="alternate"][type="text/plain"]')
       ).toHaveAttribute('title', `${landing.name} LLM Context`)
+      await expect(head.locator('link[rel="llms"]')).toHaveAttribute(
+        'href',
+        `https://haritzmedina.com${landing.path}llms.txt`
+      )
+      await expect(
+        page.locator(`footer a[href="${landing.path}llms.txt"]`)
+      ).toHaveCount(1)
       await expect(
         head.locator('link[rel="alternate"][type="application/json"]')
       ).toHaveAttribute(

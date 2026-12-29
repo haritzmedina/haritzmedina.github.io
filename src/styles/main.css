@@ -1437,7 +1437,7 @@ code {
 
   .footer-actions,
   .footer-socials {
-    gap: 4px;
+    gap: 3px;
   }
 
   .footer-divider {
@@ -1446,14 +1446,14 @@ code {
   }
 
   .footer .hm-icon-btn {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
     border-radius: 7px;
   }
 
   .footer .hm-icon-btn svg {
-    width: 14px;
-    height: 14px;
+    width: 13px;
+    height: 13px;
   }
 }
 

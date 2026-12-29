@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets'
+import { Image, getImage, type ImageMetadata } from 'astro:assets'
 import AppLandingLayout from '../../layouts/AppLandingLayout.astro'
 import {
   EP_DEFAULT_LANG,
@@ -10,6 +10,7 @@ import {
   EP_TRANSLATIONS
 } from '../../data/apps/eplayerNova'
 import { SITE_URL } from '../../data/site'
+import { getAppLandingDiscovery } from '../../data/aiDiscovery'
 import icon from '../../assets/apps/eplayer-nova/icon.png'
 import shot3 from '../../assets/apps/eplayer-nova/03_visualizer_lyrics.jpg'
 import shot4 from '../../assets/apps/eplayer-nova/04_visualizer_cyberpunk.jpg'
@@ -18,31 +19,94 @@ import androidShot3 from '../../assets/apps/eplayer-nova/android/03_lyrics.png'
 
 const lang = EP_DEFAULT_LANG
 const t = EP_TRANSLATIONS[lang]
+const discovery = getAppLandingDiscovery('eplayer-nova')
 const ogImage = `${SITE_URL}/eplayer-nova/og.jpg`
 const defaultTheme = 'midnight'
 const themeScreenshotFiles = ['01_library.webp', '02_now_playing.webp'] as const
 const windowsStaticImages = [shot3, shot4, shot5]
 const androidStaticImages = [androidShot3]
+const platformFolders = {
+  pc: 'windows',
+  mobile: 'android'
+} as const
 
-function themeScreenshot(
-  platform: 'windows' | 'android',
-  theme: string,
-  file: string
-): string {
-  return `/eplayer-nova/themes/${platform}/${theme}/${file}`
+type ShowcasePlatform = keyof typeof platformFolders
+type ShowcasePlatformFolder = (typeof platformFolders)[ShowcasePlatform]
+
+interface ThemeImageEntry {
+  src: string
+  srcset: string
+  sizes: string
+  fullSrc: string
 }
+
+type ThemeManifest = Record<
+  ShowcasePlatform,
+  Record<string, Record<string, ThemeImageEntry>>
+>
+
+const themeSizes: Record<ShowcasePlatform, string> = {
+  pc: '(max-width: 760px) 100vw, 1020px',
+  mobile: '(max-width: 760px) 75vw, 310px'
+}
+const themeWidths: Record<ShowcasePlatform, number[]> = {
+  pc: [480, 800, 1280],
+  mobile: [240, 412]
+}
+const folderToPlatform: Record<ShowcasePlatformFolder, ShowcasePlatform> = {
+  windows: 'pc',
+  android: 'mobile'
+}
+
+const themeModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/apps/eplayer-nova/themes/**/*.webp',
+  { eager: true }
+)
+
+const themeManifest: ThemeManifest = { pc: {}, mobile: {} }
+
+for (const [modulePath, module] of Object.entries(themeModules)) {
+  const match = modulePath.match(
+    /\/themes\/(windows|android)\/([^/]+)\/([^/]+\.webp)$/
+  )
+  if (!match) continue
+  const folder = match[1] as ShowcasePlatformFolder
+  const themeId = match[2]
+  const file = match[3]
+  const platform = folderToPlatform[folder]
+  const result = await getImage({
+    src: module.default,
+    widths: themeWidths[platform],
+    sizes: themeSizes[platform],
+    format: 'webp'
+  })
+  const variants = result.srcSet.values
+  const largestVariant = variants[variants.length - 1]
+  themeManifest[platform][themeId] ??= {}
+  themeManifest[platform][themeId][file] = {
+    src: result.src,
+    srcset: result.srcSet.attribute,
+    sizes: themeSizes[platform],
+    fullSrc: largestVariant?.url ?? result.src
+  }
+}
+
+const themeManifestJson = JSON.stringify(themeManifest).replace(/</g, '\\u003c')
 
 const windowsSlides = t.showcase.items.map((item, index) => {
   const themeFile = themeScreenshotFiles[index] ?? null
   const image = themeFile ? null : (windowsStaticImages[index - 2] ?? null)
-  const src = themeFile
-    ? themeScreenshot('windows', defaultTheme, themeFile)
-    : (image?.src ?? '')
+  const themeEntry = themeFile
+    ? (themeManifest.pc[defaultTheme]?.[themeFile] ?? null)
+    : null
+  const src = themeEntry ? themeEntry.src : (image?.src ?? '')
   return {
     image,
     themeFile,
+    themeEntry,
     src,
-    platform: 'windows' as const,
+    lightboxSrc: themeEntry ? themeEntry.fullSrc : src,
+    platform: 'pc' as const,
     orientation: 'landscape' as const,
     index,
     tab: item.tab,
@@ -58,14 +122,17 @@ const windowsSlides = t.showcase.items.map((item, index) => {
 const androidSlides = t.androidShowcase.map((item, index) => {
   const themeFile = themeScreenshotFiles[index] ?? null
   const image = themeFile ? null : (androidStaticImages[index - 2] ?? null)
-  const src = themeFile
-    ? themeScreenshot('android', defaultTheme, themeFile)
-    : (image?.src ?? '')
+  const themeEntry = themeFile
+    ? (themeManifest.mobile[defaultTheme]?.[themeFile] ?? null)
+    : null
+  const src = themeEntry ? themeEntry.src : (image?.src ?? '')
   return {
     image,
     themeFile,
+    themeEntry,
     src,
-    platform: 'android' as const,
+    lightboxSrc: themeEntry ? themeEntry.fullSrc : src,
+    platform: 'mobile' as const,
     orientation: 'portrait' as const,
     index,
     tab: item.tab,
@@ -80,6 +147,7 @@ const androidSlides = t.androidShowcase.map((item, index) => {
 ---
 
 <AppLandingLayout
+  {...discovery}
   lang={lang}
   appClass="app-eplayer-nova"
   title={t.pageTitle}
@@ -106,18 +174,11 @@ const androidSlides = t.androidShowcase.map((item, index) => {
   navLinks={[
     { href: '#showcase', label: t.navShowcase, i18nKey: 'navShowcase' },
     { href: '#features', label: t.navFeatures, i18nKey: 'navFeatures' },
-    { href: '#download', label: t.navDownload, i18nKey: 'navDownload' },
+    { href: '#privacy', label: t.navPrivacy, i18nKey: 'navPrivacy' },
     {
-      href: '/eplayer-nova/privacy/',
-      label: t.navPrivacy,
-      i18nKey: 'navPrivacy'
-    },
-    { href: '/eplayer-nova/terms/', label: t.navTerms, i18nKey: 'navTerms' },
-    {
-      href: EP_LINKS.microsoftStore,
-      label: t.navStore,
-      i18nKey: 'navStore',
-      external: true,
+      href: '#download',
+      label: t.navDownload,
+      i18nKey: 'navDownload',
       cta: true
     }
   ]}
@@ -148,6 +209,12 @@ const androidSlides = t.androidShowcase.map((item, index) => {
   footerNote={t.footerAiNote}
   lightboxLabel={t.showcase.aria}
 >
+  <script
+    type="application/json"
+    id="ep-theme-manifest"
+    set:html={themeManifestJson}
+  ></script>
+
   <section class="hero">
     <div class="container hero-inner">
       <h1 class="hero-title">
@@ -218,22 +285,51 @@ const androidSlides = t.androidShowcase.map((item, index) => {
         <button
           type="button"
           class="ep-platform-btn is-active"
-          id="ep-platform-windows"
-          data-ep-platform="windows"
+          id="ep-platform-pc"
+          data-ep-platform="pc"
           aria-pressed="true"
           aria-controls="ep-carousel"
         >
-          Windows
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 17v4"></path>
+          </svg>
+          <span data-i18n="platformPc">{t.platformPc}</span>
         </button>
         <button
           type="button"
           class="ep-platform-btn"
-          id="ep-platform-android"
-          data-ep-platform="android"
+          id="ep-platform-mobile"
+          data-ep-platform="mobile"
           aria-pressed="false"
           aria-controls="ep-carousel"
         >
-          Android
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="6" y="2" width="12" height="20" rx="2"></rect>
+            <path d="M11 18h2"></path>
+          </svg>
+          <span data-i18n="platformMobile">{t.platformMobile}</span>
         </button>
       </div>
 
@@ -270,7 +366,7 @@ const androidSlides = t.androidShowcase.map((item, index) => {
       class="carousel ep-carousel"
       id="ep-carousel"
       data-carousel
-      data-platform="windows"
+      data-platform="pc"
     >
       <div class="carousel-stage">
         <button
@@ -297,15 +393,18 @@ const androidSlides = t.androidShowcase.map((item, index) => {
                 <button
                   type="button"
                   class="carousel-media"
-                  data-lightbox-src={slide.src}
+                  data-lightbox-src={slide.lightboxSrc}
                   aria-label={slide.alt}
                   data-i18n-aria={slide.altKey}
                 >
                   {slide.themeFile ? (
                     <img
                       src={slide.src}
+                      srcset={slide.themeEntry?.srcset}
+                      sizes={slide.themeEntry?.sizes}
                       alt={slide.alt}
                       data-i18n-alt={slide.altKey}
+                      data-ep-theme-id={defaultTheme}
                       data-ep-theme-file={slide.themeFile}
                       width="1280"
                       height="720"
@@ -344,15 +443,18 @@ const androidSlides = t.androidShowcase.map((item, index) => {
                 <button
                   type="button"
                   class="carousel-media"
-                  data-lightbox-src={slide.src}
+                  data-lightbox-src={slide.lightboxSrc}
                   aria-label={slide.alt}
                   data-i18n-aria={slide.altKey}
                 >
                   {slide.themeFile ? (
                     <img
                       src={slide.src}
+                      srcset={slide.themeEntry?.srcset}
+                      sizes={slide.themeEntry?.sizes}
                       alt={slide.alt}
                       data-i18n-alt={slide.altKey}
+                      data-ep-theme-id={defaultTheme}
                       data-ep-theme-file={slide.themeFile}
                       width="412"
                       height="860"

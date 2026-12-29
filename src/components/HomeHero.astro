@@ -1,0 +1,40 @@
+---
+import { getTranslations, type Locale } from '../data/i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+const t = getTranslations(locale)
+---
+
+<section class="hm-hero" aria-labelledby="hm-hero-title">
+  <div class="hm-hero__copy">
+    <h1 id="hm-hero-title">{t.home.heading}</h1>
+    <div class="hm-hero__body">
+      <Fragment set:html={t.home.html} />
+    </div>
+  </div>
+  <aside class="hm-terminal" aria-label="haritz.profile">
+    <div class="hm-terminal__bar" aria-hidden="true">
+      <span class="hm-terminal__dot"></span>
+      <span class="hm-terminal__dot"></span>
+      <span class="hm-terminal__dot"></span>
+      <span class="hm-terminal__title">haritz.profile</span>
+    </div>
+    <div class="hm-terminal__body">
+      <p><span class="hm-prompt">$</span> whoami</p>
+      <p class="hm-out">haritz medina</p>
+      <p><span class="hm-prompt">$</span> cat role.txt</p>
+      <p class="hm-out">Software Engineer @ Elecnor</p>
+      <p class="hm-out">PhD in Computer Science @ UPV/EHU</p>
+      <p><span class="hm-prompt">$</span> ls stack/</p>
+      <p class="hm-out hm-out--accent">web/ systems/ rust/ go/ flutter/</p>
+      <p>
+        <span class="hm-prompt">$</span>
+        <span class="hm-cursor" aria-hidden="true"></span>
+      </p>
+    </div>
+  </aside>
+</section>

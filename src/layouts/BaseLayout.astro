@@ -5,6 +5,14 @@ import '../styles/main.css'
 import Navbar from '../components/Navbar.astro'
 import Footer from '../components/Footer.astro'
 import {
+  getPageAgentLinks,
+  PROFILE_ALUMNI_OF,
+  PROFILE_EMAIL,
+  PROFILE_KNOWS_ABOUT,
+  PROFILE_WORKS_FOR,
+  SITE_RESOURCES
+} from '../data/aiDiscovery'
+import {
   getAlternateLinks,
   getLocalizedPath,
   getTranslations,
@@ -47,14 +55,19 @@ const ogLocaleMap: Record<Locale, string> = {
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Haritz Medina',
-  jobTitle: 'Software Engineer',
+  name: SITE_NAME,
   url: `${SITE_URL}/`,
   image: `${SITE_URL}/images/icons/info.png`,
+  jobTitle: 'Software Engineer',
+  email: PROFILE_EMAIL,
+  worksFor: PROFILE_WORKS_FOR,
+  alumniOf: PROFILE_ALUMNI_OF,
+  knowsAbout: PROFILE_KNOWS_ABOUT,
   sameAs: SOCIAL_LINKS.filter((social) => social.id !== 'email').map(
     (social) => social.href
   )
 }
+const agentLinks = getPageAgentLinks(page)
 
 const defaultJsonLd =
   page === 'home' || page === 'about'
@@ -108,6 +121,31 @@ const csp =
       ))
     }
     <link rel="alternate" hreflang="x-default" href={defaultHref} />
+    {
+      agentLinks.markdownHref && (
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href={agentLinks.markdownHref}
+        />
+      )
+    }
+    <link
+      rel="alternate"
+      type="text/plain"
+      href={SITE_RESOURCES.llmsTxt}
+      title="LLM Context Index"
+    />
+    {
+      agentLinks.apiHref && (
+        <link
+          rel="alternate"
+          type="application/json"
+          href={agentLinks.apiHref}
+          title="Machine-Readable JSON"
+        />
+      )
+    }
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -127,23 +165,30 @@ const csp =
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style is:inline>
-      html,
-      body {
+      html {
         background: #0f1115;
-        color: #eef0f4;
+        color: #f3f5fa;
       }
       body {
         margin: 0;
+        background: transparent;
       }
     </style>
     <ClientRouter />
     <script type="application/ld+json" set:html={jsonLdString}></script>
   </head>
-  <body>
+  <body data-bg="bg0">
+    <div
+      id="hm-site-bg"
+      class="site-bg"
+      aria-hidden="true"
+      transition:persist="hm-site-bg"
+    >
+    </div>
     <a class="skip-link" href="#main-container">{t.skipLink}</a>
     <Navbar locale={locale} currentPage={page} />
     <main id="main-container" class="container" role="main">
@@ -159,6 +204,7 @@ const csp =
     </div>
     <script>
       import { initCookieConsent } from '../scripts/cookieConsent'
+      import { initWebMcp } from '../scripts/webMcp'
       import {
         getLocalizedPath,
         isLocale,
@@ -169,9 +215,11 @@ const csp =
       type HmWindow = Window & {
         __hmSiteInit?: boolean
         __hmResizeTimer?: number
+        __hmBgId?: string
       }
 
       const PAGE_ORDER: PageKey[] = ['home', 'about', 'projects', 'research']
+      const BG_COUNT = 8
       type BackgroundSize = 'small' | 'medium' | 'big'
       let currentBackgroundSize: BackgroundSize | '' = ''
 
@@ -181,44 +229,70 @@ const csp =
       }
 
       function getBackgroundSize(): BackgroundSize {
-        const maxSize = Math.max(
-          window.screen.availHeight,
-          window.screen.availWidth,
-          window.innerWidth,
-          window.innerHeight
-        )
+        const maxSize = Math.max(window.innerWidth, window.innerHeight)
         if (maxSize <= 720) {
           return 'small'
         }
-        if (maxSize <= 1080) {
+        if (maxSize <= 1280) {
           return 'medium'
         }
         return 'big'
       }
 
+      function pickRandomBgId(excludeBgId: string): string {
+        let index = Math.floor(Math.random() * BG_COUNT)
+        let candidate = `bg${index}`
+        if (BG_COUNT > 1 && candidate === excludeBgId) {
+          index = (index + 1 + Math.floor(Math.random() * (BG_COUNT - 1))) % BG_COUNT
+          candidate = `bg${index}`
+        }
+        return candidate
+      }
+
       function applyBackground(forceNew = false): void {
         const size = getBackgroundSize()
-        let backgroundPath = ''
-        try {
-          backgroundPath = window.sessionStorage.getItem('hm_bg') || ''
-        } catch {
-          backgroundPath = ''
-        }
-        const isValid =
-          /^\/images\/(small|medium|big)\/bg[0-4]\.webp$/.test(backgroundPath)
-        const matchesSize = backgroundPath.startsWith(`/images/${size}/`)
-        if (forceNew || !isValid || !matchesSize) {
-          const index = Math.floor(Math.random() * 5)
-          backgroundPath = `/images/${size}/bg${index}.webp`
+        const win = window as HmWindow
+        let bgId = win.__hmBgId || ''
+        if (forceNew || !/^bg[0-7]$/.test(bgId)) {
+          let previousBgId = bgId
+          if (!previousBgId) {
+            try {
+              previousBgId = window.sessionStorage.getItem('hm_last_bg') || ''
+            } catch {
+              previousBgId = ''
+            }
+          }
+          bgId = pickRandomBgId(previousBgId)
+          win.__hmBgId = bgId
           try {
-            window.sessionStorage.setItem('hm_bg', backgroundPath)
+            window.sessionStorage.setItem('hm_last_bg', bgId)
           } catch {
             // Ignore storage errors in restricted contexts
           }
         }
+        const backgroundPath = `/images/${size}/${bgId}.webp`
         currentBackgroundSize = size
-        document.body.classList.add('bg-transition')
-        document.body.style.backgroundImage = `url('${backgroundPath}')`
+        document.body.dataset.bg = bgId
+        const backgroundElement = document.getElementById('hm-site-bg')
+        if (!backgroundElement) return
+        backgroundElement.classList.add('bg-transition')
+        backgroundElement.style.backgroundImage = `url('${backgroundPath}')`
+      }
+
+      function applyProjectFilter(filter: string): void {
+        const groups = document.querySelectorAll<HTMLElement>('[data-hm-group]')
+        groups.forEach((group) => {
+          const groupId = group.dataset.hmGroup
+          group.hidden = filter !== 'all' && groupId !== filter
+        })
+
+        const buttons =
+          document.querySelectorAll<HTMLButtonElement>('[data-hm-filter]')
+        buttons.forEach((button) => {
+          const isActive = button.dataset.hmFilter === filter
+          button.classList.toggle('is-active', isActive)
+          button.setAttribute('aria-pressed', isActive ? 'true' : 'false')
+        })
       }
 
       function getCurrentPage(): PageKey | null {
@@ -233,12 +307,26 @@ const csp =
       }
 
       function showCopyFeedback(button: HTMLButtonElement): void {
+        const originalTooltip =
+          button.dataset.originalTooltip || button.dataset.tooltip || ''
+        if (!button.dataset.originalTooltip && originalTooltip) {
+          button.dataset.originalTooltip = originalTooltip
+        }
         button.classList.add('is-copied')
+        const copiedLabel = button.dataset.copiedLabel || ''
+        if (copiedLabel) {
+          button.dataset.tooltip = copiedLabel
+        }
         const liveRegion = document.getElementById('hm-live-region')
         if (liveRegion) {
-          liveRegion.textContent = button.dataset.copiedLabel || ''
+          liveRegion.textContent = copiedLabel
         }
-        window.setTimeout(() => button.classList.remove('is-copied'), 1800)
+        window.setTimeout(() => {
+          button.classList.remove('is-copied')
+          if (button.dataset.originalTooltip) {
+            button.dataset.tooltip = button.dataset.originalTooltip
+          }
+        }, 1800)
       }
 
       async function copyText(text: string): Promise<boolean> {
@@ -269,16 +357,26 @@ const csp =
 
       async function handleDocumentClick(event: MouseEvent): Promise<void> {
         const target = event.target instanceof Element ? event.target : null
-        const button = target?.closest<HTMLButtonElement>(
-          'button.websiteButton[data-website="copyClipboard"]'
+        if (!target) return
+
+        const filterButton = target.closest<HTMLButtonElement>(
+          'button[data-hm-filter]'
         )
-        if (!button) return
-        const text = button.dataset.copy || ''
+        if (filterButton) {
+          applyProjectFilter(filterButton.dataset.hmFilter || 'all')
+          return
+        }
+
+        const copyButton = target.closest<HTMLButtonElement>(
+          'button[data-website="copyClipboard"]'
+        )
+        if (!copyButton) return
+        const text = copyButton.dataset.copy || ''
         if (!text) return
         event.preventDefault()
         const copied = await copyText(text)
         if (copied) {
-          showCopyFeedback(button)
+          showCopyFeedback(copyButton)
         }
       }
 
@@ -299,8 +397,6 @@ const csp =
           ) {
             return
           }
-          const languageMenu = document.getElementById('languageMenu')
-          if (languageMenu && !languageMenu.hasAttribute('hidden')) return
           const currentPage = getCurrentPage()
           if (!currentPage) return
           const currentIndex = PAGE_ORDER.indexOf(currentPage)
@@ -318,7 +414,7 @@ const csp =
           window.clearTimeout(hmWindow.__hmResizeTimer)
           hmWindow.__hmResizeTimer = window.setTimeout(() => {
             if (getBackgroundSize() !== currentBackgroundSize) {
-              applyBackground(true)
+              applyBackground(false)
             }
           }, 200)
         })
@@ -329,12 +425,43 @@ const csp =
 
         document.addEventListener('astro:page-load', () => {
           applyBackground()
+          applyProjectFilter('all')
           initCookieConsent({ locale: getLocale() })
+          initWebMcp()
         })
       }
 
       applyBackground()
+      applyProjectFilter('all')
       initCookieConsent({ locale: getLocale() })
+      initWebMcp()
+    </script>
+    <script is:inline>
+      ;(function () {
+        try {
+          if (!('serviceWorker' in navigator) || window.__hmSwRegistered) {
+            return
+          }
+          window.__hmSwRegistered = true
+          var register = function () {
+            try {
+              navigator.serviceWorker.register('/sw.js').catch(function () {})
+            } catch (error) {}
+          }
+          var schedule = function () {
+            if (typeof window.requestIdleCallback === 'function') {
+              window.requestIdleCallback(register, { timeout: 3000 })
+            } else {
+              window.setTimeout(register, 1200)
+            }
+          }
+          if (document.readyState === 'complete') {
+            schedule()
+          } else {
+            window.addEventListener('load', schedule)
+          }
+        } catch (error) {}
+      })()
     </script>
   </body>
 </html>

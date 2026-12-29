@@ -72,6 +72,15 @@ interface Props {
   footerNote?: string
   license?: string
   lightboxLabel?: string
+  appId?: string
+  markdownPath?: string
+  llmsPath?: string
+  apiPath?: string
+  featureList?: string[]
+  codeRepository?: string
+  downloadUrl?: string
+  softwareVersion?: string
+  faqItems?: Array<{ question: string; answer: string }>
 }
 
 const {
@@ -113,7 +122,16 @@ const {
   footerContact,
   footerNote,
   license,
-  lightboxLabel = 'Screenshot preview'
+  lightboxLabel = 'Screenshot preview',
+  appId,
+  markdownPath,
+  llmsPath,
+  apiPath,
+  featureList = [],
+  codeRepository,
+  downloadUrl,
+  softwareVersion,
+  faqItems = []
 } = Astro.props
 
 function toAbsolute(value: string): string {
@@ -127,6 +145,9 @@ const normalizedPath = canonicalPath.startsWith('/')
 const canonical = `${SITE_URL}${normalizedPath}`
 const absoluteOgImage = toAbsolute(ogImage)
 const absoluteImage = image ? toAbsolute(image) : absoluteOgImage
+const absoluteMarkdown = markdownPath ? toAbsolute(markdownPath) : null
+const absoluteLlms = llmsPath ? toAbsolute(llmsPath) : null
+const absoluteApi = apiPath ? toAbsolute(apiPath) : null
 const softwareJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -136,6 +157,8 @@ const softwareJsonLd = {
   url: url ?? canonical,
   description,
   image: absoluteImage,
+  inLanguage: lang,
+  ...(appId ? { identifier: appId } : {}),
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -145,14 +168,38 @@ const softwareJsonLd = {
     '@type': 'Person',
     name: 'Haritz Medina',
     url: `${SITE_URL}/`
-  }
+  },
+  ...(featureList.length > 0 ? { featureList } : {}),
+  ...(codeRepository ? { codeRepository } : {}),
+  ...(downloadUrl ? { downloadUrl } : {}),
+  ...(softwareVersion ? { softwareVersion } : {}),
+  ...(license ? { license } : {})
 }
 const jsonLdString = JSON.stringify(softwareJsonLd, null, 2).replace(
   /</g,
   '\\u003c'
 )
+const faqJsonLd =
+  faqItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer
+          }
+        }))
+      }
+    : null
+const faqJsonLdString = faqJsonLd
+  ? JSON.stringify(faqJsonLd, null, 2).replace(/</g, '\\u003c')
+  : null
 const connectSrc = ["'self'", ...cspConnectSrc].join(' ')
-const csp = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ${connectSrc}; object-src 'none'; base-uri 'self'; form-action 'self';`
+const csp = `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com; connect-src ${connectSrc}; object-src 'none'; base-uri 'self'; form-action 'self';`
+const isEplayerNova = appClass === 'app-eplayer-nova'
 const ogLocaleMap: Record<string, string> = {
   en: 'en_US',
   es: 'es_ES',
@@ -177,9 +224,46 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
     <meta name="robots" content={robots} />
     <meta name="theme-color" content={themeColor} />
     <link rel="canonical" href={canonical} />
+    {
+      absoluteMarkdown && (
+        <link rel="alternate" type="text/markdown" href={absoluteMarkdown} />
+      )
+    }
+    {
+      absoluteLlms && (
+        <link
+          rel="alternate"
+          type="text/plain"
+          href={absoluteLlms}
+          title={`${appName} LLM Context`}
+        />
+      )
+    }
+    {
+      absoluteApi && (
+        <link
+          rel="alternate"
+          type="application/json"
+          href={absoluteApi}
+          title={`${appName} Structured Data`}
+        />
+      )
+    }
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="icon" type={faviconType} href={favicon} />
     <link rel="apple-touch-icon" href="/favicon.png" />
+    {
+      isEplayerNova && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+          />
+        </>
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={appName} />
@@ -225,12 +309,20 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
           var savedEpTheme = localStorage.getItem('eplayer-nova-theme')
           if (savedEpTheme && epThemes.indexOf(savedEpTheme) !== -1) {
             document.documentElement.dataset.epTheme = savedEpTheme
+            var lightEpThemes = ['daylight', 'arctic', 'cloud', 'pearl']
+            document.documentElement.dataset.theme =
+              lightEpThemes.indexOf(savedEpTheme) !== -1 ? 'light' : 'dark'
           }
         }
       } catch (e) {}
       document.documentElement.classList.add('js-ready')
     </script>
     <script type="application/ld+json" set:html={jsonLdString}></script>
+    {
+      faqJsonLdString && (
+        <script type="application/ld+json" set:html={faqJsonLdString}></script>
+      )
+    }
   </head>
   <body class={`app-landing ${appClass}`}>
     <div class="ambient-bg" aria-hidden="true"></div>
@@ -286,48 +378,70 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
           data-i18n-aria="navAria"
         >
           {
-            navLinks.map((link) => (
-              <a
-                href={link.href}
-                class={link.cta ? 'app-nav-cta' : undefined}
-                target={link.external ? '_blank' : undefined}
-                rel={link.external ? 'noopener noreferrer' : undefined}
-                data-i18n={link.i18nKey}
-              >
-                {link.label}
-              </a>
-            ))
+            navLinks
+              .filter((link) => !link.cta)
+              .map((link) => (
+                <a
+                  href={link.href}
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  data-i18n={link.i18nKey}
+                >
+                  {link.label}
+                </a>
+              ))
           }
           {
-            showLangSelect && langOptions.length > 0 && (
-              <select
-                id="langSelect"
-                class="lang-select"
-                aria-label={langSelectLabel}
-                data-i18n-aria="langSelectAria"
-              >
-                {langOptions.map((option) => (
-                  <option value={option.value} selected={option.value === lang}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            )
+            navLinks
+              .filter((link) => link.cta)
+              .map((link) => (
+                <a
+                  href={link.href}
+                  class="app-nav-cta"
+                  target={link.external ? '_blank' : undefined}
+                  rel={link.external ? 'noopener noreferrer' : undefined}
+                  data-i18n={link.i18nKey}
+                >
+                  {link.label}
+                </a>
+              ))
           }
           {
-            showThemeToggle && themeLabels && (
-              <button
-                id="themeToggle"
-                class="theme-toggle"
-                type="button"
-                aria-label={themeLabels.toLight}
-                title={themeLabels.toLight}
-              >
-                <span class="theme-icon" aria-hidden="true">
-                  ◐
-                </span>
-                <span class="theme-label">{themeLabels.light}</span>
-              </button>
+            ((showLangSelect && langOptions.length > 0) ||
+              (showThemeToggle && themeLabels)) && (
+              <div class="app-nav-controls">
+                {showLangSelect && langOptions.length > 0 && (
+                  <select
+                    id="langSelect"
+                    class="lang-select"
+                    aria-label={langSelectLabel}
+                    data-i18n-aria="langSelectAria"
+                  >
+                    {langOptions.map((option) => (
+                      <option
+                        value={option.value}
+                        selected={option.value === lang}
+                      >
+                        {option.label}
+                      </option>
+                    ))}
+                  </select>
+                )}
+                {showThemeToggle && themeLabels && (
+                  <button
+                    id="themeToggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label={themeLabels.toLight}
+                    title={themeLabels.toLight}
+                  >
+                    <span class="theme-icon" aria-hidden="true">
+                      ◐
+                    </span>
+                    <span class="theme-label">{themeLabels.light}</span>
+                  </button>
+                )}
+              </div>
             )
           }
         </nav>
@@ -403,5 +517,36 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
       </button>
       <img id="lightbox-img" src="" alt="" />
     </div>
+
+    <script is:inline>
+      ;(function () {
+        try {
+          if (
+            !('serviceWorker' in navigator) ||
+            window.__hmSwRegistered
+          ) {
+            return
+          }
+          window.__hmSwRegistered = true
+          var register = function () {
+            try {
+              navigator.serviceWorker.register('/sw.js').catch(function () {})
+            } catch (error) {}
+          }
+          var schedule = function () {
+            if (typeof window.requestIdleCallback === 'function') {
+              window.requestIdleCallback(register, { timeout: 3000 })
+            } else {
+              window.setTimeout(register, 1200)
+            }
+          }
+          if (document.readyState === 'complete') {
+            schedule()
+          } else {
+            window.addEventListener('load', schedule)
+          }
+        } catch (error) {}
+      })()
+    </script>
   </body>
 </html>

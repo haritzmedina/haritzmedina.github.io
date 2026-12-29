@@ -42,9 +42,9 @@ export const PROJECTS: Project[] = [
     id: 'yex',
     name: 'yex',
     description: {
-      en: `<strong>yex v1.4.2</strong> — Fast, customizable Windows file explorer written in Rust with native Win32 OLE drag &amp; drop, Explorer-style keyboard and mouse control with unified undo/redo, &lt; 400 ms cold start, long-path support and 0.000 % idle CPU.`,
-      es: `<strong>yex v1.4.2</strong> — Explorador de archivos para Windows escrito en Rust con Drag &amp; Drop nativo Win32 OLE, teclado y ratón estilo Explorador con Deshacer/Rehacer unificado, arranque en frío &lt; 400 ms, rutas largas (&gt; 260 caracteres) y 0.000 % de CPU en reposo.`,
-      eu: `<strong>yex v1.4.2</strong> — Rust-en idatzitako Windows-erako fitxategi-esploratzaile azkarra eta pertsonalizagarria, Win32 OLE Drag &amp; Drop natiboarekin, Exploratzaile estiloko teklatu eta sagu kontrolarekin eta Desegin/Berregin bateratuarekin, &lt; 400 ms abiarazte hotzarekin, bide luzeen sostenguarekin eta 0.000 % CPU atsedenean.`
+      en: `Fast, customizable Windows file explorer written in Rust with native Win32 OLE drag &amp; drop, Explorer-style keyboard and mouse control with unified undo/redo, &lt; 400 ms cold start, long-path support and 0.000 % idle CPU.`,
+      es: `Explorador de archivos rápido y personalizable para Windows escrito en Rust con Drag &amp; Drop nativo Win32 OLE, teclado y ratón estilo Explorador con Deshacer/Rehacer unificado, arranque en frío &lt; 400 ms, rutas largas (&gt; 260 caracteres) y 0.000 % de CPU en reposo.`,
+      eu: `Rust-en idatzitako Windows-erako fitxategi-esploratzaile azkarra eta pertsonalizagarria, Win32 OLE Drag &amp; Drop natiboarekin, Esploratzaile estiloko teklatu eta sagu kontrolarekin eta Desegin/Berregin bateratuarekin, &lt; 400 ms abiarazte hotzarekin, bide luzeen sostenguarekin eta 0.000 % CPU atsedenean.`
     },
     links: [
       { type: 'webpage', href: '/yex/' },
@@ -124,26 +124,18 @@ export const PROJECTS: Project[] = [
     id: 'zeroclaw-config',
     name: 'zeroclaw_config',
     description: {
-      en: `Pure HTML/CSS/JS builder for
+      en: `Web visual editor for
   <a href="https://github.com/zeroclaw-labs/zeroclaw" target="_blank" rel="noopener noreferrer">ZeroClaw</a>
-  <code>config.toml</code> — no build step, no dependencies. Auto-generates its
-  form from the official JSON Schemas (0.6.9 → 0.8.4), with live preview, draft
-  save/load, TOML import with compatibility report, multilingual UI and
-  full-text search. 100% client-side; your keys never leave the browser.`,
-      es: `Generador web puro (HTML/CSS/JS sin dependencias) para el
-  <code>config.toml</code> de
-  <a href="https://github.com/zeroclaw-labs/zeroclaw" target="_blank" rel="noopener noreferrer">ZeroClaw</a>.
-  Construye el formulario desde los JSON Schema oficiales (versiones 0.6.9 →
-  0.8.4), con previsualización en vivo, guardado de borradores, importación de
-  TOML con informe de compatibilidad, interfaz multiidioma y búsqueda. 100% en
-  el navegador, tus claves no salen de tu equipo.`,
+  <code>config.toml</code> files, running 100% client-side with live preview and
+  TOML import.`,
+      es: `Editor visual web para el archivo <code>config.toml</code> de
+  <a href="https://github.com/zeroclaw-labs/zeroclaw" target="_blank" rel="noopener noreferrer">ZeroClaw</a>,
+  ejecutado al 100% en el navegador con previsualización en vivo e importación
+  de TOML.`,
       eu: `<a href="https://github.com/zeroclaw-labs/zeroclaw" target="_blank" rel="noopener noreferrer">ZeroClaw</a>-ren
-  <code>config.toml</code> fitxategirako web eraikitzaile hutsa (HTML/CSS/JS,
-  dependentziarik gabe). JSON Schema ofizialetatik (0.6.9 → 0.8.4) sortzen du
-  formularioa automatikoki, aurrebista zuzenekoa, zirriborroak gordetzea eta
-  kargatzea, TOML inportazioa bateragarritasun-txostenarekin, hizkuntza anitzeko
-  interfazea eta bilaketa osoa. %100 nabigatzailean, zure gakoak ez dira zure
-  gailutik irteten.`
+  <code>config.toml</code> fitxategirako web editore bisuala, %100
+  nabigatzailean exekutatua, zuzeneko aurrebistarekin eta TOML
+  inportazioarekin.`
     },
     links: [
       {
@@ -160,30 +152,15 @@ export const PROJECTS: Project[] = [
     id: 'dca-kraken',
     name: 'dca-kraken',
     description: {
-      en: `Node.js DCA automation for
-  <a href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Kraken</a>
-  — two modes: <strong>SIMPLE</strong> (buy on every run) and
-  <strong>SMART</strong> (buy when price drops X% or at period fallback).
-  Supports multiple price strategies (current, lowest, VWAP, close average),
-  multiple thresholds per period (e.g. <code>1:25,3:25,5:25,10:25</code>),
-  Binance price comparison and Telegram notifications. Cron-ready with
-  simulator and persistent state.`,
-      es: `Script Node.js para DCA automático en
-  <a href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Kraken</a>
-  con dos modos: <strong>SIMPLE</strong> (compra en cada ejecución) y
-  <strong>SMART</strong> (compra cuando el precio cae X% o al cierre del
-  periodo). Soporta múltiples estrategias de precio (actual, mínimo, VWAP,
-  media), umbrales múltiples por periodo (ej.
-  <code>1:25,3:25,5:25,10:25</code>), comparación con Binance y notificaciones
-  Telegram. Listo para cron con simulador y estado persistente.`,
+      en: `Node.js tool to automate recurring cryptocurrency purchases (DCA) on
+  <a href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Kraken</a>,
+  ready to schedule with cron and Telegram notifications.`,
+      es: `Herramienta en Node.js para automatizar compras periódicas (DCA) en
+  <a href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Kraken</a>,
+  lista para programar con cron y con notificaciones por Telegram.`,
       eu: `<a href="https://www.kraken.com/" target="_blank" rel="noopener noreferrer">Kraken</a>-en
-  kriptomonetak erosteko DCA automatikoa — bi modu:
-  <strong>SIMPLE</strong> (exekuzio bakoitzean erosi) eta
-  <strong>SMART</strong> (prezioa X% jaisten denean edo periodo amaieran).
-  Prezio estrategia ugari (egungoa, minimoa, VWAP, batez bestekoa), aldi
-  bakoitzeko atalase anitzak (adib. <code>1:25,3:25,5:25,10:25</code>),
-  Binance-rekin konparaketa eta Telegram jakinarazpenak. Cron-erako prest,
-  simulagailu eta egoera iraunkorrarekin.`
+  erosketa periodikoak (DCA) automatizatzeko Node.js tresna, cron bidez
+  programatzeko prest eta Telegram jakinarazpenekin.`
     },
     links: [
       { type: 'github', href: 'https://github.com/haritzmedina/dca-kraken' }

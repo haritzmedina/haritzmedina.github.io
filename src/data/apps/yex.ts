@@ -41,6 +41,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Velocidad',
     navSteps: 'Pasos',
     navExperience: 'Experiencia',
+    navScreenshots: 'Capturas',
     navDownload: 'Descargar',
     menuOpenAria: 'Abrir menú',
     menuCloseAria: 'Cerrar menú',
@@ -111,7 +112,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Ejecutar integración',
     bento1Title: 'Integración con tus aplicaciones',
     bento1Desc:
-      'Detecta automáticamente tus herramientas habituales (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) y añade integraciones personalizadas para abrir carpetas o archivos con cualquier app, terminal o herramienta de IA desde el menú contextual y Ctrl+K.',
+      'Detecta tus herramientas instaladas (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminal y Google Drive) y añade sus acciones reales directamente al menú contextual y a Ctrl+K —comprimir/extraer, reproducir, escanear, editar o abrir terminal— sin extensiones lentas del Explorador. Además, define tus propias integraciones en config.toml para lanzar cualquier app, CLI, URI o agente de IA según carpeta o tipo de archivo.',
     bento2Title: 'Funcionalidades básicas del día a día',
     bento2Desc:
       'Pestañas en la barra superior, 5 modos de vista con zoom y miniaturas, búsqueda instantánea, vista previa, navegación de archivos .zip, renombrado en lote, papelera integrada y Drag & Drop nativo OLE con Deshacer/Rehacer unificado.',
@@ -170,6 +171,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Speed',
     navSteps: 'Steps',
     navExperience: 'Experience',
+    navScreenshots: 'Screenshots',
     navDownload: 'Download',
     menuOpenAria: 'Open menu',
     menuCloseAria: 'Close menu',
@@ -240,7 +242,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Run integration',
     bento1Title: 'Integration with your apps',
     bento1Desc:
-      'Automatically detects the tools you already use (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) and adds custom integrations to open folders or files with any app, terminal or AI tool from the context menu and Ctrl+K.',
+      'Auto-detects your installed tools (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminal, and Google Drive) and puts their real actions straight into the context menu and Ctrl+K—compress/extract, play, scan, edit, or open a terminal—without slow Explorer shell extensions. Plus, declare custom integrations in config.toml to launch any app, CLI, URI, or AI agent by folder or file type.',
     bento2Title: 'Everyday essentials',
     bento2Desc:
       'Tabs in the top bar, 5 view modes with zoom and thumbnails, instant search, preview, browsing inside .zip files, batch rename, an integrated Recycle Bin, and native OLE Drag & Drop with unified Undo/Redo.',
@@ -300,6 +302,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Abiadura',
     navSteps: 'Urratsak',
     navExperience: 'Esperientzia',
+    navScreenshots: 'Pantaila-argazkiak',
     navDownload: 'Deskargatu',
     menuOpenAria: 'Ireki menua',
     menuCloseAria: 'Itxi menua',
@@ -371,7 +374,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Exekutatu integrazioa',
     bento1Title: 'Integrazioa zure aplikazioekin',
     bento1Desc:
-      'Zure ohiko tresnak automatikoki detektatzen ditu (VS Code, 7-Zip, VLC, Notepad++, Terminala, Google Drive) eta integrazio pertsonalizatuak gehitzen ditu karpetak edo fitxategiak edozein aplikazio, terminal edo AA tresnarekin irekitzeko, menu kontestualetik eta Ctrl+K-tik.',
+      'Zure instalatutako tresnak automatikoki detektatzen ditu (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminala eta Google Drive) eta haien benetako ekintzak zuzenean gehitzen ditu menu kontestualean eta Ctrl+K-n —konprimatu/erauzi, erreproduzitu, eskaneatu, editatu edo terminala ireki—, Exploratzaileko luzapen geldoak erabili gabe. Gainera, definitu zure integrazio propioak config.toml fitxategian edozein aplikazio, CLI, URI edo AA agente abiarazteko, karpetaren edo fitxategi motaren arabera.',
     bento2Title: 'Eguneroko oinarrizko funtzionalitateak',
     bento2Desc:
       'Goiko barran fitxak, 5 ikuspegi modu zoomarekin eta miniaturekin, berehalako bilaketa, aurrebista, .zip fitxategien nabigazioa, lote-berrizendatzea, zaborrontzi integratua eta OLE Drag & Drop natiboa Desegin/Berregin bateratuarekin.',
@@ -431,6 +434,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Vitesse',
     navSteps: 'Étapes',
     navExperience: 'Expérience',
+    navScreenshots: 'Captures',
     navDownload: 'Télécharger',
     menuOpenAria: 'Ouvrir le menu',
     menuCloseAria: 'Fermer le menu',
@@ -502,7 +506,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Lancer une intégration',
     bento1Title: 'Intégration avec vos applications',
     bento1Desc:
-      'Détecte automatiquement vos outils habituels (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) et ajoute des intégrations personnalisées pour ouvrir dossiers ou fichiers avec n’importe quelle app, terminal ou outil d’IA depuis le menu contextuel et Ctrl+K.',
+      'Détecte vos outils installés (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminal et Google Drive) et ajoute leurs actions réelles directement dans le menu contextuel et Ctrl+K —compresser/décompresser, lire, analyser, modifier ou ouvrir un terminal— sans extensions lentes de l’Explorateur. De plus, définissez vos propres intégrations dans config.toml pour lancer n’importe quelle app, CLI, URI ou agent d’IA selon le dossier ou le type de fichier.',
     bento2Title: 'Fonctions essentielles du quotidien',
     bento2Desc:
       'Onglets dans la barre supérieure, 5 modes d’affichage avec zoom et miniatures, recherche instantanée, aperçu, navigation dans les fichiers .zip, renommage par lot, corbeille intégrée et Drag & Drop OLE natif avec Annuler/Rétablir unifié.',
@@ -561,6 +565,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Tempo',
     navSteps: 'Schritte',
     navExperience: 'Erlebnis',
+    navScreenshots: 'Screenshots',
     navDownload: 'Download',
     menuOpenAria: 'Menü öffnen',
     menuCloseAria: 'Menü schließen',
@@ -632,7 +637,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Integration ausführen',
     bento1Title: 'Integration mit Ihren Apps',
     bento1Desc:
-      'Erkennt Ihre gewohnten Tools automatisch (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) und fügt eigene Integrationen hinzu, um Ordner oder Dateien mit jeder App, jedem Terminal oder KI-Tool über das Kontextmenü und Strg+K zu öffnen.',
+      'Erkennt Ihre installierten Tools automatisch (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminal und Google Drive) und legt ihre echten Aktionen direkt in das Kontextmenü und in Strg+K — komprimieren/entpacken, abspielen, scannen, bearbeiten oder ein Terminal öffnen — ganz ohne langsame Explorer-Shellerweiterungen. Zusätzlich können Sie eigene Integrationen in config.toml definieren, um jede App, CLI, URI oder KI-Agenten je nach Ordner oder Dateityp zu starten.',
     bento2Title: 'Wichtige Grundfunktionen für jeden Tag',
     bento2Desc:
       'Tabs in der oberen Leiste, 5 Ansichten mit Zoom und Miniaturansichten, sofortige Suche, Vorschau, Navigation in .zip-Dateien, Batch-Umbenennen, integrierter Papierkorb sowie natives OLE-Drag & Drop mit einheitlichem Rückgängig/Wiederholen.',
@@ -692,6 +697,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Velocidade',
     navSteps: 'Passos',
     navExperience: 'Experiência',
+    navScreenshots: 'Capturas',
     navDownload: 'Transferir',
     menuOpenAria: 'Abrir menu',
     menuCloseAria: 'Fechar menu',
@@ -763,7 +769,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Executar integração',
     bento1Title: 'Integração com as suas aplicações',
     bento1Desc:
-      'Deteta automaticamente as suas ferramentas habituais (VS Code, 7-Zip, VLC, Notepad++, Terminal, Google Drive) e adiciona integrações personalizadas para abrir pastas ou ficheiros com qualquer aplicação, terminal ou ferramenta de IA a partir do menu de contexto e Ctrl+K.',
+      'Deteta automaticamente as suas ferramentas instaladas (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminal e Google Drive) e adiciona as suas ações reais diretamente ao menu de contexto e ao Ctrl+K —comprimir/extrair, reproduzir, analisar, editar ou abrir um terminal— sem extensões lentas do Explorador. Além disso, defina as suas próprias integrações em config.toml para lançar qualquer aplicação, CLI, URI ou agente de IA conforme a pasta ou o tipo de ficheiro.',
     bento2Title: 'Funcionalidades básicas do dia a dia',
     bento2Desc:
       'Separadores na barra superior, 5 modos de vista com zoom e miniaturas, pesquisa instantânea, pré-visualização, navegação em ficheiros .zip, renomeação em lote, reciclagem integrada e Drag & Drop OLE nativo com Anular/Refazer unificado.',
@@ -823,6 +829,7 @@ export const YEX_TRANSLATIONS = {
     navSpeed: 'Velocità',
     navSteps: 'Passi',
     navExperience: 'Esperienza',
+    navScreenshots: 'Schermate',
     navDownload: 'Scarica',
     menuOpenAria: 'Apri menu',
     menuCloseAria: 'Chiudi menu',
@@ -893,7 +900,7 @@ export const YEX_TRANSLATIONS = {
     cmdRunIntegration: 'Esegui integrazione',
     bento1Title: 'Integrazione con le tue app',
     bento1Desc:
-      'Rileva automaticamente i tuoi strumenti abituali (VS Code, 7-Zip, VLC, Notepad++, Terminale, Google Drive) e aggiunge integrazioni personalizzate per aprire cartelle o file con qualsiasi app, terminale o strumento di IA dal menu contestuale e Ctrl+K.',
+      'Rileva automaticamente i tuoi strumenti installati (VS Code, 7-Zip, VLC, Notepad++, Windows Defender, Terminale e Google Drive) e aggiunge le loro azioni reali direttamente nel menu contestuale e in Ctrl+K —comprimi/estrai, riproduci, analizza, modifica o apri un terminale— senza estensioni lente di Esplora file. Inoltre, definisci le tue integrazioni personalizzate in config.toml per avviare qualsiasi app, CLI, URI o agente IA in base alla cartella o al tipo di file.',
     bento2Title: 'Funzioni essenziali di ogni giorno',
     bento2Desc:
       'Schede nella barra superiore, 5 modalità di visualizzazione con zoom e anteprime, ricerca istantanea, anteprima, navigazione nei file .zip, rinomina in blocco, cestino integrato e Drag & Drop OLE nativo con Annulla/Ripeti unificato.',

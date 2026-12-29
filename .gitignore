@@ -7,6 +7,9 @@ bower_components
 /.astro
 dist
 
+# Python bytecode
+__pycache__/
+
 # Test results
 test-results/
 playwright-report/

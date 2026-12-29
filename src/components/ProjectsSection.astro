@@ -1,0 +1,137 @@
+---
+import { getTranslations, type Locale } from '../data/i18n'
+import { getProjects } from '../data/projects'
+import {
+  FILTER_ARIA,
+  LANG_ICONS,
+  LANG_LIST_ARIA,
+  PLATFORM_ICONS,
+  PROJECT_BENTO_GROUPS,
+  PROJECT_FILTERS,
+  PROJECT_LANGUAGES
+} from '../data/portfolioIcons'
+
+interface Props {
+  locale: Locale
+  asPageTitle?: boolean
+}
+
+const { locale, asPageTitle = false } = Astro.props
+const t = getTranslations(locale)
+const projects = getProjects()
+
+const groups = PROJECT_BENTO_GROUPS.map((group) => ({
+  id: group.id,
+  label: group.label[locale],
+  projects: group.items.map((item) => {
+    const project = projects.find((entry) => entry.id === item.id)!
+    const langs = (PROJECT_LANGUAGES[item.id] ?? []).map((langId) => ({
+      id: langId,
+      ...LANG_ICONS[langId]
+    }))
+    return {
+      ...project,
+      span: item.span,
+      langs
+    }
+  })
+}))
+---
+
+<section
+  class:list={['hm-section', { 'hm-section--standalone': asPageTitle }]}
+  id="section-projects"
+  aria-labelledby="projects-heading"
+>
+  <div class="hm-section__head">
+    {
+      asPageTitle ? (
+        <h1 id="projects-heading">{t.headings.projects}</h1>
+      ) : (
+        <h2 id="projects-heading">{t.headings.projects}</h2>
+      )
+    }
+  </div>
+
+  <div class="hm-filter" role="group" aria-label={FILTER_ARIA[locale]}>
+    {
+      PROJECT_FILTERS.map((filter, index) => (
+        <button
+          type="button"
+          class:list={['hm-filter__btn', { 'is-active': index === 0 }]}
+          data-hm-filter={filter.id}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {filter.label[locale]}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    groups.map((group) => (
+      <div class="hm-group" data-hm-group={group.id}>
+        <div class="hm-group__head">
+          <h3>{group.label}</h3>
+        </div>
+        <div class="hm-bento">
+          {group.projects.map((project) => (
+            <article
+              class={`hm-card hm-card--span-${project.span}`}
+              data-hm-project={project.id}
+            >
+              <div class="hm-card__title-row">
+                <h3>{project.name}</h3>
+              </div>
+              <p class="hm-card__desc">
+                <Fragment set:html={project.description[locale]} />
+              </p>
+              <div class="hm-card__bar">
+                <div class="hm-icon-row">
+                  {project.links.map((link) => {
+                    const isExternal = link.href.startsWith('http')
+                    const label = t.linkLabels[link.type]
+                    return (
+                      <a
+                        class="hm-icon-btn hm-tip"
+                        data-website={link.type}
+                        href={link.href}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        aria-label={label}
+                        title={label}
+                        data-tooltip={label}
+                      >
+                        <Fragment
+                          set:html={
+                            PLATFORM_ICONS[link.type] ?? PLATFORM_ICONS.webpage
+                          }
+                        />
+                      </a>
+                    )
+                  })}
+                </div>
+                {project.langs.length > 0 && (
+                  <div class="hm-icon-row" aria-label={LANG_LIST_ARIA[locale]}>
+                    {project.langs.map((lang) => (
+                      <span
+                        class="hm-lang-icon hm-tip"
+                        tabindex="0"
+                        role="img"
+                        aria-label={lang.label}
+                        title={lang.label}
+                        data-tooltip={lang.label}
+                      >
+                        <Fragment set:html={lang.svg} />
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</section>

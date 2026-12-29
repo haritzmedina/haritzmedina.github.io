@@ -20,14 +20,29 @@ import {
   type CarouselController,
   type MobileMenuController
 } from './appLanding'
+import { scheduleImagePreload, type PreloadCandidate } from './assetPreloader'
 
 const LANG_STORAGE_KEY = 'eplayer-nova-lang'
 const THEME_STORAGE_KEY = 'eplayer-nova-theme'
+const THEME_MANIFEST_ID = 'ep-theme-manifest'
 
-type ShowcasePlatform = 'windows' | 'android'
+type ShowcasePlatform = 'pc' | 'mobile'
+
+interface ThemeAssetEntry {
+  src: string
+  srcset: string
+  sizes: string
+  fullSrc: string
+}
+
+type ThemeManifest = Partial<
+  Record<ShowcasePlatform, Record<string, Record<string, ThemeAssetEntry>>>
+>
 
 let currentLang: EplayerNovaLang = EP_DEFAULT_LANG
-let currentPlatform: ShowcasePlatform = 'windows'
+let currentPlatform: ShowcasePlatform = 'pc'
+let currentTheme: EpThemeId = 'midnight'
+let themeManifest: ThemeManifest = {}
 let menuController: MobileMenuController | null = null
 let carouselController: CarouselController | null = null
 
@@ -42,7 +57,7 @@ function refreshShowcaseLabels(): void {
   const translation = EP_TRANSLATIONS[currentLang]
   document
     .querySelectorAll<HTMLButtonElement>(
-      '[data-carousel-dot][data-platform="windows"]'
+      '[data-carousel-dot][data-platform="pc"]'
     )
     .forEach((dot, index) => {
       const item = translation.showcase.items[index]
@@ -55,7 +70,7 @@ function refreshShowcaseLabels(): void {
     })
   document
     .querySelectorAll<HTMLButtonElement>(
-      '[data-carousel-dot][data-platform="android"]'
+      '[data-carousel-dot][data-platform="mobile"]'
     )
     .forEach((dot, index) => {
       const item = translation.androidShowcase[index]
@@ -72,12 +87,52 @@ function isThemeId(value: string | null): value is EpThemeId {
   return Boolean(value) && EP_THEMES.some((theme) => theme.id === value)
 }
 
-function themeScreenshotSrc(
-  platform: ShowcasePlatform,
-  themeId: EpThemeId,
-  file: string
-): string {
-  return `/eplayer-nova/themes/${platform}/${themeId}/${file}`
+function readThemeManifest(): ThemeManifest {
+  const element = document.getElementById(THEME_MANIFEST_ID)
+  const raw = element?.textContent?.trim()
+  if (!raw) return {}
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return {}
+    return parsed as ThemeManifest
+  } catch {
+    return {}
+  }
+}
+
+function scheduleThemePreload(): void {
+  const candidates: PreloadCandidate[] = []
+  const otherPlatform: ShowcasePlatform =
+    currentPlatform === 'pc' ? 'mobile' : 'pc'
+
+  const activePlatformThemes = themeManifest[currentPlatform]
+  if (activePlatformThemes) {
+    for (const theme of EP_THEMES) {
+      if (theme.id === currentTheme) continue
+      const files = activePlatformThemes[theme.id]
+      if (!files) continue
+      for (const entry of Object.values(files)) {
+        candidates.push({
+          src: entry.src,
+          srcset: entry.srcset,
+          sizes: entry.sizes
+        })
+      }
+    }
+  }
+
+  const otherPlatformFiles = themeManifest[otherPlatform]?.[currentTheme]
+  if (otherPlatformFiles) {
+    for (const entry of Object.values(otherPlatformFiles)) {
+      candidates.push({
+        src: entry.src,
+        srcset: entry.srcset,
+        sizes: entry.sizes
+      })
+    }
+  }
+
+  scheduleImagePreload(candidates)
 }
 
 function updateThemeScreenshots(themeId: EpThemeId): void {
@@ -89,21 +144,25 @@ function updateThemeScreenshots(themeId: EpThemeId): void {
       )
       const platform = slide?.dataset.platform
       const file = image.dataset.epThemeFile
-      if ((platform !== 'windows' && platform !== 'android') || !file) return
+      if ((platform !== 'pc' && platform !== 'mobile') || !file) return
 
-      const src = themeScreenshotSrc(platform, themeId, file)
-      image.src = src
-      image.removeAttribute('srcset')
+      const entry = themeManifest[platform]?.[themeId]?.[file]
+      if (!entry) return
+
+      image.sizes = entry.sizes
+      image.srcset = entry.srcset
+      image.src = entry.src
+      image.dataset.epThemeId = themeId
 
       const trigger = image.closest<HTMLElement>(
         '[data-lightbox-src], [data-full-src]'
       )
       if (trigger) {
         if (trigger.hasAttribute('data-lightbox-src')) {
-          trigger.dataset.lightboxSrc = src
+          trigger.dataset.lightboxSrc = entry.fullSrc
         }
         if (trigger.hasAttribute('data-full-src')) {
-          trigger.dataset.fullSrc = src
+          trigger.dataset.fullSrc = entry.fullSrc
         }
       }
     })
@@ -120,6 +179,13 @@ function applyEpTheme(themeId: EpThemeId): void {
 
   const theme = EP_THEMES.find((item) => item.id === themeId)
   if (theme) {
+    document.documentElement.dataset.epTheme = themeId
+    document.documentElement.dataset.theme = theme.mode
+    const themeColorMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]'
+    )
+    if (themeColorMeta) themeColorMeta.setAttribute('content', theme.bg)
+
     document
       .querySelectorAll<HTMLElement>('[data-ep-theme-name]')
       .forEach((element) => {
@@ -127,7 +193,9 @@ function applyEpTheme(themeId: EpThemeId): void {
       })
   }
 
+  currentTheme = themeId
   updateThemeScreenshots(themeId)
+  scheduleThemePreload()
 
   if (carouselController && carouselController.getIndex() >= 2) {
     carouselController.goTo(0)
@@ -185,6 +253,7 @@ function applyPlatform(platform: ShowcasePlatform): void {
   const root = document.getElementById('ep-carousel')
   if (root) root.dataset.platform = platform
   carouselController?.goTo(0)
+  scheduleThemePreload()
 }
 
 function initShowcase(): void {
@@ -198,7 +267,24 @@ function initShowcase(): void {
     .forEach((button) => {
       button.addEventListener('click', () => {
         const next = button.dataset.epPlatform
-        if (next === 'windows' || next === 'android') applyPlatform(next)
+        if (next === 'pc' || next === 'mobile') applyPlatform(next)
+      })
+    })
+
+  document
+    .querySelectorAll<HTMLElement>('[data-carousel-slide][data-platform]')
+    .forEach((slide) => {
+      slide.addEventListener('click', (event) => {
+        if (currentPlatform !== 'mobile') return
+        const target = event.target
+        if (
+          target instanceof Element &&
+          target.closest('[data-lightbox-src]')
+        ) {
+          return
+        }
+        const index = Number(slide.dataset.slideIndex)
+        if (Number.isInteger(index)) carouselController?.goTo(index)
       })
     })
 
@@ -260,6 +346,7 @@ function initLanguage(): void {
 }
 
 function init(): void {
+  themeManifest = readThemeManifest()
   menuController = initMobileMenu(() => ({
     open: t('menuOpenAria'),
     close: t('menuCloseAria')

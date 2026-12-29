@@ -9,6 +9,7 @@ import {
   NOVASYNC_TRANSLATIONS
 } from '../../data/apps/novasync'
 import { SITE_URL } from '../../data/site'
+import { getAppLandingDiscovery } from '../../data/aiDiscovery'
 import shot1 from '../../assets/apps/novasync/01_overview.png'
 import shot2 from '../../assets/apps/novasync/02_jobs.png'
 import shot3 from '../../assets/apps/novasync/03_connections.png'
@@ -16,11 +17,13 @@ import shot4 from '../../assets/apps/novasync/04_history.png'
 
 const lang = NOVASYNC_DEFAULT_LANG
 const t = NOVASYNC_TRANSLATIONS[lang]
+const discovery = getAppLandingDiscovery('novasync')
 const ogImage = `${SITE_URL}/novasync/og.webp`
 const galleryItems = [shot1, shot2, shot3, shot4]
 ---
 
 <AppLandingLayout
+  {...discovery}
   lang={lang}
   appClass="app-novasync"
   title={t.pageTitle}
@@ -49,7 +52,12 @@ const galleryItems = [shot1, shot2, shot3, shot4]
     { href: '#showcase', label: t.navShowcase, i18nKey: 'navShowcase' },
     { href: '#features', label: t.navFeatures, i18nKey: 'navFeatures' },
     { href: '#security', label: t.navSecurity, i18nKey: 'navSecurity' },
-    { href: '#download', label: t.navDownload, i18nKey: 'navDownload' }
+    {
+      href: '#download',
+      label: t.navDownload,
+      i18nKey: 'navDownload',
+      cta: true
+    }
   ]}
   showLangSelect={true}
   langOptions={NOVASYNC_LANG_OPTIONS}

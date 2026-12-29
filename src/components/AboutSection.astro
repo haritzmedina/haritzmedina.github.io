@@ -1,0 +1,65 @@
+---
+import { getAboutContent } from '../data/about'
+import type { Locale } from '../data/i18n'
+import {
+  ABOUT_SUMMARY,
+  TRAJECTORY,
+  TRAJECTORY_TITLE
+} from '../data/portfolioIcons'
+
+interface Props {
+  locale: Locale
+  asPageTitle?: boolean
+}
+
+const { locale, asPageTitle = false } = Astro.props
+const about = getAboutContent(locale)
+const paragraphs = ABOUT_SUMMARY[locale]
+const trajectoryHeading = TRAJECTORY_TITLE[locale]
+---
+
+<section
+  class:list={['hm-section', { 'hm-section--standalone': asPageTitle }]}
+  id="section-about"
+  aria-labelledby="about-heading"
+>
+  <div class="hm-section__head">
+    {
+      asPageTitle ? (
+        <h1 id="about-heading">{about.heading}</h1>
+      ) : (
+        <h2 id="about-heading">{about.heading}</h2>
+      )
+    }
+  </div>
+
+  <div class="hm-about">
+    <div class="hm-copy">
+      {
+        paragraphs.map((paragraph) => (
+          <p>
+            <Fragment set:html={paragraph} />
+          </p>
+        ))
+      }
+    </div>
+
+    <div class="hm-timeline-panel">
+      <p class="hm-panel-title">{trajectoryHeading}</p>
+      <ol class="hm-timeline">
+        {
+          TRAJECTORY.map((item) => (
+            <li class={`hm-timeline__item hm-timeline__item--${item.kind}`}>
+              <span class="hm-timeline__period">{item.period[locale]}</span>
+              <div>
+                <h3>{item.title[locale]}</h3>
+                <p class="hm-timeline__place">{item.place[locale]}</p>
+                <p>{item.detail[locale]}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>

@@ -27,7 +27,9 @@ export interface SimpleBtcTranslation {
   brandAria: string
   navAria: string
   navProjects: string
+  navGallery: string
   navFeatures: string
+  navDownload: string
   navPrivacy: string
   navAbout: string
   menuOpenAria: string
@@ -59,6 +61,15 @@ export interface SimpleBtcTranslation {
     title: string
     items: SimpleBtcFeature[]
   }
+  download: {
+    kicker: string
+    title: string
+    subtitle: string
+    statusLabel: string
+    cardTitle: string
+    cardDesc: string
+    cta: string
+  }
 }
 
 export const SIMPLE_BTC_TRANSLATIONS: Record<
@@ -74,7 +85,9 @@ export const SIMPLE_BTC_TRANSLATIONS: Record<
     brandAria: 'SimpleBTC, home',
     navAria: 'Main navigation',
     navProjects: 'Projects',
+    navGallery: 'Screenshots',
     navFeatures: 'Features',
+    navDownload: 'Download',
     navPrivacy: 'Privacy',
     navAbout: 'About',
     menuOpenAria: 'Open menu',
@@ -141,6 +154,17 @@ export const SIMPLE_BTC_TRANSLATIONS: Record<
           desc: 'Private keys are generated locally and guarded by hardware-backed Android Keystore and biometric authentication. You hold complete self-custody with BIP-39 backup.'
         }
       ]
+    },
+    download: {
+      kicker: 'Download',
+      title: 'Coming soon to Google Play',
+      subtitle:
+        'SimpleBTC is almost ready for Android. The first public release will be available on Google Play.',
+      statusLabel: 'Coming soon',
+      cardTitle: 'Android · Google Play',
+      cardDesc:
+        'A non-custodial Bitcoin and Lightning wallet built for everyday payments. The Google Play listing is on its way.',
+      cta: 'Coming soon'
     }
   },
   es: {
@@ -152,7 +176,9 @@ export const SIMPLE_BTC_TRANSLATIONS: Record<
     brandAria: 'SimpleBTC, inicio',
     navAria: 'Navegación principal',
     navProjects: 'Proyectos',
+    navGallery: 'Capturas',
     navFeatures: 'Funciones',
+    navDownload: 'Descargar',
     navPrivacy: 'Privacidad',
     navAbout: 'Sobre mí',
     menuOpenAria: 'Abrir menú',
@@ -219,6 +245,17 @@ export const SIMPLE_BTC_TRANSLATIONS: Record<
           desc: 'Las claves privadas se generan localmente y están protegidas por el Android Keystore respaldado por hardware y la autenticación biométrica. Conservas la autocustodia completa con copia de seguridad BIP-39.'
         }
       ]
+    },
+    download: {
+      kicker: 'Descarga',
+      title: 'Muy pronto en Google Play',
+      subtitle:
+        'SimpleBTC está casi listo para Android. La primera versión pública estará disponible en Google Play.',
+      statusLabel: 'Próximamente',
+      cardTitle: 'Android · Google Play',
+      cardDesc:
+        'Un monedero de Bitcoin y Lightning sin custodia pensado para pagos cotidianos. La ficha de Google Play llegará próximamente.',
+      cta: 'Próximamente'
     }
   },
   eu: {
@@ -230,7 +267,9 @@ export const SIMPLE_BTC_TRANSLATIONS: Record<
     brandAria: 'SimpleBTC, hasiera',
     navAria: 'Nabigazio nagusia',
     navProjects: 'Proiektuak',
+    navGallery: 'Pantaila-argazkiak',
     navFeatures: 'Funtzioak',
+    navDownload: 'Deskargatu',
     navPrivacy: 'Pribatutasuna',
     navAbout: 'Niri buruz',
     menuOpenAria: 'Ireki menua',
@@ -297,6 +336,17 @@ export const SIMPLE_BTC_TRANSLATIONS: Record<
           desc: 'Gako pribatuak tokian bertan sortzen dira eta hardwareak babestutako Android Keystore eta autentifikazio biometrikoaren bidez gordetzen dira. Autozaintza osoa duzu BIP-39 segurtasun-kopiarekin.'
         }
       ]
+    },
+    download: {
+      kicker: 'Deskarga',
+      title: 'Laster Google Play-n',
+      subtitle:
+        'SimpleBTC ia prest dago Android-erako. Lehen argitalpen publikoa Google Play-n egongo da eskuragarri.',
+      statusLabel: 'Laster',
+      cardTitle: 'Android · Google Play',
+      cardDesc:
+        'Eguneroko ordainketetarako pentsatutako Bitcoin eta Lightning zorroa, zaintzarik gabea. Google Play-ko fitxa laster iritsiko da.',
+      cta: 'Laster'
     }
   }
 }

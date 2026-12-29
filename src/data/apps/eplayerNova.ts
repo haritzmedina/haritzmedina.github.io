@@ -134,7 +134,7 @@ export const EP_THEMES: EpTheme[] = [
 
 export type EpThemeId = EpTheme['id']
 
-export const EP_FEATURE_ICONS = ['✨', '🎤', '🎵', '🏷️', '☁️'] as const
+export const EP_FEATURE_ICONS = ['🌐', '✨', '🎤', '🎵', '🏷️'] as const
 
 export interface EpGalleryItem {
   tab: string
@@ -190,6 +190,8 @@ export interface EplayerNovaTranslation {
   carouselNext: string
   showcaseThemeLabel: string
   showcasePlatformLabel: string
+  platformPc: string
+  platformMobile: string
   hero: {
     title1: string
     title2: string
@@ -226,9 +228,9 @@ export interface EplayerNovaTranslation {
 export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
   {
     en: {
-      pageTitle: 'EPlayer Nova — Local-First Cross-Platform Music Player',
+      pageTitle: 'EPlayer Nova — Ubiquitous Local-First Music Player',
       pageDescription:
-        'EPlayer Nova is an open-source, local-first cross-platform music player for Windows, Android, Wear OS, Linux, and Web featuring 3D audio visualizers, Lyrics Studio, metadata editing, and Google Drive sync.',
+        'EPlayer Nova is an open-source, local-first music player with private Google Drive sync across Windows, Android, Wear OS, Linux and web, plus 3D visualizers, synced lyrics and tag editing.',
       ogImageAlt: 'EPlayer Nova screenshot with the Cyberpunk City visualizer',
       brandAria: 'EPlayer Nova, home',
       navAria: 'Main navigation',
@@ -254,17 +256,19 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: 'Next screenshot',
       showcaseThemeLabel: 'Theme',
       showcasePlatformLabel: 'Preview platform',
+      platformPc: 'PC',
+      platformMobile: 'Mobile',
       hero: {
         title1: 'Your music library,',
-        title2: 'fast and simple',
+        title2: 'everywhere you go',
         subtitle:
-          'A high-performance, privacy-first music player built with Flutter. Pair your local FLAC & MP3 collection with 3D audio-reactive visualizers, Lyrics Studio, built-in tag editing, and optional Google Drive sync.',
+          'Your ubiquitous music player: resume your library and playback across PC, mobile, web and Wear OS — even on a run without your phone — privately synced with Google Drive.',
         storeCta: 'Get it from Microsoft Store',
         githubCta: 'View on GitHub',
         stats: [
-          { value: '9+ Formats', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 Visualizers', label: 'GLSL & 3D Voxel' },
-          { value: '11 Languages', label: '& 8 Material 3 Themes' }
+          { value: 'PC · Mobile · Web · Wear OS', label: 'One library' },
+          { value: '8 Visualizers & Lyrics', label: '3D & karaoke' },
+          { value: 'Google Drive Sync', label: 'Private & local-first' }
         ]
       },
       showcase: {
@@ -274,32 +278,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'Library',
             title: 'Library',
-            desc: 'Fast paginated local library with instant search, smart suggestions, and album art caching.',
-            alt: 'EPlayer Nova Library view with thousands of local tracks and instant search'
+            desc: 'Fast local library with instant search and album art cache.',
+            alt: 'EPlayer Nova Library view with local tracks and instant search'
           },
           {
             tab: 'Now Playing',
             title: 'Now Playing',
-            desc: 'Distraction-free Now Playing stage with dynamic queues, keyboard shortcuts, and native Windows SMTC.',
-            alt: 'EPlayer Nova Now Playing screen with album cover art and playback controls'
+            desc: 'Focused player with queue, shortcuts and Windows SMTC.',
+            alt: 'EPlayer Nova Now Playing screen with album art and controls'
           },
           {
             tab: 'Synced Lyrics',
             title: 'Synced Lyrics Visualizer',
-            desc: 'Karaoke-style synchronized LRC lyrics powered by Lyrics Studio with interactive timing editor and multi-source fetch.',
-            alt: 'EPlayer Nova Synced Lyrics karaoke visualizer'
+            desc: 'Karaoke-style synced LRC lyrics with an interactive timing editor.',
+            alt: 'EPlayer Nova synced lyrics karaoke visualizer'
           },
           {
             tab: 'Cyberpunk City',
             title: 'Cyberpunk City Visualizer',
-            desc: 'Neon synthwave streetscape reacting to bass, beats, and frequency bands in real time.',
-            alt: 'EPlayer Nova Cyberpunk City 3D audio-reactive visualizer'
+            desc: 'Neon synthwave city reacting to bass and beats in real time.',
+            alt: 'EPlayer Nova Cyberpunk City 3D audio visualizer'
           },
           {
             tab: 'Procedural World 3D',
             title: 'Procedural World 3D',
-            desc: 'Real-time 3D voxel terrain generator with cubes, rivers, trees, and atmospheric lighting synced to your music.',
-            alt: 'EPlayer Nova Procedural World 3D voxel audio visualizer'
+            desc: 'Voxel terrain with rivers, trees and music-synced lighting.',
+            alt: 'EPlayer Nova Procedural World 3D voxel visualizer'
           }
         ]
       },
@@ -307,56 +311,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'Library',
           title: 'Library',
-          desc: 'Your local music collection in a clean, fast mobile layout with instant search and album artwork.',
-          alt: 'EPlayer Nova Android Library screen showing local tracks'
+          desc: 'Local music in a clean, fast mobile layout.',
+          alt: 'EPlayer Nova mobile Library screen'
         },
         {
           tab: 'Now Playing',
           title: 'Now Playing',
-          desc: 'Album art, playback controls, and queue access in a focused mobile player.',
-          alt: 'EPlayer Nova Android Now Playing screen with album art and controls'
+          desc: 'Album art, playback controls and queue on mobile.',
+          alt: 'EPlayer Nova mobile Now Playing screen'
         },
         {
           tab: 'Synced Lyrics',
           title: 'Synced Lyrics',
-          desc: 'Karaoke-style synchronized lyrics that follow every line on your phone.',
-          alt: 'EPlayer Nova Android Synced Lyrics screen'
+          desc: 'Karaoke-style lyrics following every line on your phone.',
+          alt: 'EPlayer Nova mobile synced lyrics screen'
         }
       ],
       features: {
         kicker: 'Built for Music Lovers',
         title: 'Everything your local library deserves',
         subtitle:
-          'Engineered for speed on large collections without compromising visual polish or privacy.',
+          'Fast on large collections, private by design and polished everywhere.',
         items: [
           {
-            title: '8 Real-Time Audio Visualizers',
-            desc: 'Switch on the fly between Procedural World 3D (voxel terrain), Cyberpunk City, Audio Surf 3D, Synced Lyrics, GLSL Audio Tunnel, Particle Pulse, and precision frequency spectrums driven by cached acoustic timelines.',
+            title: 'Ubiquitous Playback & Drive Sync',
+            desc: 'Resume your library and playback across PC, mobile, web and Wear OS — even on a run without your phone — privately synced with Google Drive.',
+            chips: ['PC', 'Mobile', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 Real-Time Visualizers',
+            desc: 'Switch between Procedural World 3D, Cyberpunk City, Audio Surf 3D, synced lyrics and GLSL shaders.',
             chips: [
               'Procedural World 3D',
               'Cyberpunk City',
               'Audio Surf 3D',
-              'GLSL Shaders'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio & Synced LRC',
-            desc: 'Read karaoke-style synced lyrics, fine-tune line timestamps interactively, preview matches across sources, or bulk-download missing lyrics for your entire library with smart throttling.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Timing Editor']
+            desc: 'Read karaoke lyrics, edit timestamps and bulk-fetch missing lyrics.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'Native Audio Engine',
-            desc: 'Play MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA, and AIFF with Windows Explorer file associations, SMTC lock-screen controls, Android MediaSession, and Bluetooth AVRCP.',
+            desc: 'Plays MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA and AIFF with native media controls.',
             chips: []
           },
           {
-            title: 'ID3 / Vorbis Tag Editor',
-            desc: 'Fix titles, artists, albums, and metadata right inside the app, with optional online lookup powered by MusicBrainz, Discogs, and AcoustID fingerprinting.',
-            chips: []
-          },
-          {
-            title: 'Drive Sync & Last.fm',
-            desc: 'Sync playlists, favorites, play counts, lyrics, and settings across devices via Google Drive App Data, export portable <code>.epbak</code> archives, and enable optional Last.fm scrobbling.',
+            title: 'Tag Editor & Last.fm',
+            desc: 'Fix ID3/Vorbis tags in-app and optionally scrobble to Last.fm.',
             chips: []
           }
         ]
@@ -364,61 +368,60 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'Privacy-First & Google Drive Transparency',
         intro:
-          'EPlayer Nova is engineered so your music files and listening history stay under your control. There are no ads, no analytics SDKs, and no developer-owned cloud servers.',
+          'Your music and history stay yours — no ads, analytics SDKs or developer servers.',
         items: [
           {
-            title: 'Isolated App Data Storage',
-            desc: 'Optional Google Drive sync stores delta files exclusively in your private Application Data folder (<code>spaces=appDataFolder</code>), hidden from other apps.'
+            title: 'Isolated App Data',
+            desc: 'Drive sync stores delta files only in your private app folder (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Strict Scope Boundaries',
-            desc: 'Requests only <code>drive.appdata</code> and <code>drive.file</code>. EPlayer Nova cannot view, scan, or modify any of your personal Google Drive documents or photos.'
+            title: 'Minimal Scopes',
+            desc: 'Requests only <code>drive.appdata</code> and <code>drive.file</code>, never your personal files.'
           },
           {
             title: 'Audio Stays Local',
-            desc: 'Your MP3/FLAC files are never uploaded. Only portable metadata, playlists, lyrics, and compressed visualizer timelines sync when enabled.'
+            desc: 'MP3/FLAC files are never uploaded; only metadata, playlists, lyrics and visualizer timelines sync.'
           },
           {
             title: 'Full Control',
-            desc: 'Disconnect Google Drive or Last.fm anytime in Settings, or revoke access directly in your Google Account security settings.'
+            desc: 'Disconnect Drive or Last.fm anytime in Settings, or revoke access in Google.'
           }
         ]
       },
       download: {
         kicker: 'Availability',
-        title: 'Available on Windows today, expanding everywhere',
+        title: 'Available today on Windows, everywhere soon',
         subtitle:
-          'Install the official Windows release now from the Microsoft Store. Android, Wear OS, and Linux store releases are in progress.',
+          'Install on Windows today; Android & Wear OS are coming soon, and Web & Linux are on GitHub.',
         platforms: [
           {
             status: 'live',
             statusLabel: 'Available Now',
             title: 'Windows 10 / 11',
-            desc: 'Official MSIX package on Microsoft Store with native SMTC, file associations, and automatic updates.',
+            desc: 'Official MSIX on Microsoft Store with native SMTC and auto-updates.',
             cta: 'Download on Microsoft Store'
           },
           {
             status: 'soon',
             statusLabel: 'Coming Soon',
             title: 'Android & Wear OS',
-            desc: 'Currently completing Google Play testing. Includes native MediaSession, Bluetooth AVRCP, and standalone offline Wear OS playback.',
+            desc: 'Google Play — soon, with standalone offline playback on Wear OS.',
             cta: 'Google Play — Soon'
           },
           {
             status: 'soon',
             statusLabel: 'Coming Soon',
-            title: 'Linux Desktop',
-            desc: 'Native GTK build with MPRIS media controls, hardware keys, and Snap packaging in preparation.',
-            cta: 'Source on GitHub'
+            title: 'Web & Linux',
+            desc: 'Web access and native Linux build from GitHub.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     es: {
-      pageTitle:
-        'EPlayer Nova — Reproductor de música local-first multiplataforma',
+      pageTitle: 'EPlayer Nova — Reproductor de música ubicuo local-first',
       pageDescription:
-        'EPlayer Nova es un reproductor de música multiplataforma, de código abierto y local-first para Windows, Android, Wear OS, Linux y Web, con visualizadores de audio 3D, Lyrics Studio, edición de metadatos y sincronización privada con Google Drive.',
+        'EPlayer Nova es un reproductor de música de código abierto y local-first con sincronización privada en Google Drive para Windows, Android, Wear OS, Linux y web, visualizadores 3D, letras sincronizadas y edición de etiquetas.',
       ogImageAlt: 'Captura de EPlayer Nova con el visualizador Cyberpunk City',
       brandAria: 'EPlayer Nova, inicio',
       navAria: 'Navegación principal',
@@ -444,17 +447,22 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: 'Captura siguiente',
       showcaseThemeLabel: 'Tema',
       showcasePlatformLabel: 'Plataforma de vista previa',
+      platformPc: 'PC',
+      platformMobile: 'Móvil',
       hero: {
         title1: 'Tu música local,',
-        title2: 'rápida y sin distracciones',
+        title2: 'en todas partes',
         subtitle:
-          'Un reproductor de música de alto rendimiento y centrado en la privacidad, creado con Flutter. Combina tu colección local de FLAC y MP3 con visualizadores 3D reactivos al audio, Lyrics Studio, edición de etiquetas integrada y sincronización opcional con Google Drive.',
+          'Tu reproductor de música ubicuo: retoma tu biblioteca y tu reproducción en PC, móvil, web y Wear OS —incluso saliendo a correr sin el móvil— con sincronización privada en Google Drive.',
         storeCta: 'Obtener en Microsoft Store',
         githubCta: 'Ver en GitHub',
         stats: [
-          { value: '9+ formatos', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 visualizadores', label: 'GLSL y Voxel 3D' },
-          { value: '11 idiomas', label: 'y 8 temas Material 3' }
+          { value: 'PC · Móvil · Web · Wear OS', label: 'Una biblioteca' },
+          { value: '8 visualizadores y letras', label: '3D y karaoke' },
+          {
+            value: 'Sincronización con Drive',
+            label: 'Privada y local-first'
+          }
         ]
       },
       showcase: {
@@ -464,32 +472,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'Biblioteca',
             title: 'Biblioteca',
-            desc: 'Biblioteca local rápida y paginada con búsqueda instantánea, sugerencias inteligentes y caché de carátulas de álbum.',
-            alt: 'Vista de Biblioteca de EPlayer Nova con miles de pistas locales y búsqueda instantánea'
+            desc: 'Biblioteca local rápida con búsqueda instantánea y caché de carátulas.',
+            alt: 'Vista de Biblioteca de EPlayer Nova con pistas locales y búsqueda instantánea'
           },
           {
             tab: 'Reproduciendo',
             title: 'Reproduciendo ahora',
-            desc: 'Escenario de reproducción sin distracciones con colas dinámicas, atajos de teclado y SMTC nativo de Windows.',
-            alt: 'Pantalla Reproduciendo ahora de EPlayer Nova con carátula de álbum y controles de reproducción'
+            desc: 'Reproductor enfocado con cola, atajos y SMTC de Windows.',
+            alt: 'Pantalla Reproduciendo ahora de EPlayer Nova con carátula y controles'
           },
           {
             tab: 'Letras sincronizadas',
             title: 'Visualizador de letras sincronizadas',
-            desc: 'Letras LRC sincronizadas al estilo karaoke con Lyrics Studio, editor interactivo de tiempos y búsqueda en múltiples fuentes.',
+            desc: 'Letras LRC sincronizadas estilo karaoke con editor de tiempos interactivo.',
             alt: 'Visualizador de letras sincronizadas estilo karaoke de EPlayer Nova'
           },
           {
             tab: 'Ciudad Cyberpunk',
             title: 'Visualizador Ciudad Cyberpunk',
-            desc: 'Paisaje urbano synthwave de neón que reacciona en tiempo real a graves, ritmos y bandas de frecuencia.',
+            desc: 'Ciudad synthwave de neón que reacciona a graves y ritmos en tiempo real.',
             alt: 'Visualizador 3D Ciudad Cyberpunk de EPlayer Nova reactivo al audio'
           },
           {
             tab: 'Mundo procedural 3D',
             title: 'Mundo procedural 3D',
-            desc: 'Generador de terreno voxel 3D en tiempo real con cubos, ríos, árboles e iluminación atmosférica sincronizado con tu música.',
-            alt: 'Visualizador de audio voxel Mundo procedural 3D de EPlayer Nova'
+            desc: 'Terreno voxel con ríos, árboles e iluminación sincronizada con tu música.',
+            alt: 'Visualizador voxel Mundo procedural 3D de EPlayer Nova'
           }
         ]
       },
@@ -497,56 +505,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'Biblioteca',
           title: 'Biblioteca',
-          desc: 'Tu colección local de música en una interfaz móvil limpia y rápida, con búsqueda instantánea y carátulas.',
-          alt: 'Pantalla Biblioteca de EPlayer Nova en Android con pistas locales'
+          desc: 'Tu música local en una interfaz móvil limpia y rápida.',
+          alt: 'Pantalla Biblioteca de EPlayer Nova en móvil'
         },
         {
           tab: 'Reproduciendo',
           title: 'Reproduciendo ahora',
-          desc: 'Carátula, controles de reproducción y cola en un reproductor móvil enfocado.',
-          alt: 'Pantalla Reproduciendo ahora de EPlayer Nova en Android con carátula y controles'
+          desc: 'Carátula, controles y cola en un reproductor móvil enfocado.',
+          alt: 'Pantalla Reproduciendo ahora de EPlayer Nova en móvil'
         },
         {
           tab: 'Letras sincronizadas',
           title: 'Letras sincronizadas',
-          desc: 'Letras sincronizadas al estilo karaoke que siguen cada línea en tu teléfono.',
-          alt: 'Pantalla de letras sincronizadas de EPlayer Nova en Android'
+          desc: 'Letras estilo karaoke que siguen cada línea en tu teléfono.',
+          alt: 'Pantalla de letras sincronizadas de EPlayer Nova en móvil'
         }
       ],
       features: {
         kicker: 'Hecho para amantes de la música',
         title: 'Todo lo que tu biblioteca local merece',
         subtitle:
-          'Diseñado para funcionar con rapidez en colecciones grandes sin renunciar al acabado visual ni a la privacidad.',
+          'Rápido con colecciones grandes, privado por diseño y cuidado en todas partes.',
         items: [
           {
-            title: '8 visualizadores de audio en tiempo real',
-            desc: 'Cambia al instante entre Mundo procedural 3D (terreno voxel), Ciudad Cyberpunk, Audio Surf 3D, Letras sincronizadas, Túnel de audio GLSL, Pulso de partículas y espectros de frecuencia de precisión impulsados por líneas de tiempo acústicas en caché.',
+            title: 'Reproducción ubicua y sincronización con Drive',
+            desc: 'Retoma tu biblioteca y tu reproducción en PC, móvil, web y Wear OS —incluso corriendo sin el móvil— con sincronización privada en Google Drive.',
+            chips: ['PC', 'Móvil', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 visualizadores en tiempo real',
+            desc: 'Cambia entre Mundo procedural 3D, Ciudad Cyberpunk, Audio Surf 3D, letras sincronizadas y shaders GLSL.',
             chips: [
               'Mundo procedural 3D',
               'Ciudad Cyberpunk',
               'Audio Surf 3D',
-              'Shaders GLSL'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio y LRC sincronizado',
-            desc: 'Lee letras sincronizadas al estilo karaoke, ajusta los tiempos de cada línea de forma interactiva, previsualiza coincidencias entre fuentes o descarga en bloque las letras que faltan para toda tu biblioteca con límites inteligentes.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Editor de tiempos']
+            desc: 'Lee letras karaoke, ajusta tiempos y descarga en bloque las que falten.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'Motor de audio nativo',
-            desc: 'Reproduce MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA y AIFF con asociaciones de archivos del Explorador de Windows, controles de pantalla de bloqueo SMTC, Android MediaSession y Bluetooth AVRCP.',
+            desc: 'Reproduce MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA y AIFF con controles multimedia nativos.',
             chips: []
           },
           {
-            title: 'Editor de etiquetas ID3 / Vorbis',
-            desc: 'Corrige títulos, artistas, álbumes y metadatos directamente en la aplicación, con búsqueda opcional en línea impulsada por MusicBrainz, Discogs y huellas AcoustID.',
-            chips: []
-          },
-          {
-            title: 'Sincronización con Drive y Last.fm',
-            desc: 'Sincroniza listas de reproducción, favoritos, contadores de reproducción, letras y ajustes entre dispositivos mediante Google Drive App Data, exporta archivos portables <code>.epbak</code> y activa opcionalmente el scrobbling de Last.fm.',
+            title: 'Editor de etiquetas y Last.fm',
+            desc: 'Corrige etiquetas ID3/Vorbis en la app y activa Last.fm si quieres.',
             chips: []
           }
         ]
@@ -554,61 +562,60 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'Privacidad ante todo y transparencia con Google Drive',
         intro:
-          'EPlayer Nova está diseñado para que tus archivos de música y tu historial de escucha permanezcan bajo tu control. Sin anuncios, sin SDK de analítica y sin servidores en la nube del desarrollador.',
+          'Tu música y tu historial son tuyos: sin anuncios, sin SDK de analítica y sin servidores del desarrollador.',
         items: [
           {
-            title: 'Almacenamiento aislado de datos de la app',
-            desc: 'La sincronización opcional con Google Drive guarda los archivos delta exclusivamente en tu carpeta privada de datos de la aplicación (<code>spaces=appDataFolder</code>), oculta para otras aplicaciones.'
+            title: 'Datos aislados de la app',
+            desc: 'La sincronización guarda los delta solo en tu carpeta privada (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Límites estrictos de permisos',
-            desc: 'Solo solicita <code>drive.appdata</code> y <code>drive.file</code>. EPlayer Nova no puede ver, escanear ni modificar ninguno de tus documentos o fotos personales de Google Drive.'
+            title: 'Permisos mínimos',
+            desc: 'Solo solicita <code>drive.appdata</code> y <code>drive.file</code>, nunca tus archivos personales.'
           },
           {
-            title: 'El audio permanece en local',
-            desc: 'Tus archivos MP3/FLAC nunca se suben. Solo se sincronizan metadatos portables, listas de reproducción, letras y líneas de tiempo comprimidas de visualizadores cuando se activa.'
+            title: 'El audio es local',
+            desc: 'Los MP3/FLAC nunca se suben; solo se sincronizan metadatos, listas, letras y líneas de visualizadores.'
           },
           {
             title: 'Control total',
-            desc: 'Desconecta Google Drive o Last.fm en cualquier momento desde Ajustes, o revoca el acceso directamente en la configuración de seguridad de tu cuenta de Google.'
+            desc: 'Desconecta Drive o Last.fm en Ajustes o revoca el acceso desde Google.'
           }
         ]
       },
       download: {
         kicker: 'Disponibilidad',
-        title: 'Disponible hoy en Windows, expandiéndose a todas partes',
+        title: 'Disponible hoy en Windows, pronto en todas partes',
         subtitle:
-          'Instala ya la versión oficial para Windows desde Microsoft Store. Las versiones para Android, Wear OS y Linux están en camino.',
+          'Instala hoy en Windows; Android y Wear OS llegan pronto, y Web y Linux están en GitHub.',
         platforms: [
           {
             status: 'live',
             statusLabel: 'Disponible ahora',
             title: 'Windows 10 / 11',
-            desc: 'Paquete MSIX oficial en Microsoft Store con SMTC nativo, asociaciones de archivos y actualizaciones automáticas.',
+            desc: 'MSIX oficial en Microsoft Store con SMTC nativo y actualizaciones automáticas.',
             cta: 'Descargar en Microsoft Store'
           },
           {
             status: 'soon',
             statusLabel: 'Próximamente',
             title: 'Android y Wear OS',
-            desc: 'Actualmente completando las pruebas de Google Play. Incluye MediaSession nativo, Bluetooth AVRCP y reproducción offline independiente en Wear OS.',
+            desc: 'Google Play — pronto, con reproducción offline autónoma en Wear OS.',
             cta: 'Google Play — Próximamente'
           },
           {
             status: 'soon',
             statusLabel: 'Próximamente',
-            title: 'Linux de escritorio',
-            desc: 'Compilación nativa GTK con controles multimedia MPRIS, teclas de hardware y empaquetado Snap en preparación.',
-            cta: 'Código en GitHub'
+            title: 'Web y Linux',
+            desc: 'Acceso web y compilación nativa para Linux desde GitHub.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     eu: {
-      pageTitle:
-        'EPlayer Nova — Local-first musika-erreproduzitzaile multiplataforma',
+      pageTitle: 'EPlayer Nova — Local-first musika-erreproduzitzaile ubikoa',
       pageDescription:
-        'EPlayer Nova kode irekiko eta local-first ikuspegiko musika-erreproduzitzaile multiplataforma da Windows, Android, Wear OS, Linux eta Web plataformetarako, 3D audio-bisualizatzaileekin, Lyrics Studio-rekin, metadatuen edizioarekin eta Google Drive sinkronizazio pribatuarekin.',
+        'EPlayer Nova kode irekiko eta local-first musika-erreproduzitzailea da, Google Drive sinkronizazio pribatuarekin Windows, Android, Wear OS, Linux eta web plataformetarako, 3D bisualizatzaileak, letra sinkronizatuak eta etiketa-edizioa barne.',
       ogImageAlt:
         'EPlayer Nova-ren pantaila-argazkia Cyberpunk City bisualizatzailearekin',
       brandAria: 'EPlayer Nova, hasiera',
@@ -635,17 +642,25 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: 'Hurrengo pantaila-argazkia',
       showcaseThemeLabel: 'Gaia',
       showcasePlatformLabel: 'Aurrebistako plataforma',
+      platformPc: 'PC',
+      platformMobile: 'Mugikorra',
       hero: {
         title1: 'Zure musika lokala,',
-        title2: 'azkarra eta distrakziorik gabea',
+        title2: 'nonahi zurekin',
         subtitle:
-          'Flutterrekin egindako errendimendu handiko eta pribatutasuna lehenesten duen musika-erreproduzitzailea. Lotu zure tokiko FLAC eta MP3 bilduma audioarekin bizi diren 3D bisualizatzaileekin, Lyrics Studio-rekin, etiketa-edizio integratuarekin eta aukerako Google Drive sinkronizazioarekin.',
+          'Zure musika-erreproduzitzaile ubikoa: berreskuratu liburutegia eta erreprodukzioa PC, mugikor, web eta Wear OS plataformetan —korrika egitera mugikorrik gabe atera arren ere— Google Drive-rekin modu pribatuan sinkronizatuta.',
         storeCta: 'Lortu Microsoft Store-n',
         githubCta: 'Ikusi GitHub-en',
         stats: [
-          { value: '9+ formatu', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 bisualizatzaile', label: 'GLSL eta 3D Voxel' },
-          { value: '11 hizkuntza', label: 'eta 8 Material 3 gaia' }
+          {
+            value: 'PC · Mugikorra · Web · Wear OS',
+            label: 'Liburutegi bakarra'
+          },
+          { value: '8 bisualizatzaile eta letra', label: '3D eta karaoke' },
+          {
+            value: 'Google Drive sinkronizazioa',
+            label: 'Pribatua eta local-first'
+          }
         ]
       },
       showcase: {
@@ -655,32 +670,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'Liburutegia',
             title: 'Liburutegia',
-            desc: 'Tokiko liburutegi azkarra eta orrikatua, berehalako bilaketarekin, iradokizun adimentsuekin eta album-azalen cachearekin.',
-            alt: 'EPlayer Nova-ren Liburutegia ikuspegia tokiko milaka pistekin eta berehalako bilaketarekin'
+            desc: 'Tokiko liburutegi azkarra, berehalako bilaketarekin eta azalen cachearekin.',
+            alt: 'EPlayer Nova-ren Liburutegia ikuspegia tokiko pistekin eta berehalako bilaketarekin'
           },
           {
             tab: 'Joaten',
             title: 'Une honetan jotzen',
-            desc: 'Kontzentrazioa galarazten ez duen erreprodukzio-atala, ilara dinamikoekin, teklatuko lasterbideekin eta Windows-eko SMTC natiboarekin.',
-            alt: 'EPlayer Nova-ren Une honetan jotzen pantaila album-azalarekin eta erreprodukzio-kontrolekin'
+            desc: 'Erreproduzitzaile kontzentratua ilararekin, lasterbideekin eta Windows SMTC-rekin.',
+            alt: 'EPlayer Nova-ren Une honetan jotzen pantaila azalarekin eta kontrolarekin'
           },
           {
             tab: 'Letra sinkronizatuak',
             title: 'Letra sinkronizatuen bisualizatzailea',
-            desc: 'Karaoke estiloko LRC letra sinkronizatuak Lyrics Studiorekin, denbora-marken editore interaktiboarekin eta hainbat iturritako bilaketarekin.',
+            desc: 'Karaoke estiloko LRC letra sinkronizatuak denbora-editore interaktiboarekin.',
             alt: 'EPlayer Nova-ren karaoke estiloko letra sinkronizatuen bisualizatzailea'
           },
           {
             tab: 'Cyberpunk hiria',
             title: 'Cyberpunk hiria bisualizatzailea',
-            desc: 'Neon synthwave kale-eszena, baxu, erritmo eta maiztasun-bandei denbora errealean erantzuten diena.',
-            alt: 'EPlayer Nova-ren Cyberpunk hiria 3D audio-bisualizatzaile erreaktiboa'
+            desc: 'Neon synthwave hiria, baxuei eta erritmoei denbora errealean erantzuten diena.',
+            alt: 'EPlayer Nova-ren Cyberpunk hiria 3D audio-bisualizatzailea'
           },
           {
             tab: '3D mundu prozedurala',
             title: '3D mundu prozedurala',
-            desc: 'Denbora errealeko 3D voxel-lurraren sortzailea, kubo, ibai, zuhaitz eta argiztapen atmosferikoekin zure musikarekin sinkronizatuta.',
-            alt: 'EPlayer Nova-ren 3D mundu prozedurala voxel audio-bisualizatzailea'
+            desc: 'Voxel-lurra ibai, zuhaitz eta musikarekin sinkronizatutako argiztapenarekin.',
+            alt: 'EPlayer Nova-ren 3D mundu prozedurala voxel bisualizatzailea'
           }
         ]
       },
@@ -688,56 +703,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'Liburutegia',
           title: 'Liburutegia',
-          desc: 'Zure tokiko musika-bilduma mugikorreko interfaze argi eta azkarrean, berehalako bilaketarekin eta azalekin.',
-          alt: 'EPlayer Nova-ren Liburutegia pantaila Android-en tokiko pistekin'
+          desc: 'Zure musika lokala mugikorreko interfaze argi eta azkarrean.',
+          alt: 'EPlayer Nova-ren Liburutegia pantaila mugikorrean'
         },
         {
           tab: 'Joaten',
           title: 'Une honetan jotzen',
-          desc: 'Azala, erreprodukzio-kontrolak eta ilara erreproduzitzaile mugikor kontzentratu batean.',
-          alt: 'EPlayer Nova-ren Une honetan jotzen pantaila Android-en azalarekin eta kontrolarekin'
+          desc: 'Azala, kontrolak eta ilara mugikorreko erreproduzitzaile kontzentratu batean.',
+          alt: 'EPlayer Nova-ren Une honetan jotzen pantaila mugikorrean'
         },
         {
           tab: 'Letra sinkronizatuak',
           title: 'Letra sinkronizatuak',
-          desc: 'Karaoke estiloko letra sinkronizatuak, lerro bakoitza zure telefonoan jarraitzen dutenak.',
-          alt: 'EPlayer Nova-ren letra sinkronizatuen pantaila Android-en'
+          desc: 'Karaoke estiloko letrak, telefonoan lerro bakoitza jarraitzen dutenak.',
+          alt: 'EPlayer Nova-ren letra sinkronizatuen pantaila mugikorrean'
         }
       ],
       features: {
         kicker: 'Musika-zaleentzat egina',
         title: 'Zure tokiko liburutegiak merezi duen guztia',
         subtitle:
-          'Bilduma handietan azkar ibiltzeko diseinatua, ikusmen-kalitateari eta pribatutasunari uko egin gabe.',
+          'Azkarra bilduma handietan, pribatua diseinuz eta zainduta nonahi.',
         items: [
           {
-            title: '8 denbora errealeko audio-bisualizatzaile',
-            desc: 'Txandakatu berehala 3D mundu prozeduralaren (voxel-lurra), Cyberpunk hiria, Audio Surf 3D, Letra sinkronizatuak, GLSL audio-tunela, Partikula-pultsua eta zehaztasun-maiztasun-espektroen artean, cachean gordetako akustika-denboralerei esker.',
+            title: 'Erreprodukzio ubikoa eta Drive sinkronizazioa',
+            desc: 'Berreskuratu liburutegia eta erreprodukzioa PC, mugikor, web eta Wear OS plataformetan —korrika egitera mugikorrik gabe atera arren ere— Google Drive-rekin modu pribatuan sinkronizatuta.',
+            chips: ['PC', 'Mugikorra', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 denbora errealeko bisualizatzaile',
+            desc: 'Txandakatu 3D mundu prozedurala, Cyberpunk hiria, Audio Surf 3D, letra sinkronizatuak eta GLSL shaderren artean.',
             chips: [
               '3D mundu prozedurala',
               'Cyberpunk hiria',
               'Audio Surf 3D',
-              'GLSL shaderrak'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio eta LRC sinkronizatua',
-            desc: 'Irakurri karaoke estiloko letra sinkronizatuak, doitzen ilarako denbora-markak modu interaktiboan, aurreikusi iturrien arteko bat-etortzeak edo deskargatu blokeka falta diren letrak zure liburutegi osorako, muga adimentsuekin.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Denbora-editorea']
+            desc: 'Irakurri letra karaoke, doitzen denborak eta deskargatu faltan direnak blokeka.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'Audio-motor natiboa',
-            desc: 'Erreproduzitu MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA eta AIFF fitxategiak Windows Explorer-en fitxategi-elkartzeekin, SMTC blokeo-pantailako kontrolekin, Android MediaSession-ekin eta Bluetooth AVRCP-rekin.',
+            desc: 'MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA eta AIFF erreproduzitzen ditu multimedia-kontrol natiboekin.',
             chips: []
           },
           {
-            title: 'ID3 / Vorbis etiketa-editorea',
-            desc: 'Konpondu izenburuak, artistak, albumak eta metadatuak aplikazioaren barruan, MusicBrainz, Discogs eta AcoustID hatz-markekin lagundutako aukerako lineako bilaketarekin.',
-            chips: []
-          },
-          {
-            title: 'Drive sinkronizazioa eta Last.fm',
-            desc: 'Sinkronizatu erreprodukzio-zerrendak, gogokoak, erreprodukzio-kontagailuak, letrak eta ezarpenak gailuen artean Google Drive App Data bidez, esportatu <code>.epbak</code> artxibo eramangarriak eta aktibatu aukerako Last.fm scrobblinga.',
+            title: 'Etiketa-editorea eta Last.fm',
+            desc: 'Konpondu ID3/Vorbis etiketak aplikazioan eta aktibatu Last.fm nahi izanez gero.',
             chips: []
           }
         ]
@@ -745,251 +760,60 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'Pribatutasuna lehenik eta Google Drive gardentasuna',
         intro:
-          'EPlayer Nova zure musika-fitxategiak eta entzute-historia zure kontrolpean mantentzeko diseinatuta dago. Iragarkirik ez, analitika SDKrik ez eta garatzailearen zerbitzaririk ez.',
+          'Zure musika eta historia zureak dira: iragarkirik ez, analitika SDKrik ez eta garatzailearen zerbitzaririk ez.',
         items: [
           {
-            title: 'Aplikazio-datuen biltegi isolatua',
-            desc: 'Aukerako Google Drive sinkronizazioak delta-fitxategiak zure aplikazio-datuen karpeta pribatuan baino ez ditu gordetzen (<code>spaces=appDataFolder</code>), beste aplikazioetatik ezkutatuta.'
+            title: 'Aplikazio-datu isolatuak',
+            desc: 'Sinkronizazioak delta-fitxategiak zure karpeta pribatuan baino ez ditu gordetzen (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Baimen-muga zorrotzak',
-            desc: 'Bakarrik eskatzen ditu <code>drive.appdata</code> eta <code>drive.file</code>. EPlayer Nova-k ezin ditu ikusi, eskaneatu edo aldatu zure Google Drive-ko dokumentu edo argazki pertsonalak.'
+            title: 'Baimen-minimoak',
+            desc: 'Bakarrik eskatzen ditu <code>drive.appdata</code> eta <code>drive.file</code>, ez zure fitxategi pertsonalak.'
           },
           {
-            title: 'Audioa lokalean geratzen da',
-            desc: 'Zure MP3/FLAC fitxategiak ez dira inoiz igotzen. Aktibatzean, metadatu eramangarriak, erreprodukzio-zerrendak, letrak eta bisualizatzaileen denbora-lerro konprimituak baino ez dira sinkronizatzen.'
+            title: 'Audioa lokalean',
+            desc: 'MP3/FLAC fitxategiak ez dira inoiz igotzen; metadatu, ilara, letra eta bisualizatzaileen denbora-lerroak baino ez.'
           },
           {
             title: 'Kontrol osoa',
-            desc: 'Deskonektatu Google Drive edo Last.fm edozein momentuan Ezarpenetatik, edo baliogabetu sarbidea zuzenean zure Google kontuaren segurtasun-ezarpenetan.'
+            desc: 'Deskonektatu Drive edo Last.fm Ezarpenetatik, edo baliogabetu sarbidea Google-n.'
           }
         ]
       },
       download: {
         kicker: 'Eskuragarritasuna',
-        title: 'Gaur Windows-en eskuragarri, nonahi zabaltzen',
+        title: 'Gaur Windows-en eskuragarri, laster nonahi',
         subtitle:
-          'Instalatu orain Windows-erako bertsio ofiziala Microsoft Store-tik. Android, Wear OS eta Linux bertsioak prestatzen ari dira.',
+          'Instalatu gaur Windows-en; Android eta Wear OS laster iritsiko dira, eta Web eta Linux GitHub-en daude.',
         platforms: [
           {
             status: 'live',
             statusLabel: 'Orain eskuragarri',
             title: 'Windows 10 / 11',
-            desc: 'MSIX pakete ofiziala Microsoft Store-n, SMTC natiboarekin, fitxategi-elkartzeekin eta eguneratze automatikoekin.',
+            desc: 'MSIX ofiziala Microsoft Store-n, SMTC natiboarekin eta eguneratze automatikoekin.',
             cta: 'Deskargatu Microsoft Store-tik'
           },
           {
             status: 'soon',
             statusLabel: 'Laster',
             title: 'Android eta Wear OS',
-            desc: 'Google Play-ko probak osatzen ari da. MediaSession natiboa, Bluetooth AVRCP eta Wear OS-ko lineaz kanpoko erreprodukzio autonomoa barne hartzen ditu.',
+            desc: 'Google Play — laster, Wear OS-n lineaz kanpoko erreprodukzio autonomoarekin.',
             cta: 'Google Play — Laster'
           },
           {
             status: 'soon',
             statusLabel: 'Laster',
-            title: 'Linux mahaigaina',
-            desc: 'GTK bertsio natiboa, MPRIS multimedia-kontrolekin, hardware-teklekin eta Snap paketatzearekin, prestatzen ari da.',
-            cta: 'Iturburu-kodea GitHub-en'
-          }
-        ]
-      }
-    },
-    fr: {
-      pageTitle:
-        'EPlayer Nova — Lecteur de musique local-first multiplateforme',
-      pageDescription:
-        'EPlayer Nova est un lecteur de musique multiplateforme, open source et local-first pour Windows, Android, Wear OS, Linux et le Web, doté de visualiseurs audio 3D, de Lyrics Studio, d’un éditeur de métadonnées et d’une synchronisation privée avec Google Drive.',
-      ogImageAlt:
-        'Capture d’écran d’EPlayer Nova avec le visualiseur Cyberpunk City',
-      brandAria: 'EPlayer Nova, accueil',
-      navAria: 'Navigation principale',
-      navProjects: 'Projets',
-      navShowcase: 'Galerie',
-      navFeatures: 'Fonctionnalités',
-      navDownload: 'Téléchargement',
-      navPrivacy: 'Confidentialité',
-      navTerms: 'Conditions',
-      navStore: 'Microsoft Store',
-      menuOpenAria: 'Ouvrir le menu',
-      menuCloseAria: 'Fermer le menu',
-      langSelectAria: 'Langue',
-      footerNavAria: 'Pied de page',
-      footerPrivacy: 'Politique de confidentialité',
-      footerTerms: 'Conditions d’utilisation',
-      footerProjects: 'Autres projets du développeur',
-      footerContact: 'Contact',
-      footerAiNote: 'Traductions réalisées avec l’IA.',
-      lightboxClose: 'Fermer l’aperçu',
-      showcaseThumbAria: 'Afficher la capture {tab}',
-      carouselPrev: 'Capture précédente',
-      carouselNext: 'Capture suivante',
-      showcaseThemeLabel: 'Thème',
-      showcasePlatformLabel: 'Plateforme d’aperçu',
-      hero: {
-        title1: 'Votre musique locale,',
-        title2: 'rapide et sans distraction',
-        subtitle:
-          'Un lecteur de musique performant et soucieux de la confidentialité, développé avec Flutter. Associez votre collection locale de FLAC et MP3 à des visualiseurs 3D réactifs à l’audio, à Lyrics Studio, à l’édition intégrée des balises et à une synchronisation facultative avec Google Drive.',
-        storeCta: 'Obtenir sur Microsoft Store',
-        githubCta: 'Voir sur GitHub',
-        stats: [
-          { value: '9+ formats', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 visualiseurs', label: 'GLSL et Voxel 3D' },
-          { value: '11 langues', label: 'et 8 thèmes Material 3' }
-        ]
-      },
-      showcase: {
-        aria: 'Captures d’écran de l’application',
-        zoomHint: 'Cliquez sur l’image pour zoomer',
-        items: [
-          {
-            tab: 'Bibliothèque',
-            title: 'Bibliothèque',
-            desc: 'Bibliothèque locale paginée et rapide avec recherche instantanée, suggestions intelligentes et mise en cache des pochettes d’album.',
-            alt: 'Vue Bibliothèque d’EPlayer Nova avec des milliers de pistes locales et une recherche instantanée'
-          },
-          {
-            tab: 'Lecture en cours',
-            title: 'Lecture en cours',
-            desc: 'Scène de lecture sans distraction avec files dynamiques, raccourcis clavier et SMTC natif de Windows.',
-            alt: 'Écran Lecture en cours d’EPlayer Nova avec pochette d’album et commandes de lecture'
-          },
-          {
-            tab: 'Paroles synchronisées',
-            title: 'Visualiseur de paroles synchronisées',
-            desc: 'Paroles LRC synchronisées façon karaoké grâce à Lyrics Studio, avec éditeur de minutage interactif et recherche multi-sources.',
-            alt: 'Visualiseur de paroles synchronisées façon karaoké d’EPlayer Nova'
-          },
-          {
-            tab: 'Ville cyberpunk',
-            title: 'Visualiseur Ville cyberpunk',
-            desc: 'Rue néon synthwave réagissant en temps réel aux basses, aux battements et aux bandes de fréquences.',
-            alt: 'Visualiseur 3D Ville cyberpunk d’EPlayer Nova réactif à l’audio'
-          },
-          {
-            tab: 'Monde procédural 3D',
-            title: 'Monde procédural 3D',
-            desc: 'Générateur de terrain voxel 3D en temps réel avec cubes, rivières, arbres et éclairage atmosphérique synchronisé sur votre musique.',
-            alt: 'Visualiseur audio voxel Monde procédural 3D d’EPlayer Nova'
-          }
-        ]
-      },
-      androidShowcase: [
-        {
-          tab: 'Bibliothèque',
-          title: 'Bibliothèque',
-          desc: 'Votre collection musicale locale dans une interface mobile claire et rapide, avec recherche instantanée et pochettes.',
-          alt: 'Écran Bibliothèque d’EPlayer Nova sur Android avec les pistes locales'
-        },
-        {
-          tab: 'Lecture en cours',
-          title: 'Lecture en cours',
-          desc: 'Pochette, commandes de lecture et file d’attente dans un lecteur mobile épuré.',
-          alt: 'Écran Lecture en cours d’EPlayer Nova sur Android avec pochette et commandes'
-        },
-        {
-          tab: 'Paroles synchronisées',
-          title: 'Paroles synchronisées',
-          desc: 'Des paroles synchronisées façon karaoké qui suivent chaque ligne sur votre téléphone.',
-          alt: 'Écran de paroles synchronisées d’EPlayer Nova sur Android'
-        }
-      ],
-      features: {
-        kicker: 'Pensé pour les amateurs de musique',
-        title: 'Tout ce que votre bibliothèque locale mérite',
-        subtitle:
-          'Conçu pour être rapide sur les grandes collections, sans compromis sur le rendu visuel ni sur la confidentialité.',
-        items: [
-          {
-            title: '8 visualiseurs audio en temps réel',
-            desc: 'Passez instantanément du Monde procédural 3D (terrain voxel) à Ville cyberpunk, Audio Surf 3D, Paroles synchronisées, Tunnel audio GLSL, Pouls de particules et spectres de fréquences de précision, pilotés par des chronologies acoustiques en cache.',
-            chips: [
-              'Monde procédural 3D',
-              'Ville cyberpunk',
-              'Audio Surf 3D',
-              'Shaders GLSL'
-            ]
-          },
-          {
-            title: 'Lyrics Studio et LRC synchronisé',
-            desc: 'Lisez des paroles synchronisées façon karaoké, ajustez les minutages ligne par ligne, prévisualisez les correspondances entre sources ou téléchargez en masse les paroles manquantes de toute votre bibliothèque grâce à une limitation intelligente.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Éditeur de minutage']
-          },
-          {
-            title: 'Moteur audio natif',
-            desc: 'Lisez les fichiers MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA et AIFF avec les associations de fichiers de l’Explorateur Windows, les commandes d’écran de verrouillage SMTC, Android MediaSession et Bluetooth AVRCP.',
-            chips: []
-          },
-          {
-            title: 'Éditeur de balises ID3 / Vorbis',
-            desc: 'Corrigez titres, artistes, albums et métadonnées directement dans l’application, avec recherche en ligne facultative via MusicBrainz, Discogs et l’empreinte AcoustID.',
-            chips: []
-          },
-          {
-            title: 'Synchronisation Drive et Last.fm',
-            desc: 'Synchronisez playlists, favoris, compteurs d’écoute, paroles et réglages entre appareils via Google Drive App Data, exportez des archives portables <code>.epbak</code> et activez éventuellement le scrobbling Last.fm.',
-            chips: []
-          }
-        ]
-      },
-      trust: {
-        title: 'Confidentialité d’abord et transparence Google Drive',
-        intro:
-          'EPlayer Nova est conçu pour que vos fichiers musicaux et votre historique d’écoute restent sous votre contrôle. Aucune publicité, aucun SDK d’analyse et aucun serveur cloud appartenant au développeur.',
-        items: [
-          {
-            title: 'Stockage isolé des données de l’application',
-            desc: 'La synchronisation facultative avec Google Drive stocke les fichiers delta exclusivement dans votre dossier privé de données d’application (<code>spaces=appDataFolder</code>), invisible pour les autres applications.'
-          },
-          {
-            title: 'Limites de portée strictes',
-            desc: 'Ne demande que <code>drive.appdata</code> et <code>drive.file</code>. EPlayer Nova ne peut ni consulter, ni analyser, ni modifier vos documents ou photos personnels sur Google Drive.'
-          },
-          {
-            title: 'L’audio reste en local',
-            desc: 'Vos fichiers MP3/FLAC ne sont jamais envoyés. Seuls les métadonnées portables, playlists, paroles et chronologies compressées des visualiseurs sont synchronisés lorsqu’activé.'
-          },
-          {
-            title: 'Contrôle total',
-            desc: 'Déconnectez Google Drive ou Last.fm à tout moment dans les Paramètres, ou révoquez l’accès directement dans les paramètres de sécurité de votre compte Google.'
-          }
-        ]
-      },
-      download: {
-        kicker: 'Disponibilité',
-        title: 'Disponible dès aujourd’hui sur Windows, bientôt partout',
-        subtitle:
-          'Installez dès maintenant la version officielle Windows depuis le Microsoft Store. Les versions Android, Wear OS et Linux sont en cours de préparation.',
-        platforms: [
-          {
-            status: 'live',
-            statusLabel: 'Disponible maintenant',
-            title: 'Windows 10 / 11',
-            desc: 'Paquet MSIX officiel sur le Microsoft Store avec SMTC natif, associations de fichiers et mises à jour automatiques.',
-            cta: 'Télécharger sur le Microsoft Store'
-          },
-          {
-            status: 'soon',
-            statusLabel: 'Bientôt disponible',
-            title: 'Android et Wear OS',
-            desc: 'Finalisation des tests Google Play en cours. Inclut MediaSession natif, Bluetooth AVRCP et lecture hors ligne autonome sur Wear OS.',
-            cta: 'Google Play — Bientôt'
-          },
-          {
-            status: 'soon',
-            statusLabel: 'Bientôt disponible',
-            title: 'Linux Desktop',
-            desc: 'Version GTK native avec commandes multimédias MPRIS, touches matérielles et empaquetage Snap en préparation.',
-            cta: 'Code source sur GitHub'
+            title: 'Web eta Linux',
+            desc: 'Web sarbidea eta Linux bertsio natiboa GitHub-etik.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     de: {
-      pageTitle: 'EPlayer Nova — Local-First-Musikplayer für alle Plattformen',
+      pageTitle: 'EPlayer Nova — Lokaler Musikplayer für überall',
       pageDescription:
-        'EPlayer Nova ist ein quelloffener, lokal arbeitender Musikplayer für Windows, Android, Wear OS, Linux und Web mit 3D-Audiovisualisierern, Lyrics Studio, Metadatenbearbeitung und privater Google-Drive-Synchronisierung.',
+        'EPlayer Nova ist ein quelloffener, lokal arbeitender Musikplayer mit privater Google-Drive-Synchronisierung für Windows, Android, Wear OS, Linux und Web, inklusive 3D-Visualisierern, synchronisierten Lyrics und Tag-Bearbeitung.',
       ogImageAlt:
         'Screenshot von EPlayer Nova mit dem Cyberpunk-City-Visualizer',
       brandAria: 'EPlayer Nova, Startseite',
@@ -1016,17 +840,19 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: 'Nächster Screenshot',
       showcaseThemeLabel: 'Design',
       showcasePlatformLabel: 'Vorschau-Plattform',
+      platformPc: 'PC',
+      platformMobile: 'Mobil',
       hero: {
         title1: 'Deine lokale Musik,',
-        title2: 'schnell und ohne Ablenkung',
+        title2: 'überall dabei',
         subtitle:
-          'Ein leistungsstarker, datenschutzorientierter Musikplayer auf Basis von Flutter. Verbinde deine lokale FLAC- und MP3-Sammlung mit 3D-Audio-Visualisierern, Lyrics Studio, integrierter Tag-Bearbeitung und optionaler Google-Drive-Synchronisierung.',
+          'Dein allgegenwärtiger Musikplayer: Setze Bibliothek und Wiedergabe auf PC, Mobilgerät, Web und Wear OS fort — sogar beim Laufen ohne Smartphone — privat über Google Drive synchronisiert.',
         storeCta: 'Im Microsoft Store erhältlich',
         githubCta: 'Auf GitHub ansehen',
         stats: [
-          { value: '9+ Formate', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 Visualizer', label: 'GLSL & 3D-Voxel' },
-          { value: '11 Sprachen', label: '& 8 Material-3-Designs' }
+          { value: 'PC · Mobil · Web · Wear OS', label: 'Eine Bibliothek' },
+          { value: '8 Visualizer & Lyrics', label: '3D & Karaoke' },
+          { value: 'Google-Drive-Sync', label: 'Privat & lokal' }
         ]
       },
       showcase: {
@@ -1036,32 +862,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'Bibliothek',
             title: 'Bibliothek',
-            desc: 'Schnelle, paginierte lokale Bibliothek mit Sofortsuche, intelligenten Vorschlägen und Album-Cover-Cache.',
-            alt: 'EPlayer-Nova-Bibliotheksansicht mit tausenden lokalen Titeln und Sofortsuche'
+            desc: 'Schnelle lokale Bibliothek mit Sofortsuche und Album-Cover-Cache.',
+            alt: 'EPlayer-Nova-Bibliothek mit lokalen Titeln und Sofortsuche'
           },
           {
             tab: 'Aktuelle Wiedergabe',
             title: 'Aktuelle Wiedergabe',
-            desc: 'Ablenkungsfreie Wiedergabeansicht mit dynamischen Warteschlangen, Tastaturkürzeln und nativem Windows-SMTC.',
-            alt: 'EPlayer-Nova-Ansicht „Aktuelle Wiedergabe“ mit Albumcover und Wiedergabesteuerung'
+            desc: 'Fokussierter Player mit Warteschlange, Shortcuts und Windows-SMTC.',
+            alt: 'EPlayer-Nova-Ansicht Aktuelle Wiedergabe mit Cover und Steuerung'
           },
           {
             tab: 'Synchronisierte Lyrics',
             title: 'Visualizer für synchronisierte Lyrics',
-            desc: 'Karaoke-artige synchronisierte LRC-Lyrics mit Lyrics Studio, interaktivem Timing-Editor und Multi-Quellen-Suche.',
-            alt: 'EPlayer-Nova-Visualizer für synchronisierte Lyrics im Karaoke-Stil'
+            desc: 'Karaoke-LRC-Lyrics mit interaktivem Timing-Editor.',
+            alt: 'EPlayer-Nova-Visualizer für synchronisierte Lyrics'
           },
           {
             tab: 'Cyberpunk City',
             title: 'Cyberpunk-City-Visualizer',
-            desc: 'Neon-Synthwave-Straßenszene, die in Echtzeit auf Bässe, Beats und Frequenzbänder reagiert.',
-            alt: 'Audio-reaktiver 3D-Visualizer Cyberpunk City von EPlayer Nova'
+            desc: 'Neon-Synthwave-Stadt, die in Echtzeit auf Bässe und Beats reagiert.',
+            alt: 'EPlayer-Nova-Visualizer Cyberpunk City'
           },
           {
             tab: 'Prozedurale 3D-Welt',
             title: 'Prozedurale 3D-Welt',
-            desc: 'Echtzeit-3D-Voxel-Terrain-Generator mit Würfeln, Flüssen, Bäumen und atmosphärischem Licht, synchronisiert mit deiner Musik.',
-            alt: 'EPlayer-Nova-Voxel-Audiovisualizer Prozedurale 3D-Welt'
+            desc: 'Voxel-Terrain mit Flüssen, Bäumen und musikgesteuertem Licht.',
+            alt: 'EPlayer-Nova-Voxel-Visualizer Prozedurale 3D-Welt'
           }
         ]
       },
@@ -1069,56 +895,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'Bibliothek',
           title: 'Bibliothek',
-          desc: 'Deine lokale Musiksammlung in einer klaren, schnellen mobilen Oberfläche mit Sofortsuche und Albumcovern.',
-          alt: 'EPlayer-Nova-Bibliotheksansicht auf Android mit lokalen Titeln'
+          desc: 'Deine lokale Musik in einer klaren, schnellen mobilen Oberfläche.',
+          alt: 'EPlayer-Nova-Bibliothek auf dem Smartphone'
         },
         {
           tab: 'Aktuelle Wiedergabe',
           title: 'Aktuelle Wiedergabe',
-          desc: 'Albumcover, Wiedergabesteuerung und Warteschlange in einem fokussierten mobilen Player.',
-          alt: 'EPlayer-Nova-Ansicht „Aktuelle Wiedergabe“ auf Android mit Albumcover und Steuerung'
+          desc: 'Cover, Wiedergabesteuerung und Warteschlange mobil.',
+          alt: 'EPlayer-Nova Aktuelle Wiedergabe auf dem Smartphone'
         },
         {
           tab: 'Synchronisierte Lyrics',
           title: 'Synchronisierte Lyrics',
-          desc: 'Karaoke-artige synchronisierte Lyrics, die jeder Zeile auf deinem Smartphone folgen.',
-          alt: 'EPlayer-Nova-Ansicht für synchronisierte Lyrics auf Android'
+          desc: 'Karaoke-Lyrics, die jeder Zeile auf dem Smartphone folgen.',
+          alt: 'EPlayer-Nova synchronisierte Lyrics auf dem Smartphone'
         }
       ],
       features: {
         kicker: 'Für Musikliebhaber gemacht',
         title: 'Alles, was deine lokale Bibliothek verdient',
         subtitle:
-          'Für Geschwindigkeit bei großen Sammlungen entwickelt – ohne Kompromisse bei Optik oder Datenschutz.',
+          'Schnell bei großen Sammlungen, privat von Grund auf und überall poliert.',
         items: [
           {
-            title: '8 Echtzeit-Audiovisualisierer',
-            desc: 'Wechsle spontan zwischen Prozedurale 3D-Welt (Voxel-Terrain), Cyberpunk City, Audio Surf 3D, synchronisierten Lyrics, GLSL-Audiotunnel, Partikelpuls und präzisen Frequenzspektren – gesteuert durch zwischengespeicherte akustische Zeitlinien.',
+            title: 'Wiedergabe überall & Drive-Sync',
+            desc: 'Setze Bibliothek und Wiedergabe auf PC, Mobilgerät, Web und Wear OS fort — sogar beim Laufen ohne Smartphone — privat über Google Drive synchronisiert.',
+            chips: ['PC', 'Mobil', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 Echtzeit-Visualisierer',
+            desc: 'Wechsle zwischen Prozedurale 3D-Welt, Cyberpunk City, Audio Surf 3D, synchronisierten Lyrics und GLSL-Shadern.',
             chips: [
               'Prozedurale 3D-Welt',
               'Cyberpunk City',
               'Audio Surf 3D',
-              'GLSL-Shader'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio & synchronisierte LRC',
-            desc: 'Lies karaoke-artige synchronisierte Lyrics, passe Zeilen-Zeitstempel interaktiv an, sieh dir Treffer aus verschiedenen Quellen in der Vorschau an oder lade fehlende Lyrics für deine gesamte Bibliothek mit intelligentem Drosseln gesammelt herunter.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Timing-Editor']
+            desc: 'Lies Karaoke-Lyrics, passe Zeitstempel an und lade fehlende Lyrics gesammelt herunter.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'Nativer Audio-Engine',
-            desc: 'Spiele MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA und AIFF mit Windows-Explorer-Dateizuordnungen, SMTC-Sperrbildschirmsteuerung, Android MediaSession und Bluetooth AVRCP ab.',
+            desc: 'Spielt MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA und AIFF mit nativer Mediensteuerung.',
             chips: []
           },
           {
-            title: 'ID3-/Vorbis-Tag-Editor',
-            desc: 'Korrigiere Titel, Interpreten, Alben und Metadaten direkt in der App – mit optionaler Online-Suche über MusicBrainz, Discogs und AcoustID-Fingerprinting.',
-            chips: []
-          },
-          {
-            title: 'Drive-Sync & Last.fm',
-            desc: 'Synchronisiere Playlists, Favoriten, Wiedergabezähler, Lyrics und Einstellungen geräteübergreifend über Google Drive App Data, exportiere portable <code>.epbak</code>-Archive und aktiviere optionales Last.fm-Scrobbling.',
+            title: 'Tag-Editor & Last.fm',
+            desc: 'Korrigiere ID3-/Vorbis-Tags in der App und aktiviere optional Last.fm.',
             chips: []
           }
         ]
@@ -1126,23 +952,23 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'Datenschutz zuerst & Google-Drive-Transparenz',
         intro:
-          'EPlayer Nova ist so entwickelt, dass deine Musikdateien und dein Hörverlauf unter deiner Kontrolle bleiben. Keine Werbung, keine Analytics-SDKs und keine Cloud-Server des Entwicklers.',
+          'Deine Musik und dein Verlauf bleiben deine — ohne Werbung, Analytics-SDKs oder Entwickler-Server.',
         items: [
           {
-            title: 'Isolierter App-Datenspeicher',
-            desc: 'Die optionale Google-Drive-Synchronisierung speichert Delta-Dateien ausschließlich in deinem privaten Anwendungsdatenordner (<code>spaces=appDataFolder</code>), verborgen vor anderen Apps.'
+            title: 'Isolierte App-Daten',
+            desc: 'Drive-Sync speichert Delta-Dateien nur in deinem privaten App-Ordner (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Strikte Berechtigungsgrenzen',
-            desc: 'Fordert nur <code>drive.appdata</code> und <code>drive.file</code> an. EPlayer Nova kann keine persönlichen Google-Drive-Dokumente oder -Fotos anzeigen, scannen oder ändern.'
+            title: 'Minimale Berechtigungen',
+            desc: 'Fordert nur <code>drive.appdata</code> und <code>drive.file</code>, niemals deine persönlichen Dateien.'
           },
           {
             title: 'Audio bleibt lokal',
-            desc: 'Deine MP3-/FLAC-Dateien werden niemals hochgeladen. Nur portable Metadaten, Playlists, Lyrics und komprimierte Visualizer-Zeitlinien werden bei Aktivierung synchronisiert.'
+            desc: 'MP3/FLAC-Dateien werden nie hochgeladen; nur Metadaten, Playlists, Lyrics und Visualizer-Zeitlinien synchronisieren.'
           },
           {
             title: 'Volle Kontrolle',
-            desc: 'Trenne Google Drive oder Last.fm jederzeit in den Einstellungen oder widerrufe den Zugriff direkt in den Sicherheitseinstellungen deines Google-Kontos.'
+            desc: 'Trenne Drive oder Last.fm jederzeit in den Einstellungen oder widerrufe den Zugriff in Google.'
           }
         ]
       },
@@ -1150,226 +976,228 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         kicker: 'Verfügbarkeit',
         title: 'Heute für Windows verfügbar, bald überall',
         subtitle:
-          'Installiere jetzt die offizielle Windows-Version aus dem Microsoft Store. Versionen für Android, Wear OS und Linux sind in Arbeit.',
+          'Heute für Windows installieren; Android & Wear OS kommen bald, Web & Linux gibt es auf GitHub.',
         platforms: [
           {
             status: 'live',
             statusLabel: 'Jetzt verfügbar',
             title: 'Windows 10 / 11',
-            desc: 'Offizielles MSIX-Paket im Microsoft Store mit nativem SMTC, Dateizuordnungen und automatischen Updates.',
+            desc: 'Offizielles MSIX im Microsoft Store mit nativem SMTC und automatischen Updates.',
             cta: 'Im Microsoft Store herunterladen'
           },
           {
             status: 'soon',
             statusLabel: 'Demnächst',
             title: 'Android & Wear OS',
-            desc: 'Die Google-Play-Tests werden derzeit abgeschlossen. Enthält natives MediaSession, Bluetooth AVRCP und eigenständige Offline-Wiedergabe auf Wear OS.',
+            desc: 'Google Play — demnächst, mit eigenständiger Offline-Wiedergabe auf Wear OS.',
             cta: 'Google Play — Demnächst'
           },
           {
             status: 'soon',
             statusLabel: 'Demnächst',
-            title: 'Linux-Desktop',
-            desc: 'Native GTK-Version mit MPRIS-Mediensteuerung, Hardware-Tasten und Snap-Paketierung in Vorbereitung.',
-            cta: 'Quellcode auf GitHub'
+            title: 'Web & Linux',
+            desc: 'Web-Zugriff und natives Linux-Build von GitHub.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
-    pt: {
-      pageTitle: 'EPlayer Nova — Leitor de música local-first multiplataforma',
+    fr: {
+      pageTitle: 'EPlayer Nova — Lecteur de musique local-first ubiquitaire',
       pageDescription:
-        'EPlayer Nova é um leitor de música multiplataforma, de código aberto e local-first para Windows, Android, Wear OS, Linux e Web, com visualizadores de áudio 3D, Lyrics Studio, edição de metadados e sincronização privada com o Google Drive.',
+        'EPlayer Nova est un lecteur de musique open source et local-first avec synchronisation privée Google Drive sur Windows, Android, Wear OS, Linux et le Web, des visualiseurs 3D, des paroles synchronisées et l’édition des balises.',
       ogImageAlt:
-        'Captura de ecrã do EPlayer Nova com o visualizador Cyberpunk City',
-      brandAria: 'EPlayer Nova, início',
-      navAria: 'Navegação principal',
-      navProjects: 'Projetos',
-      navShowcase: 'Galeria',
-      navFeatures: 'Funcionalidades',
-      navDownload: 'Transferir',
-      navPrivacy: 'Privacidade',
-      navTerms: 'Termos',
+        'Capture d’écran d’EPlayer Nova avec le visualiseur Cyberpunk City',
+      brandAria: 'EPlayer Nova, accueil',
+      navAria: 'Navigation principale',
+      navProjects: 'Projets',
+      navShowcase: 'Galerie',
+      navFeatures: 'Fonctionnalités',
+      navDownload: 'Téléchargement',
+      navPrivacy: 'Confidentialité',
+      navTerms: 'Conditions',
       navStore: 'Microsoft Store',
-      menuOpenAria: 'Abrir menu',
-      menuCloseAria: 'Fechar menu',
-      langSelectAria: 'Idioma',
-      footerNavAria: 'Rodapé',
-      footerPrivacy: 'Política de privacidade',
-      footerTerms: 'Termos de serviço',
-      footerProjects: 'Outros projetos do programador',
-      footerContact: 'Contacto',
-      footerAiNote: 'Traduções feitas com IA.',
-      lightboxClose: 'Fechar pré-visualização',
-      showcaseThumbAria: 'Mostrar captura {tab}',
-      carouselPrev: 'Captura anterior',
-      carouselNext: 'Captura seguinte',
-      showcaseThemeLabel: 'Tema',
-      showcasePlatformLabel: 'Plataforma de pré-visualização',
+      menuOpenAria: 'Ouvrir le menu',
+      menuCloseAria: 'Fermer le menu',
+      langSelectAria: 'Langue',
+      footerNavAria: 'Pied de page',
+      footerPrivacy: 'Politique de confidentialité',
+      footerTerms: 'Conditions d’utilisation',
+      footerProjects: 'Autres projets du développeur',
+      footerContact: 'Contact',
+      footerAiNote: 'Traductions réalisées avec l’IA.',
+      lightboxClose: 'Fermer l’aperçu',
+      showcaseThumbAria: 'Afficher la capture {tab}',
+      carouselPrev: 'Capture précédente',
+      carouselNext: 'Capture suivante',
+      showcaseThemeLabel: 'Thème',
+      showcasePlatformLabel: 'Plateforme d’aperçu',
+      platformPc: 'PC',
+      platformMobile: 'Mobile',
       hero: {
-        title1: 'A sua música local,',
-        title2: 'rápida e sem distrações',
+        title1: 'Votre musique locale,',
+        title2: 'partout avec vous',
         subtitle:
-          'Um leitor de música de elevado desempenho e focado na privacidade, criado com Flutter. Combine a sua coleção local de FLAC e MP3 com visualizadores 3D reativos ao áudio, Lyrics Studio, edição de etiquetas integrada e sincronização opcional com o Google Drive.',
-        storeCta: 'Obter na Microsoft Store',
-        githubCta: 'Ver no GitHub',
+          'Votre lecteur de musique ubiquitaire : reprenez votre bibliothèque et votre lecture sur PC, mobile, web et Wear OS — même en courant sans votre téléphone — synchronisé en privé avec Google Drive.',
+        storeCta: 'Obtenir sur Microsoft Store',
+        githubCta: 'Voir sur GitHub',
         stats: [
-          { value: '9+ formatos', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 visualizadores', label: 'GLSL e Voxel 3D' },
-          { value: '11 idiomas', label: 'e 8 temas Material 3' }
+          { value: 'PC · Mobile · Web · Wear OS', label: 'Une bibliothèque' },
+          { value: '8 visualiseurs et paroles', label: '3D et karaoké' },
+          { value: 'Synchro Google Drive', label: 'Privée et locale' }
         ]
       },
       showcase: {
-        aria: 'Capturas de ecrã da aplicação',
-        zoomHint: 'Clique na imagem para ampliar',
+        aria: 'Captures d’écran de l’application',
+        zoomHint: 'Cliquez sur l’image pour zoomer',
         items: [
           {
-            tab: 'Biblioteca',
-            title: 'Biblioteca',
-            desc: 'Biblioteca local rápida e paginada com pesquisa instantânea, sugestões inteligentes e cache de capas de álbum.',
-            alt: 'Vista da Biblioteca do EPlayer Nova com milhares de faixas locais e pesquisa instantânea'
+            tab: 'Bibliothèque',
+            title: 'Bibliothèque',
+            desc: 'Bibliothèque locale rapide avec recherche instantanée et cache des pochettes.',
+            alt: 'Vue Bibliothèque d’EPlayer Nova avec pistes locales et recherche instantanée'
           },
           {
-            tab: 'A reproduzir',
-            title: 'A reproduzir agora',
-            desc: 'Ecrã de reprodução sem distrações com filas dinâmicas, atalhos de teclado e SMTC nativo do Windows.',
-            alt: 'Ecrã A reproduzir agora do EPlayer Nova com capa de álbum e controlos de reprodução'
+            tab: 'Lecture en cours',
+            title: 'Lecture en cours',
+            desc: 'Lecteur épuré avec file d’attente, raccourcis et SMTC Windows.',
+            alt: 'Écran Lecture en cours d’EPlayer Nova avec pochette et commandes'
           },
           {
-            tab: 'Letras sincronizadas',
-            title: 'Visualizador de letras sincronizadas',
-            desc: 'Letras LRC sincronizadas ao estilo karaoke com Lyrics Studio, editor interativo de tempos e pesquisa em várias fontes.',
-            alt: 'Visualizador de letras sincronizadas ao estilo karaoke do EPlayer Nova'
+            tab: 'Paroles synchronisées',
+            title: 'Visualiseur de paroles synchronisées',
+            desc: 'Paroles LRC synchronisées façon karaoké avec éditeur de minutage.',
+            alt: 'Visualiseur de paroles synchronisées d’EPlayer Nova'
           },
           {
-            tab: 'Cidade Cyberpunk',
-            title: 'Visualizador Cidade Cyberpunk',
-            desc: 'Cenário urbano synthwave de néon que reage em tempo real a graves, batidas e bandas de frequência.',
-            alt: 'Visualizador 3D Cidade Cyberpunk do EPlayer Nova reativo ao áudio'
+            tab: 'Ville cyberpunk',
+            title: 'Visualiseur Ville cyberpunk',
+            desc: 'Ville synthwave néon réagissant aux basses et aux rythmes en temps réel.',
+            alt: 'Visualiseur 3D Ville cyberpunk d’EPlayer Nova'
           },
           {
-            tab: 'Mundo procedural 3D',
-            title: 'Mundo procedural 3D',
-            desc: 'Gerador de terreno voxel 3D em tempo real com cubos, rios, árvores e iluminação atmosférica sincronizado com a sua música.',
-            alt: 'Visualizador de áudio voxel Mundo procedural 3D do EPlayer Nova'
+            tab: 'Monde procédural 3D',
+            title: 'Monde procédural 3D',
+            desc: 'Terrain voxel avec rivières, arbres et éclairage synchronisé sur votre musique.',
+            alt: 'Visualiseur voxel Monde procédural 3D d’EPlayer Nova'
           }
         ]
       },
       androidShowcase: [
         {
-          tab: 'Biblioteca',
-          title: 'Biblioteca',
-          desc: 'A sua coleção local de música numa interface móvel limpa e rápida, com pesquisa instantânea e capas.',
-          alt: 'Ecrã Biblioteca do EPlayer Nova no Android com faixas locais'
+          tab: 'Bibliothèque',
+          title: 'Bibliothèque',
+          desc: 'Votre musique locale dans une interface mobile claire et rapide.',
+          alt: 'Écran Bibliothèque d’EPlayer Nova sur mobile'
         },
         {
-          tab: 'A reproduzir',
-          title: 'A reproduzir agora',
-          desc: 'Capa, controlos de reprodução e fila num leitor móvel focado.',
-          alt: 'Ecrã A reproduzir agora do EPlayer Nova no Android com capa e controlos'
+          tab: 'Lecture en cours',
+          title: 'Lecture en cours',
+          desc: 'Pochette, commandes et file d’attente sur mobile.',
+          alt: 'Écran Lecture en cours d’EPlayer Nova sur mobile'
         },
         {
-          tab: 'Letras sincronizadas',
-          title: 'Letras sincronizadas',
-          desc: 'Letras sincronizadas ao estilo karaoke que acompanham cada linha no seu telemóvel.',
-          alt: 'Ecrã de letras sincronizadas do EPlayer Nova no Android'
+          tab: 'Paroles synchronisées',
+          title: 'Paroles synchronisées',
+          desc: 'Paroles façon karaoké qui suivent chaque ligne sur votre téléphone.',
+          alt: 'Écran de paroles synchronisées d’EPlayer Nova sur mobile'
         }
       ],
       features: {
-        kicker: 'Feito para amantes de música',
-        title: 'Tudo o que a sua biblioteca local merece',
+        kicker: 'Pensé pour les amateurs de musique',
+        title: 'Tout ce que votre bibliothèque locale mérite',
         subtitle:
-          'Concebido para ser rápido em coleções grandes sem comprometer o acabamento visual nem a privacidade.',
+          'Rapide sur les grandes collections, privé par conception et soigné partout.',
         items: [
           {
-            title: '8 visualizadores de áudio em tempo real',
-            desc: 'Alterne instantaneamente entre Mundo procedural 3D (terreno voxel), Cidade Cyberpunk, Audio Surf 3D, Letras sincronizadas, Túnel de áudio GLSL, Pulso de partículas e espetros de frequência de precisão baseados em linhas temporais acústicas em cache.',
+            title: 'Lecture ubiquitaire et synchro Drive',
+            desc: 'Reprenez votre bibliothèque et votre lecture sur PC, mobile, web et Wear OS — même en courant sans votre téléphone — synchronisé en privé avec Google Drive.',
+            chips: ['PC', 'Mobile', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 visualiseurs en temps réel',
+            desc: 'Passez du Monde procédural 3D à Ville cyberpunk, Audio Surf 3D, paroles synchronisées et shaders GLSL.',
             chips: [
-              'Mundo procedural 3D',
-              'Cidade Cyberpunk',
+              'Monde procédural 3D',
+              'Ville cyberpunk',
               'Audio Surf 3D',
-              'Shaders GLSL'
+              'GLSL'
             ]
           },
           {
-            title: 'Lyrics Studio e LRC sincronizado',
-            desc: 'Leia letras sincronizadas ao estilo karaoke, ajuste os tempos de cada linha de forma interativa, pré-visualize correspondências entre fontes ou transfira em bloco as letras em falta para toda a biblioteca com limites inteligentes.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Editor de tempos']
+            title: 'Lyrics Studio et LRC synchronisé',
+            desc: 'Lisez des paroles karaoké, ajustez les minutages et téléchargez les paroles manquantes en masse.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
-            title: 'Motor de áudio nativo',
-            desc: 'Reproduza MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA e AIFF com associações de ficheiros do Explorador do Windows, controlos de ecrã de bloqueio SMTC, Android MediaSession e Bluetooth AVRCP.',
+            title: 'Moteur audio natif',
+            desc: 'Lit MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA et AIFF avec les commandes multimédias natives.',
             chips: []
           },
           {
-            title: 'Editor de etiquetas ID3 / Vorbis',
-            desc: 'Corrija títulos, artistas, álbuns e metadados diretamente na aplicação, com pesquisa opcional online através do MusicBrainz, Discogs e impressão digital AcoustID.',
-            chips: []
-          },
-          {
-            title: 'Sincronização com Drive e Last.fm',
-            desc: 'Sincronize listas de reprodução, favoritos, contadores de reprodução, letras e definições entre dispositivos via Google Drive App Data, exporte arquivos portáteis <code>.epbak</code> e ative opcionalmente o scrobbling do Last.fm.',
+            title: 'Éditeur de balises et Last.fm',
+            desc: 'Corrigez les balises ID3/Vorbis dans l’app et activez Last.fm en option.',
             chips: []
           }
         ]
       },
       trust: {
-        title: 'Privacidade em primeiro lugar e transparência no Google Drive',
+        title: 'Confidentialité d’abord et transparence Google Drive',
         intro:
-          'O EPlayer Nova foi concebido para que os seus ficheiros de música e o histórico de audição permaneçam sob o seu controlo. Sem anúncios, sem SDKs de análise e sem servidores na nuvem do programador.',
+          'Votre musique et votre historique restent les vôtres : sans publicité, SDK d’analyse ni serveurs du développeur.',
         items: [
           {
-            title: 'Armazenamento isolado de dados da aplicação',
-            desc: 'A sincronização opcional com o Google Drive guarda os ficheiros delta exclusivamente na sua pasta privada de dados da aplicação (<code>spaces=appDataFolder</code>), oculta para outras aplicações.'
+            title: 'Données d’app isolées',
+            desc: 'La synchro stocke les fichiers delta uniquement dans votre dossier privé (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Limites rigorosos de âmbito',
-            desc: 'Solicita apenas <code>drive.appdata</code> e <code>drive.file</code>. O EPlayer Nova não pode ver, analisar nem modificar quaisquer documentos ou fotos pessoais do seu Google Drive.'
+            title: 'Permissions minimales',
+            desc: 'Ne demande que <code>drive.appdata</code> et <code>drive.file</code>, jamais vos fichiers personnels.'
           },
           {
-            title: 'O áudio fica local',
-            desc: 'Os seus ficheiros MP3/FLAC nunca são enviados. Apenas metadados portáteis, listas de reprodução, letras e linhas temporais comprimidas dos visualizadores são sincronizados quando ativado.'
+            title: 'L’audio reste local',
+            desc: 'Vos MP3/FLAC ne sont jamais envoyés ; seuls métadonnées, playlists, paroles et chronologies de visualiseurs se synchronisent.'
           },
           {
-            title: 'Controlo total',
-            desc: 'Desligue o Google Drive ou o Last.fm a qualquer momento nas Definições, ou revogue o acesso diretamente nas definições de segurança da sua conta Google.'
+            title: 'Contrôle total',
+            desc: 'Déconnectez Drive ou Last.fm dans les Paramètres ou révoquez l’accès dans Google.'
           }
         ]
       },
       download: {
-        kicker: 'Disponibilidade',
-        title: 'Disponível hoje no Windows, a expandir para todo o lado',
+        kicker: 'Disponibilité',
+        title: 'Disponible aujourd’hui sur Windows, bientôt partout',
         subtitle:
-          'Instale já a versão oficial para Windows a partir da Microsoft Store. As versões para Android, Wear OS e Linux estão em preparação.',
+          'Installez dès aujourd’hui sur Windows ; Android et Wear OS arrivent bientôt, et Web et Linux sont sur GitHub.',
         platforms: [
           {
             status: 'live',
-            statusLabel: 'Disponível agora',
+            statusLabel: 'Disponible maintenant',
             title: 'Windows 10 / 11',
-            desc: 'Pacote MSIX oficial na Microsoft Store com SMTC nativo, associações de ficheiros e atualizações automáticas.',
-            cta: 'Transferir na Microsoft Store'
+            desc: 'MSIX officiel sur le Microsoft Store avec SMTC natif et mises à jour automatiques.',
+            cta: 'Télécharger sur le Microsoft Store'
           },
           {
             status: 'soon',
-            statusLabel: 'Em breve',
-            title: 'Android e Wear OS',
-            desc: 'A concluir os testes na Google Play. Inclui MediaSession nativo, Bluetooth AVRCP e reprodução offline autónoma no Wear OS.',
-            cta: 'Google Play — Em breve'
+            statusLabel: 'Bientôt disponible',
+            title: 'Android et Wear OS',
+            desc: 'Google Play — bientôt, avec lecture hors ligne autonome sur Wear OS.',
+            cta: 'Google Play — Bientôt'
           },
           {
             status: 'soon',
-            statusLabel: 'Em breve',
-            title: 'Linux Desktop',
-            desc: 'Compilação nativa GTK com controlos multimédia MPRIS, teclas de hardware e empacotamento Snap em preparação.',
-            cta: 'Código-fonte no GitHub'
+            statusLabel: 'Bientôt disponible',
+            title: 'Web et Linux',
+            desc: 'Accès web et version Linux native depuis GitHub.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     it: {
-      pageTitle: 'EPlayer Nova — Lettore musicale local-first multipiattaforma',
+      pageTitle: 'EPlayer Nova — Lettore musicale local-first ubiquo',
       pageDescription:
-        'EPlayer Nova è un lettore musicale multipiattaforma, open source e local-first per Windows, Android, Wear OS, Linux e Web, con visualizzatori audio 3D, Lyrics Studio, editor di metadati e sincronizzazione privata con Google Drive.',
+        'EPlayer Nova è un lettore musicale open source e local-first con sincronizzazione privata su Google Drive per Windows, Android, Wear OS, Linux e Web, visualizzatori 3D, testi sincronizzati ed editor di tag.',
       ogImageAlt:
         'Schermata di EPlayer Nova con il visualizzatore Cyberpunk City',
       brandAria: 'EPlayer Nova, home',
@@ -1396,17 +1224,19 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: 'Schermata successiva',
       showcaseThemeLabel: 'Tema',
       showcasePlatformLabel: 'Piattaforma di anteprima',
+      platformPc: 'PC',
+      platformMobile: 'Mobile',
       hero: {
         title1: 'La tua musica locale,',
-        title2: 'veloce e senza distrazioni',
+        title2: 'sempre con te',
         subtitle:
-          'Un lettore musicale ad alte prestazioni e attento alla privacy, realizzato con Flutter. Abbina la tua collezione locale di FLAC e MP3 a visualizzatori 3D reattivi all’audio, Lyrics Studio, modifica integrata dei tag e sincronizzazione opzionale con Google Drive.',
+          'Il tuo lettore musicale ubiquo: riprendi libreria e riproduzione tra PC, mobile, web e Wear OS — anche correndo senza telefono — sincronizzato in privato con Google Drive.',
         storeCta: 'Scarica da Microsoft Store',
         githubCta: 'Vedi su GitHub',
         stats: [
-          { value: '9+ formati', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 visualizzatori', label: 'GLSL e Voxel 3D' },
-          { value: '11 lingue', label: 'e 8 temi Material 3' }
+          { value: 'PC · Mobile · Web · Wear OS', label: 'Una libreria' },
+          { value: '8 visualizzatori e testi', label: '3D e karaoke' },
+          { value: 'Sync Google Drive', label: 'Privata e locale' }
         ]
       },
       showcase: {
@@ -1416,32 +1246,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'Libreria',
             title: 'Libreria',
-            desc: 'Libreria locale veloce e paginata con ricerca istantanea, suggerimenti intelligenti e cache delle copertine degli album.',
-            alt: 'Vista Libreria di EPlayer Nova con migliaia di brani locali e ricerca istantanea'
+            desc: 'Libreria locale veloce con ricerca istantanea e cache delle copertine.',
+            alt: 'Vista Libreria di EPlayer Nova con brani locali e ricerca istantanea'
           },
           {
             tab: 'In riproduzione',
             title: 'In riproduzione',
-            desc: 'Schermata di riproduzione senza distrazioni con code dinamiche, scorciatoie da tastiera e SMTC nativo di Windows.',
-            alt: 'Schermata In riproduzione di EPlayer Nova con copertina dell’album e controlli di riproduzione'
+            desc: 'Player essenziale con coda, scorciatoie e SMTC di Windows.',
+            alt: 'Schermata In riproduzione di EPlayer Nova con copertina e controlli'
           },
           {
             tab: 'Testi sincronizzati',
             title: 'Visualizzatore di testi sincronizzati',
-            desc: 'Testi LRC sincronizzati in stile karaoke con Lyrics Studio, editor interattivo dei tempi e ricerca da più fonti.',
-            alt: 'Visualizzatore di testi sincronizzati in stile karaoke di EPlayer Nova'
+            desc: 'Testi LRC sincronizzati in stile karaoke con editor dei tempi interattivo.',
+            alt: 'Visualizzatore di testi sincronizzati di EPlayer Nova'
           },
           {
             tab: 'Città cyberpunk',
             title: 'Visualizzatore Città cyberpunk',
-            desc: 'Strada neon synthwave che reagisce in tempo reale a bassi, battiti e bande di frequenza.',
-            alt: 'Visualizzatore 3D Città cyberpunk di EPlayer Nova reattivo all’audio'
+            desc: 'Città synthwave al neon che reagisce a bassi e battiti in tempo reale.',
+            alt: 'Visualizzatore 3D Città cyberpunk di EPlayer Nova'
           },
           {
             tab: 'Mondo procedurale 3D',
             title: 'Mondo procedurale 3D',
-            desc: 'Generatore di terreno voxel 3D in tempo reale con cubi, fiumi, alberi e illuminazione atmosferica sincronizzato con la tua musica.',
-            alt: 'Visualizzatore audio voxel Mondo procedurale 3D di EPlayer Nova'
+            desc: 'Terreno voxel con fiumi, alberi e luci sincronizzate con la musica.',
+            alt: 'Visualizzatore voxel Mondo procedurale 3D di EPlayer Nova'
           }
         ]
       },
@@ -1449,56 +1279,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'Libreria',
           title: 'Libreria',
-          desc: 'La tua collezione musicale locale in un’interfaccia mobile pulita e veloce, con ricerca istantanea e copertine.',
-          alt: 'Schermata Libreria di EPlayer Nova su Android con brani locali'
+          desc: 'La tua musica locale in un’interfaccia mobile pulita e veloce.',
+          alt: 'Schermata Libreria di EPlayer Nova su mobile'
         },
         {
           tab: 'In riproduzione',
           title: 'In riproduzione',
-          desc: 'Copertina, controlli di riproduzione e coda in un lettore mobile essenziale.',
-          alt: 'Schermata In riproduzione di EPlayer Nova su Android con copertina e controlli'
+          desc: 'Copertina, controlli e coda in un lettore mobile essenziale.',
+          alt: 'Schermata In riproduzione di EPlayer Nova su mobile'
         },
         {
           tab: 'Testi sincronizzati',
           title: 'Testi sincronizzati',
-          desc: 'Testi sincronizzati in stile karaoke che seguono ogni riga sul tuo telefono.',
-          alt: 'Schermata dei testi sincronizzati di EPlayer Nova su Android'
+          desc: 'Testi in stile karaoke che seguono ogni riga sul telefono.',
+          alt: 'Schermata dei testi sincronizzati di EPlayer Nova su mobile'
         }
       ],
       features: {
         kicker: 'Pensato per gli amanti della musica',
         title: 'Tutto ciò che la tua libreria locale merita',
         subtitle:
-          'Progettato per essere veloce su collezioni numerose senza compromessi su resa visiva o privacy.',
+          'Veloce su collezioni numerose, privato per design e curato ovunque.',
         items: [
           {
-            title: '8 visualizzatori audio in tempo reale',
-            desc: 'Passa al volo tra Mondo procedurale 3D (terreno voxel), Città cyberpunk, Audio Surf 3D, Testi sincronizzati, Tunnel audio GLSL, Impulso di particelle e spettri di frequenza di precisione guidati da timeline acustiche in cache.',
+            title: 'Riproduzione ubiqua e sync Drive',
+            desc: 'Riprendi libreria e riproduzione tra PC, mobile, web e Wear OS — anche correndo senza telefono — sincronizzate in privato con Google Drive.',
+            chips: ['PC', 'Mobile', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 visualizzatori in tempo reale',
+            desc: 'Passa tra Mondo procedurale 3D, Città cyberpunk, Audio Surf 3D, testi sincronizzati e shader GLSL.',
             chips: [
               'Mondo procedurale 3D',
               'Città cyberpunk',
               'Audio Surf 3D',
-              'Shader GLSL'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio e LRC sincronizzati',
-            desc: 'Leggi testi sincronizzati in stile karaoke, regola i tempi delle righe in modo interattivo, visualizza in anteprima le corrispondenze tra più fonti o scarica in blocco i testi mancanti per l’intera libreria con limitazione intelligente.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Editor dei tempi']
+            desc: 'Leggi testi karaoke, regola i tempi e scarica in blocco quelli mancanti.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'Motore audio nativo',
-            desc: 'Riproduci MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA e AIFF con associazioni file di Esplora file di Windows, controlli schermata di blocco SMTC, Android MediaSession e Bluetooth AVRCP.',
+            desc: 'Riproduce MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA e AIFF con controlli multimediali nativi.',
             chips: []
           },
           {
-            title: 'Editor di tag ID3 / Vorbis',
-            desc: 'Correggi titoli, artisti, album e metadati direttamente nell’app, con ricerca online opzionale tramite MusicBrainz, Discogs e impronta digitale AcoustID.',
-            chips: []
-          },
-          {
-            title: 'Sincronizzazione Drive e Last.fm',
-            desc: 'Sincronizza playlist, preferiti, conteggi di riproduzione, testi e impostazioni tra dispositivi tramite Google Drive App Data, esporta archivi portatili <code>.epbak</code> e abilita facoltativamente lo scrobbling Last.fm.',
+            title: 'Editor di tag e Last.fm',
+            desc: 'Correggi i tag ID3/Vorbis nell’app e attiva Last.fm se vuoi.',
             chips: []
           }
         ]
@@ -1506,61 +1336,253 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'Privacy al primo posto e trasparenza Google Drive',
         intro:
-          'EPlayer Nova è progettato affinché i tuoi file musicali e la cronologia di ascolto restino sotto il tuo controllo. Nessuna pubblicità, nessun SDK di analisi e nessun server cloud di proprietà dello sviluppatore.',
+          'Musica e cronologia restano tue: nessuna pubblicità, SDK di analisi o server dello sviluppatore.',
         items: [
           {
-            title: 'Archiviazione isolata dei dati dell’app',
-            desc: 'La sincronizzazione opzionale con Google Drive archivia i file delta esclusivamente nella tua cartella privata dei dati dell’app (<code>spaces=appDataFolder</code>), nascosta alle altre app.'
+            title: 'Dati dell’app isolati',
+            desc: 'La sincronizzazione salva i delta solo nella tua cartella privata (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Limiti rigorosi di autorizzazione',
-            desc: 'Richiede solo <code>drive.appdata</code> e <code>drive.file</code>. EPlayer Nova non può visualizzare, analizzare o modificare alcun documento o foto personale su Google Drive.'
+            title: 'Permessi minimi',
+            desc: 'Richiede solo <code>drive.appdata</code> e <code>drive.file</code>, mai i tuoi file personali.'
           },
           {
             title: 'L’audio resta locale',
-            desc: 'I tuoi file MP3/FLAC non vengono mai caricati. Quando abilitato, vengono sincronizzati solo metadati portatili, playlist, testi e timeline compresse dei visualizzatori.'
+            desc: 'I file MP3/FLAC non vengono mai caricati; sincronizzano solo metadati, playlist, testi e timeline dei visualizzatori.'
           },
           {
             title: 'Controllo completo',
-            desc: 'Scollega Google Drive o Last.fm in qualsiasi momento dalle Impostazioni, oppure revoca l’accesso direttamente nelle impostazioni di sicurezza del tuo account Google.'
+            desc: 'Scollega Drive o Last.fm dalle Impostazioni o revoca l’accesso in Google.'
           }
         ]
       },
       download: {
         kicker: 'Disponibilità',
-        title: 'Disponibile oggi su Windows, in arrivo ovunque',
+        title: 'Disponibile oggi su Windows, presto ovunque',
         subtitle:
-          'Installa ora la versione ufficiale per Windows dal Microsoft Store. Le versioni per Android, Wear OS e Linux sono in preparazione.',
+          'Installa oggi su Windows; Android e Wear OS arrivano presto, Web e Linux sono su GitHub.',
         platforms: [
           {
             status: 'live',
             statusLabel: 'Disponibile ora',
             title: 'Windows 10 / 11',
-            desc: 'Pacchetto MSIX ufficiale su Microsoft Store con SMTC nativo, associazioni file e aggiornamenti automatici.',
+            desc: 'MSIX ufficiale su Microsoft Store con SMTC nativo e aggiornamenti automatici.',
             cta: 'Scarica da Microsoft Store'
           },
           {
             status: 'soon',
             statusLabel: 'In arrivo',
             title: 'Android e Wear OS',
-            desc: 'Test su Google Play in fase di completamento. Include MediaSession nativo, Bluetooth AVRCP e riproduzione offline autonoma su Wear OS.',
+            desc: 'Google Play — in arrivo, con riproduzione offline autonoma su Wear OS.',
             cta: 'Google Play — In arrivo'
           },
           {
             status: 'soon',
             statusLabel: 'In arrivo',
-            title: 'Linux Desktop',
-            desc: 'Build nativa GTK con controlli multimediali MPRIS, tasti hardware e pacchettizzazione Snap in preparazione.',
-            cta: 'Codice sorgente su GitHub'
+            title: 'Web e Linux',
+            desc: 'Accesso web e build Linux nativa da GitHub.',
+            cta: 'GitHub / Web'
+          }
+        ]
+      }
+    },
+    pt: {
+      pageTitle: 'EPlayer Nova — Leitor de música local-first ubíquo',
+      pageDescription:
+        'EPlayer Nova é um leitor de música open source e local-first com sincronização privada no Google Drive para Windows, Android, Wear OS, Linux e Web, visualizadores 3D, letras sincronizadas e edição de etiquetas.',
+      ogImageAlt:
+        'Captura de ecrã do EPlayer Nova com o visualizador Cyberpunk City',
+      brandAria: 'EPlayer Nova, início',
+      navAria: 'Navegação principal',
+      navProjects: 'Projetos',
+      navShowcase: 'Galeria',
+      navFeatures: 'Funcionalidades',
+      navDownload: 'Transferir',
+      navPrivacy: 'Privacidade',
+      navTerms: 'Termos',
+      navStore: 'Microsoft Store',
+      menuOpenAria: 'Abrir menu',
+      menuCloseAria: 'Fechar menu',
+      langSelectAria: 'Idioma',
+      footerNavAria: 'Rodapé',
+      footerPrivacy: 'Política de privacidade',
+      footerTerms: 'Termos de serviço',
+      footerProjects: 'Outros projetos do programador',
+      footerContact: 'Contacto',
+      footerAiNote: 'Traduções feitas com IA.',
+      lightboxClose: 'Fechar pré-visualização',
+      showcaseThumbAria: 'Mostrar captura {tab}',
+      carouselPrev: 'Captura anterior',
+      carouselNext: 'Captura seguinte',
+      showcaseThemeLabel: 'Tema',
+      showcasePlatformLabel: 'Plataforma de pré-visualização',
+      platformPc: 'PC',
+      platformMobile: 'Móvel',
+      hero: {
+        title1: 'A sua música local,',
+        title2: 'em todo o lado',
+        subtitle:
+          'O seu leitor de música ubíquo: retome a biblioteca e a reprodução em PC, telemóvel, web e Wear OS — mesmo a correr sem o telemóvel — sincronizado de forma privada com o Google Drive.',
+        storeCta: 'Obter na Microsoft Store',
+        githubCta: 'Ver no GitHub',
+        stats: [
+          { value: 'PC · Móvel · Web · Wear OS', label: 'Uma biblioteca' },
+          { value: '8 visualizadores e letras', label: '3D e karaoke' },
+          { value: 'Sincronização Drive', label: 'Privada e local' }
+        ]
+      },
+      showcase: {
+        aria: 'Capturas de ecrã da aplicação',
+        zoomHint: 'Clique na imagem para ampliar',
+        items: [
+          {
+            tab: 'Biblioteca',
+            title: 'Biblioteca',
+            desc: 'Biblioteca local rápida com pesquisa instantânea e cache de capas.',
+            alt: 'Vista Biblioteca do EPlayer Nova com faixas locais e pesquisa instantânea'
+          },
+          {
+            tab: 'A reproduzir',
+            title: 'A reproduzir agora',
+            desc: 'Leitor focado com fila, atalhos e SMTC do Windows.',
+            alt: 'Ecrã A reproduzir agora do EPlayer Nova com capa e controlos'
+          },
+          {
+            tab: 'Letras sincronizadas',
+            title: 'Visualizador de letras sincronizadas',
+            desc: 'Letras LRC sincronizadas ao estilo karaoke com editor de tempos.',
+            alt: 'Visualizador de letras sincronizadas do EPlayer Nova'
+          },
+          {
+            tab: 'Cidade Cyberpunk',
+            title: 'Visualizador Cidade Cyberpunk',
+            desc: 'Cidade synthwave de néon que reage a graves e batidas em tempo real.',
+            alt: 'Visualizador 3D Cidade Cyberpunk do EPlayer Nova'
+          },
+          {
+            tab: 'Mundo procedural 3D',
+            title: 'Mundo procedural 3D',
+            desc: 'Terreno voxel com rios, árvores e iluminação sincronizada com a música.',
+            alt: 'Visualizador voxel Mundo procedural 3D do EPlayer Nova'
+          }
+        ]
+      },
+      androidShowcase: [
+        {
+          tab: 'Biblioteca',
+          title: 'Biblioteca',
+          desc: 'A sua música local numa interface móvel limpa e rápida.',
+          alt: 'Ecrã Biblioteca do EPlayer Nova no telemóvel'
+        },
+        {
+          tab: 'A reproduzir',
+          title: 'A reproduzir agora',
+          desc: 'Capa, controlos e fila num leitor móvel focado.',
+          alt: 'Ecrã A reproduzir agora do EPlayer Nova no telemóvel'
+        },
+        {
+          tab: 'Letras sincronizadas',
+          title: 'Letras sincronizadas',
+          desc: 'Letras ao estilo karaoke que seguem cada linha no telemóvel.',
+          alt: 'Ecrã de letras sincronizadas do EPlayer Nova no telemóvel'
+        }
+      ],
+      features: {
+        kicker: 'Feito para amantes de música',
+        title: 'Tudo o que a sua biblioteca local merece',
+        subtitle:
+          'Rápido em coleções grandes, privado por conceção e cuidado em todo o lado.',
+        items: [
+          {
+            title: 'Reprodução ubíqua e sincronização Drive',
+            desc: 'Retome a biblioteca e a reprodução em PC, telemóvel, web e Wear OS — mesmo a correr sem o telemóvel — sincronizado de forma privada com o Google Drive.',
+            chips: ['PC', 'Móvel', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 visualizadores em tempo real',
+            desc: 'Alterne entre Mundo procedural 3D, Cidade Cyberpunk, Audio Surf 3D, letras sincronizadas e shaders GLSL.',
+            chips: [
+              'Mundo procedural 3D',
+              'Cidade Cyberpunk',
+              'Audio Surf 3D',
+              'GLSL'
+            ]
+          },
+          {
+            title: 'Lyrics Studio e LRC sincronizado',
+            desc: 'Leia letras karaoke, ajuste tempos e transfira em bloco as que faltam.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
+          },
+          {
+            title: 'Motor de áudio nativo',
+            desc: 'Reproduz MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA e AIFF com controlos multimédia nativos.',
+            chips: []
+          },
+          {
+            title: 'Editor de etiquetas e Last.fm',
+            desc: 'Corrija etiquetas ID3/Vorbis na app e ative o Last.fm se quiser.',
+            chips: []
+          }
+        ]
+      },
+      trust: {
+        title: 'Privacidade em primeiro lugar e transparência Drive',
+        intro:
+          'A sua música e histórico são seus — sem anúncios, SDKs de análise ou servidores do programador.',
+        items: [
+          {
+            title: 'Dados da app isolados',
+            desc: 'A sincronização guarda os delta apenas na sua pasta privada (<code>spaces=appDataFolder</code>).'
+          },
+          {
+            title: 'Permissões mínimas',
+            desc: 'Solicita apenas <code>drive.appdata</code> e <code>drive.file</code>, nunca os seus ficheiros pessoais.'
+          },
+          {
+            title: 'O áudio fica local',
+            desc: 'Os MP3/FLAC nunca são enviados; só metadados, listas, letras e linhas de visualizadores sincronizam.'
+          },
+          {
+            title: 'Controlo total',
+            desc: 'Desligue Drive ou Last.fm nas Definições ou revogue o acesso na Google.'
+          }
+        ]
+      },
+      download: {
+        kicker: 'Disponibilidade',
+        title: 'Disponível hoje no Windows, em breve em todo o lado',
+        subtitle:
+          'Instale hoje no Windows; Android e Wear OS chegam em breve, e Web e Linux estão no GitHub.',
+        platforms: [
+          {
+            status: 'live',
+            statusLabel: 'Disponível agora',
+            title: 'Windows 10 / 11',
+            desc: 'MSIX oficial na Microsoft Store com SMTC nativo e atualizações automáticas.',
+            cta: 'Transferir na Microsoft Store'
+          },
+          {
+            status: 'soon',
+            statusLabel: 'Em breve',
+            title: 'Android e Wear OS',
+            desc: 'Google Play — em breve, com reprodução offline autónoma no Wear OS.',
+            cta: 'Google Play — Em breve'
+          },
+          {
+            status: 'soon',
+            statusLabel: 'Em breve',
+            title: 'Web e Linux',
+            desc: 'Acesso web e compilação Linux nativa no GitHub.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     ja: {
       pageTitle:
-        'EPlayer Nova — ローカルファーストのクロスプラットフォーム音楽プレーヤー',
+        'EPlayer Nova — どこでも聴けるローカルファースト音楽プレーヤー',
       pageDescription:
-        'EPlayer Nova は、Windows、Android、Wear OS、Linux、Web に対応するオープンソースのローカルファースト音楽プレーヤーです。3D オーディオビジュアライザー、Lyrics Studio、メタデータ編集、Google Drive 同期を備えています。',
+        'EPlayer Nova は、Windows、Android、Wear OS、Linux、Web で使えるオープンソースのローカルファースト音楽プレーヤーです。Google Drive のプライベート同期、3D ビジュアライザー、同期歌詞、タグ編集を備えています。',
       ogImageAlt:
         'Cyberpunk City ビジュアライザーを表示した EPlayer Nova のスクリーンショット',
       brandAria: 'EPlayer Nova、ホーム',
@@ -1587,20 +1609,25 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: '次のスクリーンショット',
       showcaseThemeLabel: 'テーマ',
       showcasePlatformLabel: 'プレビューのプラットフォーム',
+      platformPc: 'PC',
+      platformMobile: 'モバイル',
       hero: {
         title1: 'あなたの音楽ライブラリを、',
-        title2: 'もっと速く、シンプルに',
+        title2: 'どこへでも',
         subtitle:
-          'Flutter で作られた、プライバシーを重視した高性能な音楽プレーヤー。ローカルの FLAC や MP3 コレクションを、3D オーディオビジュアライザー、Lyrics Studio、タグ編集、Google Drive とのオプション同期と組み合わせられます。',
+          'どこでも聴ける音楽プレーヤー。PC、モバイル、Web、Wear OS でライブラリと再生を引き継ぎ、スマホなしのランニングにも対応。Google Drive とプライベートに同期します。',
         storeCta: 'Microsoft Store で入手',
         githubCta: 'GitHub で見る',
         stats: [
           {
-            value: '9+ フォーマット',
-            label: 'FLAC, MP3, WAV, OPUS, M4A, OGG'
+            value: 'PC · モバイル · Web · Wear OS',
+            label: 'ひとつのライブラリ'
           },
-          { value: '8 ビジュアライザー', label: 'GLSL & 3D Voxel' },
-          { value: '11 言語', label: '& 8 つの Material 3 テーマ' }
+          { value: '8 ビジュアライザー & 歌詞', label: '3D & カラオケ' },
+          {
+            value: 'Google Drive 同期',
+            label: 'プライベート & ローカル'
+          }
         ]
       },
       showcase: {
@@ -1610,32 +1637,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'ライブラリ',
             title: 'ライブラリ',
-            desc: 'ページ分割された高速なローカルライブラリ。瞬時の検索、スマートな候補、アルバムアートのキャッシュを備えています。',
-            alt: '数千のローカルトラックと瞬時検索を表示した EPlayer Nova のライブラリ画面'
+            desc: '瞬時検索とアルバムアートキャッシュを備えた高速ローカルライブラリ。',
+            alt: 'ローカルトラックと瞬時検索を表示した EPlayer Nova のライブラリ画面'
           },
           {
             tab: '再生中',
             title: '再生中',
-            desc: '動的なキュー、キーボードショートカット、Windows ネイティブの SMTC を備えた、集中できる再生画面。',
-            alt: 'アルバムアートと再生コントロールを表示した EPlayer Nova の再生中画面'
+            desc: 'キュー、ショートカット、Windows SMTC を備えた集中型プレーヤー。',
+            alt: 'アルバムアートとコントロールを表示した EPlayer Nova の再生中画面'
           },
           {
             tab: '同期歌詞',
             title: '同期歌詞ビジュアライザー',
-            desc: 'Lyrics Studio によるカラオケ風の同期 LRC 歌詞。タイミングの対話的編集と複数ソース検索に対応します。',
+            desc: 'タイミングエディター付きのカラオケ風同期 LRC 歌詞。',
             alt: 'EPlayer Nova のカラオケ風同期歌詞ビジュアライザー'
           },
           {
             tab: 'Cyberpunk City',
             title: 'Cyberpunk City ビジュアライザー',
-            desc: '低音、ビート、周波数帯にリアルタイムで反応するネオン風の街並み。',
-            alt: 'EPlayer Nova の Cyberpunk City 3D オーディオリアクティブビジュアライザー'
+            desc: '低音とビートにリアルタイムで反応するネオン街。',
+            alt: 'EPlayer Nova の Cyberpunk City 3D ビジュアライザー'
           },
           {
             tab: 'Procedural World 3D',
             title: 'Procedural World 3D',
-            desc: 'キューブ、川、木々、雰囲気のあるライティングを備え、音楽に同期するリアルタイム 3D ボクセル地形ジェネレーター。',
-            alt: 'EPlayer Nova の Procedural World 3D ボクセルオーディオビジュアライザー'
+            desc: '川、木々、音楽に同期した光を持つボクセル地形。',
+            alt: 'EPlayer Nova の Procedural World 3D ボクセルビジュアライザー'
           }
         ]
       },
@@ -1643,56 +1670,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'ライブラリ',
           title: 'ライブラリ',
-          desc: 'ローカルの音楽コレクションを、瞬時検索とアルバムアートを備えた見やすく軽快なモバイルレイアウトで。',
-          alt: 'ローカルトラックを表示した Android 版 EPlayer Nova のライブラリ画面'
+          desc: '見やすく軽快なモバイル画面のローカル音楽。',
+          alt: 'モバイル版 EPlayer Nova のライブラリ画面'
         },
         {
           tab: '再生中',
           title: '再生中',
-          desc: 'アルバムアート、再生コントロール、キューへのアクセスをまとめたシンプルなモバイルプレーヤー。',
-          alt: 'アルバムアートとコントロールを表示した Android 版 EPlayer Nova の再生中画面'
+          desc: 'アルバムアート、再生コントロール、キューをモバイルで。',
+          alt: 'モバイル版 EPlayer Nova の再生中画面'
         },
         {
           tab: '同期歌詞',
           title: '同期歌詞',
-          desc: 'スマートフォンで一行ずつ追いかけるカラオケ風の同期歌詞。',
-          alt: 'Android 版 EPlayer Nova の同期歌詞画面'
+          desc: 'スマートフォンで一行ずつ追うカラオケ風歌詞。',
+          alt: 'モバイル版 EPlayer Nova の同期歌詞画面'
         }
       ],
       features: {
         kicker: '音楽が好きな人のために',
         title: 'ローカルライブラリにふさわしいすべてを',
         subtitle:
-          '大きなコレクションでもすばやく動作しながら、見た目の美しさとプライバシーを両立。',
+          '大きなコレクションでも速く、プライバシー重視で、どこでも洗練。',
         items: [
           {
-            title: '8 種類のリアルタイムオーディオビジュアライザー',
-            desc: 'キャッシュされた音響タイムラインを基に、Procedural World 3D（ボクセル地形）、Cyberpunk City、Audio Surf 3D、同期歌詞、GLSL Audio Tunnel、Particle Pulse、高精度スペクトラムを即座に切り替えられます。',
+            title: 'どこでも再生 & Drive 同期',
+            desc: 'PC、モバイル、Web、Wear OS でライブラリと再生を引き継ぎ、スマホなしのランニングにも対応。Google Drive でプライベートに同期します。',
+            chips: ['PC', 'モバイル', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 種類のリアルタイムビジュアライザー',
+            desc: 'Procedural World 3D、Cyberpunk City、Audio Surf 3D、同期歌詞、GLSL シェーダーを切り替え。',
             chips: [
               'Procedural World 3D',
               'Cyberpunk City',
               'Audio Surf 3D',
-              'GLSL シェーダー'
+              'GLSL'
             ]
           },
           {
-            title: 'Lyrics Studio と同期 LRC',
-            desc: 'カラオケ風の同期歌詞を読み、行のタイムスタンプを対話的に微調整し、複数ソースの一致をプレビューしたり、スマートなスロットリングでライブラリ全体の不足歌詞を一括ダウンロードできます。',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'タイミングエディター']
+            title: 'Lyrics Studio & 同期 LRC',
+            desc: 'カラオケ歌詞を読み、タイミングを編集し、不足歌詞を一括取得。',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'ネイティブオーディオエンジン',
-            desc: 'MP3、FLAC、WAV、OGG、M4A、AAC、OPUS、WMA、AIFF の再生に対応。Windows エクスプローラーのファイル関連付け、SMTC ロック画面コントロール、Android MediaSession、Bluetooth AVRCP も利用できます。',
+            desc: 'MP3、FLAC、WAV、OGG、M4A、AAC、OPUS、WMA、AIFF をネイティブメディアコントロールで再生。',
             chips: []
           },
           {
-            title: 'ID3 / Vorbis タグエディター',
-            desc: 'タイトル、アーティスト、アルバム、メタデータをアプリ内で修正でき、MusicBrainz、Discogs、AcoustID フィンガープリントによるオンライン検索もオプションで利用できます。',
-            chips: []
-          },
-          {
-            title: 'Drive 同期と Last.fm',
-            desc: 'Google Drive App Data でプレイリスト、お気に入り、再生回数、歌詞、設定をデバイス間で同期し、ポータブルな <code>.epbak</code> アーカイブをエクスポート、Last.fm スクロブルも任意で有効にできます。',
+            title: 'タグエディター & Last.fm',
+            desc: 'アプリ内で ID3/Vorbis タグを修正し、必要なら Last.fm 連携も。',
             chips: []
           }
         ]
@@ -1700,60 +1727,60 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'プライバシー優先と Google Drive の透明性',
         intro:
-          'EPlayer Nova は、音楽ファイルと再生履歴をあなたの管理下に保つよう設計されています。広告、分析 SDK、開発者のクラウドサーバーはありません。',
+          '音楽と履歴はあなたのもの。広告、分析 SDK、開発者のサーバーはありません。',
         items: [
           {
-            title: '分離されたアプリデータストレージ',
-            desc: 'オプションの Google Drive 同期は、差分ファイルをアプリ専用のプライベートデータフォルダー（<code>spaces=appDataFolder</code>）にのみ保存し、他のアプリからは隠されます。'
+            title: '分離されたアプリデータ',
+            desc: 'Drive 同期は差分を専用のプライベートフォルダー（<code>spaces=appDataFolder</code>）にのみ保存。'
           },
           {
-            title: '厳格なスコープ境界',
-            desc: '<code>drive.appdata</code> と <code>drive.file</code> のみを要求します。EPlayer Nova は Google Drive 上の個人的なドキュメントや写真を閲覧、スキャン、変更することはできません。'
+            title: '最小限の権限',
+            desc: '<code>drive.appdata</code> と <code>drive.file</code> のみを要求し、個人ファイルには触れません。'
           },
           {
-            title: 'オーディオはローカルに',
-            desc: 'MP3/FLAC ファイルがアップロードされることはありません。有効にした場合でも、ポータブルなメタデータ、プレイリスト、歌詞、圧縮されたビジュアライザータイムラインのみが同期されます。'
+            title: 'オーディオはローカル',
+            desc: 'MP3/FLAC はアップロードされず、メタデータ、プレイリスト、歌詞、ビジュアライザー情報のみ同期。'
           },
           {
             title: '完全なコントロール',
-            desc: '設定からいつでも Google Drive や Last.fm の接続を解除するか、Google アカウントのセキュリティ設定で直接アクセスを取り消せます。'
+            desc: '設定で Drive や Last.fm を解除、または Google でアクセスを取り消せます。'
           }
         ]
       },
       download: {
         kicker: '提供状況',
-        title: 'Windows で本日公開中、対応プラットフォームを拡大中',
+        title: '本日 Windows で公開中、まもなくどこでも',
         subtitle:
-          'Microsoft Store から公式の Windows 版を今すぐインストールできます。Android、Wear OS、Linux 版は準備中です。',
+          'Windows は本日インストール可能。Android & Wear OS は近日公開、Web & Linux は GitHub で。',
         platforms: [
           {
             status: 'live',
             statusLabel: '提供中',
             title: 'Windows 10 / 11',
-            desc: 'Microsoft Store の公式 MSIX パッケージ。ネイティブ SMTC、ファイル関連付け、自動更新に対応。',
+            desc: 'Microsoft Store の公式 MSIX。ネイティブ SMTC と自動更新に対応。',
             cta: 'Microsoft Store でダウンロード'
           },
           {
             status: 'soon',
             statusLabel: '近日公開',
             title: 'Android & Wear OS',
-            desc: 'Google Play のテストを完了中。ネイティブ MediaSession、Bluetooth AVRCP、Wear OS でのオフライン再生に対応します。',
+            desc: 'Google Play — 近日公開。Wear OS のオフライン再生に対応。',
             cta: 'Google Play — 近日公開'
           },
           {
             status: 'soon',
             statusLabel: '近日公開',
-            title: 'Linux デスクトップ',
-            desc: 'MPRIS メディアコントロール、ハードウェアキー、Snap パッケージングを備えたネイティブ GTK ビルドを準備中。',
-            cta: 'GitHub のソースコード'
+            title: 'Web & Linux',
+            desc: 'Web アクセスと GitHub からのネイティブ Linux ビルド。',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     ko: {
-      pageTitle: 'EPlayer Nova — 로컬 우선 크로스 플랫폼 음악 플레이어',
+      pageTitle: 'EPlayer Nova — 어디서나 쓰는 로컬 우선 음악 플레이어',
       pageDescription:
-        'EPlayer Nova는 Windows, Android, Wear OS, Linux, Web을 지원하는 오픈 소스 로컬 우선 음악 플레이어로, 3D 오디오 비주얼라이저, Lyrics Studio, 메타데이터 편집, Google Drive 동기화를 제공합니다.',
+        'EPlayer Nova는 Windows, Android, Wear OS, Linux, Web을 지원하는 오픈 소스 로컬 우선 음악 플레이어로, Google Drive 비공개 동기화, 3D 비주얼라이저, 동기화 가사, 태그 편집을 제공합니다.',
       ogImageAlt: 'Cyberpunk City 비주얼라이저가 보이는 EPlayer Nova 스크린샷',
       brandAria: 'EPlayer Nova, 홈',
       navAria: '기본 내비게이션',
@@ -1779,17 +1806,22 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: '다음 스크린샷',
       showcaseThemeLabel: '테마',
       showcasePlatformLabel: '미리보기 플랫폼',
+      platformPc: 'PC',
+      platformMobile: '모바일',
       hero: {
         title1: '내 음악 라이브러리,',
-        title2: '빠르고 간편하게',
+        title2: '어디서나 함께',
         subtitle:
-          'Flutter로 만든 고성능 개인정보 우선 음악 플레이어입니다. 로컬 FLAC 및 MP3 컬렉션을 3D 오디오 반응형 비주얼라이저, Lyrics Studio, 태그 편집, Google Drive 선택 동기화와 함께 즐기세요.',
+          '어디서나 듣는 음악 플레이어: PC, 모바일, Web, Wear OS에서 라이브러리와 재생을 이어가고, 휴대폰 없이 달리기도 지원합니다. Google Drive와 비공개로 동기화됩니다.',
         storeCta: 'Microsoft Store에서 받기',
         githubCta: 'GitHub에서 보기',
         stats: [
-          { value: '9+ 포맷', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 비주얼라이저', label: 'GLSL & 3D Voxel' },
-          { value: '11개 언어', label: '& 8가지 Material 3 테마' }
+          {
+            value: 'PC · 모바일 · Web · Wear OS',
+            label: '하나의 라이브러리'
+          },
+          { value: '비주얼라이저 8종 & 가사', label: '3D & 노래방' },
+          { value: 'Google Drive 동기화', label: '비공개 & 로컬 우선' }
         ]
       },
       showcase: {
@@ -1799,32 +1831,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: '라이브러리',
             title: '라이브러리',
-            desc: '빠른 페이지형 로컬 라이브러리. 즉시 검색, 스마트 추천, 앨범 아트 캐시를 제공합니다.',
-            alt: '수천 개의 로컬 트랙과 즉시 검색이 보이는 EPlayer Nova 라이브러리 화면'
+            desc: '즉시 검색과 앨범 아트 캐시를 갖춘 빠른 로컬 라이브러리.',
+            alt: '로컬 트랙과 즉시 검색이 보이는 EPlayer Nova 라이브러리 화면'
           },
           {
             tab: '재생 중',
             title: '재생 중',
-            desc: '동적 대기열, 키보드 단축키, Windows 네이티브 SMTC를 갖춘 방해 없는 재생 화면.',
-            alt: '앨범 아트와 재생 컨트롤이 보이는 EPlayer Nova 재생 중 화면'
+            desc: '대기열, 단축키, Windows SMTC를 갖춘 집중형 플레이어.',
+            alt: '앨범 아트와 컨트롤이 보이는 EPlayer Nova 재생 중 화면'
           },
           {
             tab: '동기화 가사',
             title: '동기화 가사 비주얼라이저',
-            desc: 'Lyrics Studio가 지원하는 노래방 스타일 동기화 LRC 가사. 대화형 타이밍 편집과 다중 소스 검색을 제공합니다.',
-            alt: 'EPlayer Nova 노래방 스타일 동기화 가사 비주얼라이저'
+            desc: '대화형 타이밍 편집기를 갖춘 노래방식 동기화 LRC 가사.',
+            alt: 'EPlayer Nova 노래방식 동기화 가사 비주얼라이저'
           },
           {
             tab: 'Cyberpunk City',
             title: 'Cyberpunk City 비주얼라이저',
-            desc: '저음, 비트, 주파수 대역에 실시간으로 반응하는 네온 신스웨이브 거리 풍경.',
-            alt: 'EPlayer Nova Cyberpunk City 3D 오디오 반응형 비주얼라이저'
+            desc: '저음과 비트에 실시간으로 반응하는 네온 도시.',
+            alt: 'EPlayer Nova Cyberpunk City 3D 비주얼라이저'
           },
           {
             tab: 'Procedural World 3D',
             title: 'Procedural World 3D',
-            desc: '큐브, 강, 나무, 분위기 있는 조명을 갖춘 실시간 3D 복셀 지형 생성기가 음악에 맞춰 움직입니다.',
-            alt: 'EPlayer Nova Procedural World 3D 복셀 오디오 비주얼라이저'
+            desc: '강, 나무, 음악에 맞춘 조명이 있는 복셀 지형.',
+            alt: 'EPlayer Nova Procedural World 3D 복셀 비주얼라이저'
           }
         ]
       },
@@ -1832,56 +1864,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: '라이브러리',
           title: '라이브러리',
-          desc: '즉시 검색과 앨범 아트를 갖춘 깔끔하고 빠른 모바일 레이아웃의 로컬 음악 컬렉션.',
-          alt: '로컬 트랙이 보이는 Android용 EPlayer Nova 라이브러리 화면'
+          desc: '깔끔하고 빠른 모바일 화면의 로컬 음악.',
+          alt: '모바일용 EPlayer Nova 라이브러리 화면'
         },
         {
           tab: '재생 중',
           title: '재생 중',
-          desc: '앨범 아트, 재생 컨트롤, 대기열을 한눈에 볼 수 있는 집중형 모바일 플레이어.',
-          alt: '앨범 아트와 컨트롤이 보이는 Android용 EPlayer Nova 재생 중 화면'
+          desc: '앨범 아트, 재생 컨트롤, 대기열을 모바일에서.',
+          alt: '모바일용 EPlayer Nova 재생 중 화면'
         },
         {
           tab: '동기화 가사',
           title: '동기화 가사',
-          desc: '휴대폰에서 한 줄씩 따라가는 노래방 스타일 동기화 가사.',
-          alt: 'Android용 EPlayer Nova 동기화 가사 화면'
+          desc: '휴대폰에서 한 줄씩 따라가는 노래방식 가사.',
+          alt: '모바일용 EPlayer Nova 동기화 가사 화면'
         }
       ],
       features: {
         kicker: '음악을 사랑하는 사람을 위해',
         title: '로컬 라이브러리에 필요한 모든 것',
         subtitle:
-          '큰 라이브러리에서도 빠르게 동작하면서 시각적 완성도와 개인정보를 타협하지 않습니다.',
+          '큰 라이브러리에서도 빠르고, 설계부터 비공개이며, 어디서나 매끄럽습니다.',
         items: [
           {
-            title: '실시간 오디오 비주얼라이저 8종',
-            desc: '캐시된 음향 타임라인을 기반으로 Procedural World 3D(복셀 지형), Cyberpunk City, Audio Surf 3D, 동기화 가사, GLSL 오디오 터널, Particle Pulse, 정밀 주파수 스펙트럼을 즉시 전환할 수 있습니다.',
+            title: '어디서나 재생 & Drive 동기화',
+            desc: 'PC, 모바일, Web, Wear OS에서 라이브러리와 재생을 이어가고, 휴대폰 없이 달리기도 지원합니다. Google Drive와 비공개로 동기화됩니다.',
+            chips: ['PC', '모바일', 'Web', 'Wear OS']
+          },
+          {
+            title: '실시간 비주얼라이저 8종',
+            desc: 'Procedural World 3D, Cyberpunk City, Audio Surf 3D, 동기화 가사, GLSL 셰이더를 전환하세요.',
             chips: [
               'Procedural World 3D',
               'Cyberpunk City',
               'Audio Surf 3D',
-              'GLSL 셰이더'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio & 동기화 LRC',
-            desc: '노래방 스타일 동기화 가사를 읽고, 줄별 타임스탬프를 대화형으로 조정하며, 여러 소스의 일치 항목을 미리 보고, 스마트 제한으로 라이브러리 전체의 누락된 가사를 일괄 다운로드합니다.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', '타이밍 편집기']
+            desc: '노래방 가사를 읽고, 타이밍을 편집하고, 누락된 가사를 일괄 다운로드하세요.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: '네이티브 오디오 엔진',
-            desc: 'MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA, AIFF 재생을 지원하며 Windows 탐색기 파일 연결, SMTC 잠금 화면 컨트롤, Android MediaSession, Bluetooth AVRCP를 제공합니다.',
+            desc: 'MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA, AIFF를 네이티브 미디어 컨트롤로 재생합니다.',
             chips: []
           },
           {
-            title: 'ID3 / Vorbis 태그 편집기',
-            desc: '앱 안에서 제목, 아티스트, 앨범, 메타데이터를 수정하고 MusicBrainz, Discogs, AcoustID 지문 기반 온라인 조회를 선택적으로 사용할 수 있습니다.',
-            chips: []
-          },
-          {
-            title: 'Drive 동기화 & Last.fm',
-            desc: 'Google Drive App Data로 재생목록, 즐겨찾기, 재생 횟수, 가사, 설정을 기기 간 동기화하고 휴대용 <code>.epbak</code> 아카이브를 내보내며 Last.fm 스크로블을 선택적으로 켤 수 있습니다.',
+            title: '태그 편집기 & Last.fm',
+            desc: '앱에서 ID3/Vorbis 태그를 수정하고 원하면 Last.fm을 활성화하세요.',
             chips: []
           }
         ]
@@ -1889,61 +1921,61 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: '개인정보 우선 & Google Drive 투명성',
         intro:
-          'EPlayer Nova는 음악 파일과 청취 기록을 사용자의 통제 아래에 두도록 설계되었습니다. 광고, 분석 SDK, 개발자 소유 클라우드 서버가 없습니다.',
+          '음악과 기록은 당신의 것 — 광고, 분석 SDK, 개발자 서버가 없습니다.',
         items: [
           {
-            title: '격리된 앱 데이터 저장소',
-            desc: '선택적 Google Drive 동기화는 델타 파일을 앱 전용 비공개 데이터 폴더(<code>spaces=appDataFolder</code>)에만 저장하며 다른 앱에서는 볼 수 없습니다.'
+            title: '격리된 앱 데이터',
+            desc: 'Drive 동기화는 델타 파일을 전용 비공개 폴더(<code>spaces=appDataFolder</code>)에만 저장합니다.'
           },
           {
-            title: '엄격한 범위 경계',
-            desc: '<code>drive.appdata</code>와 <code>drive.file</code>만 요청합니다. EPlayer Nova는 Google Drive의 개인 문서나 사진을 보거나 검사하거나 수정할 수 없습니다.'
+            title: '최소 권한',
+            desc: '<code>drive.appdata</code>와 <code>drive.file</code>만 요청하며 개인 파일은 건드리지 않습니다.'
           },
           {
-            title: '오디오는 로컬에 유지',
-            desc: 'MP3/FLAC 파일은 업로드되지 않습니다. 활성화하면 휴대용 메타데이터, 재생목록, 가사, 압축된 비주얼라이저 타임라인만 동기화됩니다.'
+            title: '오디오는 로컬에',
+            desc: 'MP3/FLAC은 업로드되지 않으며 메타데이터, 재생목록, 가사, 비주얼라이저 정보만 동기화됩니다.'
           },
           {
             title: '완전한 제어',
-            desc: '설정에서 언제든지 Google Drive 또는 Last.fm 연결을 해제하거나 Google 계정 보안 설정에서 직접 액세스를 취소할 수 있습니다.'
+            desc: '설정에서 Drive나 Last.fm을 해제하거나 Google에서 액세스를 취소하세요.'
           }
         ]
       },
       download: {
         kicker: '이용 가능',
-        title: '지금 Windows에서 사용 가능, 지원 플랫폼 확장 중',
+        title: '지금 Windows에서, 곧 모든 곳에서',
         subtitle:
-          'Microsoft Store에서 공식 Windows 버전을 지금 설치하세요. Android, Wear OS, Linux 버전은 준비 중입니다.',
+          'Windows는 지금 설치 가능; Android & Wear OS는 곧 출시, Web & Linux는 GitHub에 있습니다.',
         platforms: [
           {
             status: 'live',
             statusLabel: '지금 이용 가능',
             title: 'Windows 10 / 11',
-            desc: '네이티브 SMTC, 파일 연결, 자동 업데이트를 갖춘 Microsoft Store 공식 MSIX 패키지.',
+            desc: '네이티브 SMTC와 자동 업데이트를 갖춘 Microsoft Store 공식 MSIX.',
             cta: 'Microsoft Store에서 다운로드'
           },
           {
             status: 'soon',
             statusLabel: '출시 예정',
             title: 'Android & Wear OS',
-            desc: '현재 Google Play 테스트 마무리 중. 네이티브 MediaSession, Bluetooth AVRCP, Wear OS 오프라인 재생을 포함합니다.',
+            desc: 'Google Play — 출시 예정, Wear OS 오프라인 재생 지원.',
             cta: 'Google Play — 출시 예정'
           },
           {
             status: 'soon',
             statusLabel: '출시 예정',
-            title: 'Linux 데스크톱',
-            desc: 'MPRIS 미디어 컨트롤, 하드웨어 키, Snap 패키징을 갖춘 네이티브 GTK 빌드 준비 중.',
-            cta: 'GitHub에서 소스 보기'
+            title: 'Web & Linux',
+            desc: 'GitHub에서 웹 액세스와 네이티브 Linux 빌드 제공.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     ru: {
       pageTitle:
-        'EPlayer Nova — локальный кросс-платформенный музыкальный плеер',
+        'EPlayer Nova — локальный музыкальный плеер для любых устройств',
       pageDescription:
-        'EPlayer Nova — музыкальный плеер с открытым исходным кодом и приоритетом локальных данных для Windows, Android, Wear OS, Linux и Web: 3D-визуализаторы аудио, Lyrics Studio, редактор метаданных и синхронизация с Google Drive.',
+        'EPlayer Nova — открытый музыкальный плеер с приоритетом локальных данных и приватной синхронизацией Google Drive для Windows, Android, Wear OS, Linux и Web, 3D-визуализаторами, синхронными текстами и редактором тегов.',
       ogImageAlt: 'Скриншот EPlayer Nova с визуализатором Cyberpunk City',
       brandAria: 'EPlayer Nova, главная',
       navAria: 'Основная навигация',
@@ -1969,17 +2001,22 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: 'Следующий скриншот',
       showcaseThemeLabel: 'Тема',
       showcasePlatformLabel: 'Платформа предпросмотра',
+      platformPc: 'PC',
+      platformMobile: 'Мобильный',
       hero: {
         title1: 'Ваша музыкальная библиотека —',
-        title2: 'быстро и просто',
+        title2: 'везде с вами',
         subtitle:
-          'Высокопроизводительный музыкальный плеер на Flutter, заботящийся о приватности. Сочетайте локальную коллекцию FLAC и MP3 с 3D-визуализаторами, реагирующими на звук, Lyrics Studio, встроенным редактором тегов и необязательной синхронизацией с Google Drive.',
+          'Музыкальный плеер для любых устройств: продолжайте библиотеку и воспроизведение на PC, мобильном, в Web и Wear OS — даже на пробежке без телефона — с приватной синхронизацией через Google Drive.',
         storeCta: 'Получить в Microsoft Store',
         githubCta: 'Открыть на GitHub',
         stats: [
-          { value: '9+ форматов', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 визуализаторов', label: 'GLSL и 3D Voxel' },
-          { value: '11 языков', label: 'и 8 тем Material 3' }
+          {
+            value: 'PC · Мобильный · Web · Wear OS',
+            label: 'Одна библиотека'
+          },
+          { value: '8 визуализаторов и тексты', label: '3D и караоке' },
+          { value: 'Синхронизация Drive', label: 'Приватно и локально' }
         ]
       },
       showcase: {
@@ -1989,32 +2026,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: 'Библиотека',
             title: 'Библиотека',
-            desc: 'Быстрая локальная библиотека с постраничной прокруткой, мгновенным поиском, умными подсказками и кешем обложек альбомов.',
-            alt: 'Библиотека EPlayer Nova с тысячами локальных треков и мгновенным поиском'
+            desc: 'Быстрая локальная библиотека с мгновенным поиском и кешем обложек.',
+            alt: 'Библиотека EPlayer Nova с локальными треками и мгновенным поиском'
           },
           {
             tab: 'Сейчас играет',
             title: 'Сейчас играет',
-            desc: 'Экран воспроизведения без отвлекающих элементов: динамические очереди, горячие клавиши и нативный SMTC Windows.',
-            alt: 'Экран «Сейчас играет» в EPlayer Nova с обложкой альбома и элементами управления'
+            desc: 'Сосредоточенный плеер с очередью, горячими клавишами и Windows SMTC.',
+            alt: 'Экран «Сейчас играет» EPlayer Nova с обложкой и управлением'
           },
           {
             tab: 'Синхронные тексты',
             title: 'Визуализатор синхронных текстов',
-            desc: 'Синхронные тексты LRC в стиле караоке на базе Lyrics Studio с интерактивным редактором таймингов и поиском по нескольким источникам.',
-            alt: 'Визуализатор синхронных текстов в стиле караоке в EPlayer Nova'
+            desc: 'Синхронные тексты LRC в стиле караоке с интерактивным редактором таймингов.',
+            alt: 'Визуализатор синхронных текстов EPlayer Nova'
           },
           {
             tab: 'Cyberpunk City',
             title: 'Визуализатор Cyberpunk City',
-            desc: 'Неоновый синтвейв-город, реагирующий в реальном времени на басы, ритм и частотные диапазоны.',
-            alt: '3D-визуализатор Cyberpunk City в EPlayer Nova, реагирующий на звук'
+            desc: 'Неоновый синтвейв-город, реагирующий на басы и ритм в реальном времени.',
+            alt: '3D-визуализатор Cyberpunk City в EPlayer Nova'
           },
           {
             tab: 'Procedural World 3D',
             title: 'Procedural World 3D',
-            desc: 'Генератор 3D-воксельного ландшафта в реальном времени с кубами, реками, деревьями и атмосферным освещением, синхронизированный с музыкой.',
-            alt: 'Воксельный аудиовизуализатор Procedural World 3D в EPlayer Nova'
+            desc: 'Воксельный ландшафт с реками, деревьями и освещением под музыку.',
+            alt: 'Воксельный визуализатор Procedural World 3D в EPlayer Nova'
           }
         ]
       },
@@ -2022,56 +2059,56 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: 'Библиотека',
           title: 'Библиотека',
-          desc: 'Ваша локальная музыкальная коллекция в чистом и быстром мобильном интерфейсе с мгновенным поиском и обложками.',
-          alt: 'Экран библиотеки EPlayer Nova на Android с локальными треками'
+          desc: 'Локальная музыка в чистом и быстром мобильном интерфейсе.',
+          alt: 'Мобильный экран библиотеки EPlayer Nova'
         },
         {
           tab: 'Сейчас играет',
           title: 'Сейчас играет',
-          desc: 'Обложка альбома, элементы управления воспроизведением и очередь в лаконичном мобильном плеере.',
-          alt: 'Экран «Сейчас играет» в EPlayer Nova на Android с обложкой и управлением'
+          desc: 'Обложка, управление и очередь на мобильном.',
+          alt: 'Мобильный экран «Сейчас играет» EPlayer Nova'
         },
         {
           tab: 'Синхронные тексты',
           title: 'Синхронные тексты',
-          desc: 'Синхронные тексты в стиле караоке, которые следуют за каждой строкой на телефоне.',
-          alt: 'Экран синхронных текстов EPlayer Nova на Android'
+          desc: 'Караоке-тексты, следующие за каждой строкой на телефоне.',
+          alt: 'Мобильный экран синхронных текстов EPlayer Nova'
         }
       ],
       features: {
         kicker: 'Для любителей музыки',
         title: 'Всё, что заслуживает ваша локальная библиотека',
         subtitle:
-          'Создан для быстрой работы с большими коллекциями без компромиссов в визуальной красоте и приватности.',
+          'Быстро на больших библиотеках, приватно по дизайну и отточено везде.',
         items: [
           {
-            title: '8 визуализаторов аудио в реальном времени',
-            desc: 'Мгновенно переключайтесь между Procedural World 3D (воксельный ландшафт), Cyberpunk City, Audio Surf 3D, синхронными текстами, GLSL-туннелем, Particle Pulse и точными частотными спектрами на основе кешированных акустических таймлайнов.',
+            title: 'Музыка везде и синхронизация Drive',
+            desc: 'Продолжайте библиотеку и воспроизведение на PC, мобильном, в Web и Wear OS — даже на пробежке без телефона — с приватной синхронизацией Google Drive.',
+            chips: ['PC', 'Мобильный', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 визуализаторов в реальном времени',
+            desc: 'Переключайтесь между Procedural World 3D, Cyberpunk City, Audio Surf 3D, текстами и GLSL-шейдерами.',
             chips: [
               'Procedural World 3D',
               'Cyberpunk City',
               'Audio Surf 3D',
-              'GLSL-шейдеры'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio и синхронный LRC',
-            desc: 'Читайте синхронные тексты в стиле караоке, интерактивно настраивайте время строк, просматривайте совпадения из разных источников или массово загружайте недостающие тексты для всей библиотеки с умным ограничением запросов.',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', 'Редактор таймингов']
+            desc: 'Читайте караоке-тексты, правьте тайминги и массово скачивайте недостающие.',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: 'Нативный аудиодвижок',
-            desc: 'Воспроизводит MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA и AIFF с ассоциациями файлов Проводника Windows, управлением с экрана блокировки SMTC, Android MediaSession и Bluetooth AVRCP.',
+            desc: 'Воспроизводит MP3, FLAC, WAV, OGG, M4A, AAC, OPUS, WMA и AIFF с нативным медиауправлением.',
             chips: []
           },
           {
-            title: 'Редактор тегов ID3 / Vorbis',
-            desc: 'Исправляйте названия, исполнителей, альбомы и метаданные прямо в приложении с необязательным онлайн-поиском через MusicBrainz, Discogs и акустические отпечатки AcoustID.',
-            chips: []
-          },
-          {
-            title: 'Синхронизация с Drive и Last.fm',
-            desc: 'Синхронизируйте плейлисты, избранное, счётчики прослушиваний, тексты и настройки между устройствами через Google Drive App Data, экспортируйте переносимые архивы <code>.epbak</code> и при желании включите скробблинг Last.fm.',
+            title: 'Редактор тегов и Last.fm',
+            desc: 'Правьте теги ID3/Vorbis в приложении и при желании включите Last.fm.',
             chips: []
           }
         ]
@@ -2079,60 +2116,60 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: 'Приватность прежде всего и прозрачность Google Drive',
         intro:
-          'EPlayer Nova разработан так, чтобы ваши музыкальные файлы и история прослушивания оставались под вашим контролем. Здесь нет рекламы, аналитических SDK и серверов разработчика.',
+          'Музыка и история остаются вашими — без рекламы, аналитики и серверов разработчика.',
         items: [
           {
-            title: 'Изолированное хранилище данных приложения',
-            desc: 'Необязательная синхронизация с Google Drive сохраняет дельта-файлы исключительно в вашей приватной папке данных приложения (<code>spaces=appDataFolder</code>), скрытой от других приложений.'
+            title: 'Изолированные данные',
+            desc: 'Синхронизация хранит дельты только в вашей приватной папке (<code>spaces=appDataFolder</code>).'
           },
           {
-            title: 'Строгие границы разрешений',
-            desc: 'Запрашивает только <code>drive.appdata</code> и <code>drive.file</code>. EPlayer Nova не может просматривать, сканировать или изменять ваши личные документы и фотографии в Google Drive.'
+            title: 'Минимум разрешений',
+            desc: 'Запрашивает только <code>drive.appdata</code> и <code>drive.file</code>, не ваши личные файлы.'
           },
           {
             title: 'Аудио остаётся локально',
-            desc: 'Ваши файлы MP3/FLAC никогда не загружаются. При включении синхронизируются только переносимые метаданные, плейлисты, тексты и сжатые таймлайны визуализаторов.'
+            desc: 'MP3/FLAC не загружаются; синхронизируются только метаданные, плейлисты, тексты и таймлайны визуализаторов.'
           },
           {
             title: 'Полный контроль',
-            desc: 'Отключите Google Drive или Last.fm в любой момент в настройках или отзовите доступ напрямую в настройках безопасности вашего аккаунта Google.'
+            desc: 'Отключите Drive или Last.fm в настройках или отзовите доступ в Google.'
           }
         ]
       },
       download: {
         kicker: 'Доступность',
-        title: 'Уже доступно на Windows, скоро на других платформах',
+        title: 'Уже на Windows, скоро везде',
         subtitle:
-          'Установите официальную версию для Windows из Microsoft Store. Версии для Android, Wear OS и Linux находятся в разработке.',
+          'Установите сегодня на Windows; Android и Wear OS скоро, а Web и Linux — на GitHub.',
         platforms: [
           {
             status: 'live',
             statusLabel: 'Доступно сейчас',
             title: 'Windows 10 / 11',
-            desc: 'Официальный пакет MSIX в Microsoft Store с нативным SMTC, ассоциациями файлов и автоматическими обновлениями.',
+            desc: 'Официальный MSIX в Microsoft Store с нативным SMTC и автообновлением.',
             cta: 'Скачать в Microsoft Store'
           },
           {
             status: 'soon',
             statusLabel: 'Скоро',
             title: 'Android и Wear OS',
-            desc: 'Завершается тестирование в Google Play. Включает нативный MediaSession, Bluetooth AVRCP и автономное воспроизведение офлайн на Wear OS.',
+            desc: 'Google Play — скоро, с автономным офлайн-воспроизведением на Wear OS.',
             cta: 'Google Play — скоро'
           },
           {
             status: 'soon',
             statusLabel: 'Скоро',
-            title: 'Linux Desktop',
-            desc: 'Готовится нативная сборка GTK с медиауправлением MPRIS, аппаратными клавишами и пакетированием Snap.',
-            cta: 'Исходный код на GitHub'
+            title: 'Web и Linux',
+            desc: 'Веб-доступ и нативная сборка Linux на GitHub.',
+            cta: 'GitHub / Web'
           }
         ]
       }
     },
     zh: {
-      pageTitle: 'EPlayer Nova — 本地优先的跨平台音乐播放器',
+      pageTitle: 'EPlayer Nova — 随处可听的本地优先音乐播放器',
       pageDescription:
-        'EPlayer Nova 是一款开源、本地优先的跨平台音乐播放器，支持 Windows、Android、Wear OS、Linux 和 Web，提供 3D 音频可视化、Lyrics Studio、元数据编辑和 Google Drive 同步。',
+        'EPlayer Nova 是一款开源、本地优先的音乐播放器，支持 Windows、Android、Wear OS、Linux 和 Web，提供 Google Drive 私密同步、3D 可视化、同步歌词和标签编辑。',
       ogImageAlt: '显示 Cyberpunk City 可视化效果的 EPlayer Nova 截图',
       brandAria: 'EPlayer Nova，首页',
       navAria: '主导航',
@@ -2158,17 +2195,19 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       carouselNext: '下一张截图',
       showcaseThemeLabel: '主题',
       showcasePlatformLabel: '预览平台',
+      platformPc: 'PC',
+      platformMobile: '移动端',
       hero: {
         title1: '你的音乐库，',
-        title2: '快速而简单',
+        title2: '随时随地',
         subtitle:
-          '使用 Flutter 打造的高性能、隐私优先音乐播放器。将本地 FLAC 和 MP3 收藏与 3D 音频响应可视化、Lyrics Studio、内置标签编辑以及可选的 Google Drive 同步相结合。',
+          '随处可听的音乐播放器：在 PC、移动端、Web 和 Wear OS 间续播音乐库与播放进度，跑步不带手机也能听，并通过 Google Drive 私密同步。',
         storeCta: '从 Microsoft Store 获取',
         githubCta: '在 GitHub 查看',
         stats: [
-          { value: '9+ 种格式', label: 'FLAC, MP3, WAV, OPUS, M4A, OGG' },
-          { value: '8 种可视化', label: 'GLSL 与 3D Voxel' },
-          { value: '11 种语言', label: '与 8 套 Material 3 主题' }
+          { value: 'PC · 移动端 · Web · Wear OS', label: '一个音乐库' },
+          { value: '8 种可视化与歌词', label: '3D 与卡拉 OK' },
+          { value: 'Google Drive 同步', label: '私密且本地优先' }
         ]
       },
       showcase: {
@@ -2178,32 +2217,32 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
           {
             tab: '音乐库',
             title: '音乐库',
-            desc: '快速分页的本地音乐库，支持即时搜索、智能建议和专辑封面缓存。',
-            alt: 'EPlayer Nova 音乐库界面，显示数千首本地曲目和即时搜索'
+            desc: '快速本地音乐库，支持即时搜索和专辑封面缓存。',
+            alt: 'EPlayer Nova 音乐库界面，显示本地曲目和即时搜索'
           },
           {
             tab: '正在播放',
             title: '正在播放',
-            desc: '专注的正在播放界面，支持动态队列、键盘快捷键和 Windows 原生 SMTC。',
-            alt: 'EPlayer Nova 正在播放界面，显示专辑封面和播放控制'
+            desc: '专注播放器，支持队列、快捷键和 Windows SMTC。',
+            alt: 'EPlayer Nova 正在播放界面，显示专辑封面和控制'
           },
           {
             tab: '同步歌词',
             title: '同步歌词可视化',
-            desc: '由 Lyrics Studio 驱动的卡拉 OK 风格同步 LRC 歌词，支持交互式时间编辑和多来源搜索。',
-            alt: 'EPlayer Nova 卡拉 OK 风格同步歌词可视化'
+            desc: '卡拉 OK 风格同步 LRC 歌词，带交互式时间编辑器。',
+            alt: 'EPlayer Nova 同步歌词可视化'
           },
           {
             tab: 'Cyberpunk City',
             title: 'Cyberpunk City 可视化',
-            desc: '随低音、节拍和频段实时变化的霓虹合成波街景。',
-            alt: 'EPlayer Nova Cyberpunk City 3D 音频响应可视化'
+            desc: '随低音和节拍实时变化的霓虹合成波城市。',
+            alt: 'EPlayer Nova Cyberpunk City 3D 可视化'
           },
           {
             tab: 'Procedural World 3D',
             title: 'Procedural World 3D',
-            desc: '实时 3D 体素地形生成器，包含方块、河流、树木和氛围光照，并与你的音乐同步。',
-            alt: 'EPlayer Nova Procedural World 3D 体素音频可视化'
+            desc: '带河流、树木和音乐同步光照的体素地形。',
+            alt: 'EPlayer Nova Procedural World 3D 体素可视化'
           }
         ]
       },
@@ -2211,55 +2250,55 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
         {
           tab: '音乐库',
           title: '音乐库',
-          desc: '在简洁流畅的移动端布局中浏览本地音乐收藏，支持即时搜索和专辑封面。',
-          alt: 'Android 版 EPlayer Nova 音乐库界面，显示本地曲目'
+          desc: '简洁流畅的移动界面中的本地音乐。',
+          alt: '移动版 EPlayer Nova 音乐库界面'
         },
         {
           tab: '正在播放',
           title: '正在播放',
-          desc: '专注的移动播放器，集专辑封面、播放控制和队列访问于一体。',
-          alt: 'Android 版 EPlayer Nova 正在播放界面，显示专辑封面和控制'
+          desc: '在移动端查看专辑封面、播放控制和队列。',
+          alt: '移动版 EPlayer Nova 正在播放界面'
         },
         {
           tab: '同步歌词',
           title: '同步歌词',
-          desc: '卡拉 OK 风格的同步歌词，在手机上逐行跟随。',
-          alt: 'Android 版 EPlayer Nova 同步歌词界面'
+          desc: '在手机上逐行跟随的卡拉 OK 风格歌词。',
+          alt: '移动版 EPlayer Nova 同步歌词界面'
         }
       ],
       features: {
         kicker: '为音乐爱好者打造',
         title: '本地音乐库应得的一切',
-        subtitle: '专为大型收藏快速运行而设计，同时兼顾视觉质感与隐私。',
+        subtitle: '大型收藏依然快速，设计上注重隐私，处处精致。',
         items: [
           {
-            title: '8 种实时音频可视化',
-            desc: '基于缓存的声学时间线，可随时在 Procedural World 3D（体素地形）、Cyberpunk City、Audio Surf 3D、同步歌词、GLSL 音频隧道、粒子脉冲和高精度频谱之间切换。',
+            title: '随处播放与 Drive 同步',
+            desc: '在 PC、移动端、Web 和 Wear OS 间续播音乐库与进度，跑步不带手机也能听，并通过 Google Drive 私密同步。',
+            chips: ['PC', '移动端', 'Web', 'Wear OS']
+          },
+          {
+            title: '8 种实时可视化',
+            desc: '在 Procedural World 3D、Cyberpunk City、Audio Surf 3D、同步歌词与 GLSL 着色器间切换。',
             chips: [
               'Procedural World 3D',
               'Cyberpunk City',
               'Audio Surf 3D',
-              'GLSL 着色器'
+              'GLSL'
             ]
           },
           {
             title: 'Lyrics Studio 与同步 LRC',
-            desc: '阅读卡拉 OK 风格同步歌词，交互式微调每行时间戳，预览多来源匹配结果，或通过智能限流批量下载整个音乐库缺失的歌词。',
-            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh', '时间编辑器']
+            desc: '阅读卡拉 OK 歌词、编辑时间戳并批量下载缺失歌词。',
+            chips: ['LRCLIB', 'NetEase', 'lyrics.ovh']
           },
           {
             title: '原生音频引擎',
-            desc: '播放 MP3、FLAC、WAV、OGG、M4A、AAC、OPUS、WMA 和 AIFF，支持 Windows 资源管理器文件关联、SMTC 锁屏控制、Android MediaSession 和蓝牙 AVRCP。',
+            desc: '播放 MP3、FLAC、WAV、OGG、M4A、AAC、OPUS、WMA 和 AIFF，支持原生媒体控制。',
             chips: []
           },
           {
-            title: 'ID3 / Vorbis 标签编辑器',
-            desc: '直接在应用内修正标题、艺术家、专辑和元数据，并可选用 MusicBrainz、Discogs 和 AcoustID 指纹进行在线查询。',
-            chips: []
-          },
-          {
-            title: 'Drive 同步与 Last.fm',
-            desc: '通过 Google Drive App Data 在设备间同步播放列表、收藏、播放次数、歌词和设置，导出便携式 <code>.epbak</code> 归档，并可选用 Last.fm 记录播放。',
+            title: '标签编辑器与 Last.fm',
+            desc: '在应用内修正 ID3/Vorbis 标签，并可选用 Last.fm。',
             chips: []
           }
         ]
@@ -2267,52 +2306,52 @@ export const EP_TRANSLATIONS: Record<EplayerNovaLang, EplayerNovaTranslation> =
       trust: {
         title: '隐私优先与 Google Drive 透明度',
         intro:
-          'EPlayer Nova 的设计让你的音乐文件和收听历史始终处于你的掌控之中。没有广告、没有分析 SDK，也没有开发者自有的云服务器。',
+          '你的音乐和收听历史始终属于你——无广告、无分析 SDK、无开发者服务器。',
         items: [
           {
-            title: '隔离的应用数据存储',
-            desc: '可选的 Google Drive 同步仅将增量文件保存在你的私有应用数据文件夹（<code>spaces=appDataFolder</code>）中，其他应用无法看到。'
+            title: '隔离的应用数据',
+            desc: 'Drive 同步仅将增量文件存入你的私有应用文件夹（<code>spaces=appDataFolder</code>）。'
           },
           {
-            title: '严格的权限范围',
-            desc: '仅请求 <code>drive.appdata</code> 和 <code>drive.file</code>。EPlayer Nova 无法查看、扫描或修改你在 Google Drive 中的任何个人文档或照片。'
+            title: '最小权限',
+            desc: '仅请求 <code>drive.appdata</code> 和 <code>drive.file</code>，绝不访问个人文件。'
           },
           {
-            title: '音频保留在本地',
-            desc: '你的 MP3/FLAC 文件永远不会被上传。启用后仅同步便携式元数据、播放列表、歌词和压缩后的可视化时间线。'
+            title: '音频保留本地',
+            desc: 'MP3/FLAC 永不上传；仅同步元数据、播放列表、歌词和可视化时间线。'
           },
           {
             title: '完全掌控',
-            desc: '可随时在设置中断开 Google Drive 或 Last.fm，或直接在 Google 账号安全设置中撤销访问权限。'
+            desc: '可随时在设置中断开 Drive 或 Last.fm，或在 Google 撤销访问权限。'
           }
         ]
       },
       download: {
         kicker: '可用性',
-        title: '现已在 Windows 上线，并逐步扩展到更多平台',
+        title: '现已在 Windows 上线，即将登陆更多平台',
         subtitle:
-          '立即从 Microsoft Store 安装官方 Windows 版本。Android、Wear OS 和 Linux 版本正在准备中。',
+          'Windows 今天即可安装；Android 与 Wear OS 即将推出，Web 与 Linux 已在 GitHub。',
         platforms: [
           {
             status: 'live',
             statusLabel: '现已可用',
             title: 'Windows 10 / 11',
-            desc: 'Microsoft Store 官方 MSIX 包，支持原生 SMTC、文件关联和自动更新。',
+            desc: 'Microsoft Store 官方 MSIX，支持原生 SMTC 和自动更新。',
             cta: '从 Microsoft Store 下载'
           },
           {
             status: 'soon',
             statusLabel: '即将推出',
             title: 'Android 与 Wear OS',
-            desc: '正在完成 Google Play 测试。包含原生 MediaSession、蓝牙 AVRCP 和 Wear OS 独立离线播放。',
+            desc: 'Google Play — 即将推出，Wear OS 支持独立离线播放。',
             cta: 'Google Play — 即将推出'
           },
           {
             status: 'soon',
             statusLabel: '即将推出',
-            title: 'Linux 桌面版',
-            desc: '正在准备原生 GTK 版本，支持 MPRIS 媒体控制、硬件按键和 Snap 打包。',
-            cta: 'GitHub 上的源代码'
+            title: 'Web 与 Linux',
+            desc: 'Web 访问与 GitHub 上的原生 Linux 版本。',
+            cta: 'GitHub / Web'
           }
         ]
       }

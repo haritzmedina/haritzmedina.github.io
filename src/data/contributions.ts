@@ -37,7 +37,9 @@ export const CONTRIBUTIONS: Contribution[] = [
     links: [
       { type: 'pdf', href: '/assets/PhD_Thesis.pdf' },
       { type: 'powerpoint', href: '/assets/PhD_Dissertation_ppt.pdf' }
-    ]
+    ],
+    citation:
+      'Medina, H. (2022). Harnessing customization in Web Annotation: A Software Product Line approach [Doctoral dissertation, University of the Basque Country (UPV/EHU)].'
   },
   {
     id: 'softwarex-wacline',
@@ -95,7 +97,9 @@ export const CONTRIBUTIONS: Contribution[] = [
         type: 'webpage',
         href: 'https://aisel.aisnet.org/hicss-54/os/design_science_research/6/'
       }
-    ]
+    ],
+    citation:
+      'Díaz, O., Medina, H., & Contell, J. P. (2021). Promoting Design Knowledge Accumulation Through Systematic Reuse: The Case for Product Line Engineering. Proceedings of the 54th Hawaii International Conference on System Sciences (HICSS 2021).'
   },
   {
     id: 'peere-20',
@@ -126,7 +130,9 @@ export const CONTRIBUTIONS: Contribution[] = [
         type: 'chromeStore',
         href: 'https://chrome.google.com/webstore/detail/highlightgo/bihmalipgnlomidlpekdnoohiejppfmo'
       }
-    ]
+    ],
+    citation:
+      'Díaz, O., Contell, J. P., & Medina, H. (2020). Software scaffolds for quality feedback in peer review. Proceedings of the International Conference on Peer Review (PEERE 2020), 1–4.'
   },
   {
     id: 'ease-19',
@@ -162,7 +168,9 @@ export const CONTRIBUTIONS: Contribution[] = [
         type: 'chromeStore',
         href: 'https://chrome.google.com/webstore/detail/highlightgo/bihmalipgnlomidlpekdnoohiejppfmo'
       }
-    ]
+    ],
+    citation:
+      "Díaz, O., Medina, H., & Anfurrutia, F. I. (2019). Coding-Data Portability in Systematic Literature Reviews: a W3C's Open Annotation Approach. Proceedings of the Evaluation and Assessment on Software Engineering (EASE 2019), ACM. https://doi.org/10.1145/3319008.3319025"
   },
   {
     id: 'desrist-19',
@@ -198,7 +206,9 @@ export const CONTRIBUTIONS: Contribution[] = [
         type: 'chromeStore',
         href: 'https://chrome.google.com/webstore/detail/reviewgo/hgiannlbfceoomjmcgedbmkfeblbcogi'
       }
-    ]
+    ],
+    citation:
+      'Díaz, O., Contell, J. P., & Medina, H. (2019). Performant Peer Review for Design Science Manuscripts: A Pilot Study on Dedicated Highlighters. In DESRIST 2019 (pp. 68–82). Springer, Cham. https://doi.org/10.1007/978-3-030-19504-5_5'
   },
   {
     id: 'iannotate-19',
@@ -226,7 +236,9 @@ export const CONTRIBUTIONS: Contribution[] = [
         type: 'chromeStore',
         href: 'https://chrome.google.com/webstore/detail/markgo/kjedcndgienemldgjpjjnhjdhfoaocfa'
       }
-    ]
+    ],
+    citation:
+      'Medina, H., & Díaz, O. (2019). Web annotations for assignments marking. IAnnotate 2019 — 7th Annual Conference for Interoperable Annotation Technologies and Practices.'
   },
   {
     id: 'jisbd-18',
@@ -257,7 +269,9 @@ export const CONTRIBUTIONS: Contribution[] = [
         type: 'chromeStore',
         href: 'https://chrome.google.com/webstore/detail/highlightgo/bihmalipgnlomidlpekdnoohiejppfmo'
       }
-    ]
+    ],
+    citation:
+      'Medina, H., Díaz, O., & Anfurrutia, F. I. (2018). Highlight&Go: una extensión para automatizar la extracción de datos en revisiones sistemáticas de la literatura utilizando Google Sheets. Actas de las XXIII Jornadas de Ingeniería del Software y Bases de Datos (JISBD 2018).'
   },
   {
     id: 'iannotate-18',
@@ -278,7 +292,9 @@ export const CONTRIBUTIONS: Contribution[] = [
       eu: `The Cold-star Challenge: Introducing annotation at the University of the
   Basque Country.`
     },
-    links: [{ type: 'powerpoint', href: 'https://rebrand.ly/ianno18ehu' }]
+    links: [{ type: 'powerpoint', href: 'https://rebrand.ly/ianno18ehu' }],
+    citation:
+      'Medina, H., Díaz, O., & Contell, J. P. (2018). The Cold-star Challenge: Introducing annotation at the University of the Basque Country. IAnnotate 2018 — 6th Annual Conference for Interoperable Annotation Technologies and Practices.'
   },
   {
     id: 'master-thesis',
@@ -296,7 +312,9 @@ export const CONTRIBUTIONS: Contribution[] = [
       { type: 'pdf', href: '/assets/MasterThesis.pdf' },
       { type: 'powerpoint', href: '/assets/MasterPPT.pdf' },
       { type: 'github', href: 'https://github.com/haritzmedina/SheetBot' }
-    ]
+    ],
+    citation:
+      "Medina, H. (2016). SheetChat: Generación de chatbots a partir de hojas de cálculo [Master's thesis, University of the Basque Country (UPV/EHU)]."
   },
   {
     id: 'bachelor-thesis',
@@ -313,7 +331,9 @@ export const CONTRIBUTIONS: Contribution[] = [
     links: [
       { type: 'pdf', href: '/assets/BachelorThesis.pdf' },
       { type: 'powerpoint', href: '/assets/BachelorPPT.pdf' }
-    ]
+    ],
+    citation:
+      "Medina, H. (2014). Editor específico para extensiones de aumentación web [Bachelor's thesis, University of the Basque Country (UPV/EHU)]."
   }
 ]
 

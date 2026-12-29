@@ -1,0 +1,103 @@
+---
+import { getContributions } from '../data/contributions'
+import { getTranslations, type Locale } from '../data/i18n'
+import { PLATFORM_ICONS, RESEARCH_BENTO_META } from '../data/portfolioIcons'
+
+interface Props {
+  locale: Locale
+  asPageTitle?: boolean
+}
+
+const { locale, asPageTitle = false } = Astro.props
+const t = getTranslations(locale)
+const contributions = getContributions().map((contribution) => {
+  const meta = RESEARCH_BENTO_META[contribution.id] ?? {
+    tag: { en: 'Publication', es: 'Publicación', eu: 'Argitalpena' },
+    year: '',
+    span: 6 as const
+  }
+  return {
+    ...contribution,
+    tag: meta.tag[locale],
+    year: meta.year,
+    span: meta.span
+  }
+})
+---
+
+<section
+  class:list={['hm-section', { 'hm-section--standalone': asPageTitle }]}
+  id="section-research"
+  aria-labelledby="research-heading"
+>
+  <div class="hm-section__head">
+    {
+      asPageTitle ? (
+        <h1 id="research-heading">{t.headings.research}</h1>
+      ) : (
+        <h2 id="research-heading">{t.headings.research}</h2>
+      )
+    }
+  </div>
+
+  <div class="hm-bento">
+    {
+      contributions.map((item) => (
+        <article
+          class={`hm-card hm-card--research hm-card--span-${item.span}`}
+          data-hm-research={item.id}
+        >
+          <div class="hm-card__meta">
+            {item.year && <span class="hm-card__year">{item.year}</span>}
+            <span>{item.tag}</span>
+          </div>
+          <h3>
+            <Fragment set:html={item.header[locale]} />
+          </h3>
+          <p class="hm-card__desc">
+            <Fragment set:html={item.body[locale]} />
+          </p>
+          <div class="hm-card__bar">
+            <div class="hm-icon-row">
+              {item.links.map((link) => {
+                const label = t.linkLabels[link.type]
+                return (
+                  <a
+                    class="hm-icon-btn hm-tip"
+                    data-website={link.type}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    title={label}
+                    data-tooltip={label}
+                  >
+                    <Fragment
+                      set:html={
+                        PLATFORM_ICONS[link.type] ?? PLATFORM_ICONS.webpage
+                      }
+                    />
+                  </a>
+                )
+              })}
+              {item.citation && (
+                <button
+                  type="button"
+                  class="hm-icon-btn hm-tip"
+                  data-website="copyClipboard"
+                  data-copy={item.citation}
+                  data-copied-label={t.linkLabels.citationCopied}
+                  aria-label={t.linkLabels.copyCitation}
+                  title={t.linkLabels.copyCitation}
+                  data-tooltip={t.linkLabels.copyCitation}
+                >
+                  <Fragment set:html={PLATFORM_ICONS.copyClipboard} />
+                </button>
+              )}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

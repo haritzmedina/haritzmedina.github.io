@@ -8,6 +8,7 @@ import {
   SIMPLE_BTC_TRANSLATIONS
 } from '../../data/apps/simpleBtc'
 import { SITE_URL } from '../../data/site'
+import { getAppLandingDiscovery } from '../../data/aiDiscovery'
 import icon from '../../assets/apps/simple-btc/icon.png'
 import featureGraphic from '../../assets/apps/simple-btc/feature-graphic.png'
 import shot1 from '../../assets/apps/simple-btc/screenshots/01.png'
@@ -17,11 +18,13 @@ import shot4 from '../../assets/apps/simple-btc/screenshots/04.png'
 
 const lang = SIMPLE_BTC_DEFAULT_LANG
 const t = SIMPLE_BTC_TRANSLATIONS[lang]
+const discovery = getAppLandingDiscovery('simple-btc')
 const ogImage = `${SITE_URL}/simple-btc/og.jpg`
 const galleryItems = [shot1, shot2, shot3, shot4]
 ---
 
 <AppLandingLayout
+  {...discovery}
   lang={lang}
   appClass="app-simple-btc"
   title={t.pageTitle}
@@ -45,13 +48,14 @@ const galleryItems = [shot1, shot2, shot3, shot4]
   navProjects={t.navProjects}
   menuOpenLabel={t.menuOpenAria}
   navLinks={[
+    { href: '#gallery', label: t.navGallery, i18nKey: 'navGallery' },
     { href: '#features', label: t.navFeatures, i18nKey: 'navFeatures' },
     {
-      href: '/simple-btc/privacy/',
-      label: t.navPrivacy,
-      i18nKey: 'navPrivacy'
-    },
-    { href: '/about/', label: t.navAbout, i18nKey: 'navAbout' }
+      href: '#download',
+      label: t.navDownload,
+      i18nKey: 'navDownload',
+      cta: true
+    }
   ]}
   showLangSelect={true}
   langOptions={SIMPLE_BTC_LANG_OPTIONS}
@@ -256,6 +260,47 @@ const galleryItems = [shot1, shot2, shot3, shot4]
             </article>
           ))
         }
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="section" aria-labelledby="download-title">
+    <div class="container">
+      <div class="section-head section-head--compact" data-reveal>
+        <p class="section-eyebrow" data-i18n="download.kicker">
+          {t.download.kicker}
+        </p>
+        <h2
+          id="download-title"
+          class="section-title"
+          data-i18n="download.title"
+        >
+          {t.download.title}
+        </h2>
+        <p class="section-subtitle" data-i18n="download.subtitle">
+          {t.download.subtitle}
+        </p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card featured" data-reveal>
+          <div>
+            <span
+              class="status-tag status-soon"
+              data-i18n="download.statusLabel"
+            >
+              {t.download.statusLabel}
+            </span>
+            <h3 data-i18n="download.cardTitle">{t.download.cardTitle}</h3>
+            <p data-i18n="download.cardDesc">{t.download.cardDesc}</p>
+          </div>
+          <span
+            class="btn btn-ghost btn-disabled"
+            aria-disabled="true"
+            data-i18n="download.cta"
+          >
+            {t.download.cta}
+          </span>
+        </article>
       </div>
     </div>
   </section>

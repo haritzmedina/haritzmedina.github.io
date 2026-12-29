@@ -287,7 +287,7 @@ function initComparator(): void {
   let dragging = false
 
   const setPercent = (next: number): void => {
-    percent = Math.min(95, Math.max(5, next))
+    percent = Math.min(100, Math.max(0, next))
     frame.style.setProperty('--pos', `${percent.toFixed(2)}%`)
     slider.setAttribute('aria-valuenow', String(Math.round(percent)))
   }
@@ -332,10 +332,10 @@ function initComparator(): void {
       setPercent(percent + 5)
     } else if (event.key === 'Home') {
       event.preventDefault()
-      setPercent(5)
+      setPercent(0)
     } else if (event.key === 'End') {
       event.preventDefault()
-      setPercent(95)
+      setPercent(100)
     }
   })
 

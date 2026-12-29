@@ -8,17 +8,17 @@ const cookies = t.cookies
 ---
 
 <BaseLayout locale={locale} page="cookies">
-  <section class="pageContainer">
-    <div class="page-header">
-      <h1 class="display-4">{cookies.heading}</h1>
+  <section class="hm-section hm-section--standalone">
+    <div class="hm-legal-card">
+      <h1>{cookies.heading}</h1>
+      {
+        cookies.sections.map((section) => (
+          <div class="cookie-section">
+            <h2>{section.heading}</h2>
+            <Fragment set:html={section.html} />
+          </div>
+        ))
+      }
     </div>
-    {
-      cookies.sections.map((section) => (
-        <div class="cookie-section">
-          <h2>{section.heading}</h2>
-          <Fragment set:html={section.html} />
-        </div>
-      ))
-    }
   </section>
 </BaseLayout>

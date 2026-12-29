@@ -1,3 +1,6 @@
+import { initBackgroundPreloading } from './assetPreloader'
+import { initWebMcp } from './webMcp'
+
 export interface MobileMenuController {
   refreshLabels: () => void
 }
@@ -184,6 +187,8 @@ export function initMobileMenu(
 }
 
 export function initScrollReveal(): void {
+  initWebMcp()
+  initBackgroundPreloading()
   const items = Array.from(
     document.querySelectorAll<HTMLElement>('[data-reveal]')
   )

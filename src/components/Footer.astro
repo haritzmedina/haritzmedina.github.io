@@ -1,6 +1,7 @@
 ---
 import { getLocalizedPath, getTranslations, type Locale } from '../data/i18n'
-import { SOURCE_REPOSITORY_URL } from '../data/site'
+import { PLATFORM_ICONS, SOCIAL_NAV_ARIA } from '../data/portfolioIcons'
+import { SOCIAL_LINKS, SOURCE_REPOSITORY_URL } from '../data/site'
 
 interface Props {
   locale: Locale
@@ -8,26 +9,67 @@ interface Props {
 
 const { locale } = Astro.props
 const t = getTranslations(locale)
+const craftedParts = t.footer.crafted.split(' — ')
+const licenseLabel = craftedParts[0] ?? 'GNU GPLv2 2027'
+const authorSuffix = craftedParts[1] ? ` — ${craftedParts[1]}` : ''
 ---
 
-<footer class="footer">
-  <div class="container">
-    <span>{t.footer.crafted}</span>
-    <span class="footer-sep" aria-hidden="true">·</span>
-    <span>
-      {t.footer.sourceLabel}
+<footer class="footer" id="site-footer">
+  <div class="footer-container">
+    <div class="footer-meta">
+      <span class="footer-license">
+        <span>{licenseLabel}</span>
+        {authorSuffix && <span class="footer-author">{authorSuffix}</span>}
+      </span>
+    </div>
+
+    <div class="footer-actions">
       <a
-        class="websiteButton websiteSourceCodeButton"
+        class="hm-icon-btn hm-tip"
         data-website="github"
         href={SOURCE_REPOSITORY_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={t.footer.sourceAriaLabel}
-      ></a>
-    </span>
-    <span class="footer-sep" aria-hidden="true">·</span>
-    <a class="footer-link" href={getLocalizedPath(locale, 'cookies')}>
-      {t.footer.cookies}
-    </a>
+        title={t.footer.sourceAriaLabel}
+        data-tooltip={t.footer.sourceAriaLabel}
+      >
+        <Fragment set:html={PLATFORM_ICONS.github} />
+      </a>
+      <a
+        class="hm-icon-btn hm-tip footer-link"
+        data-website="cookies"
+        href={getLocalizedPath(locale, 'cookies')}
+        aria-label={t.footer.cookies}
+        title={t.footer.cookies}
+        data-tooltip={t.footer.cookies}
+      >
+        <Fragment set:html={PLATFORM_ICONS.cookies} />
+      </a>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <div class="hm-icon-row footer-socials" aria-label={SOCIAL_NAV_ARIA[locale]}>
+        {
+          SOCIAL_LINKS.map((social) => {
+            const isExternal = social.href.startsWith('http')
+            return (
+              <a
+                class="hm-icon-btn hm-tip"
+                data-website={social.id}
+                href={social.href}
+                target={isExternal ? '_blank' : undefined}
+                rel={isExternal ? 'noopener noreferrer' : undefined}
+                aria-label={social.label}
+                title={social.label}
+                data-tooltip={social.label}
+              >
+                <Fragment
+                  set:html={PLATFORM_ICONS[social.id] ?? PLATFORM_ICONS.webpage}
+                />
+              </a>
+            )
+          })
+        }
+      </div>
+    </div>
   </div>
 </footer>

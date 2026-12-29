@@ -166,7 +166,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       currentLanguage: 'EN'
     },
     footer: {
-      crafted: 'GNU GPLv2 2026 — Crafted by Haritz Medina',
+      crafted: 'GNU GPLv2 2027 — Crafted by Haritz Medina',
       sourceLabel: 'Source on',
       sourceAriaLabel: 'View source on GitHub',
       cookies: 'Cookies'
@@ -291,7 +291,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       currentLanguage: 'ES'
     },
     footer: {
-      crafted: 'GNU GPLv2 2026 — Creado por Haritz Medina',
+      crafted: 'GNU GPLv2 2027 — Creado por Haritz Medina',
       sourceLabel: 'Código en',
       sourceAriaLabel: 'Ver código en GitHub',
       cookies: 'Cookies'
@@ -417,7 +417,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       currentLanguage: 'EU'
     },
     footer: {
-      crafted: 'GNU GPLv2 2026 — Haritz Medinak egina',
+      crafted: 'GNU GPLv2 2027 — Haritz Medinak egina',
       sourceLabel: 'Kodea hemen',
       sourceAriaLabel: 'Ikusi kodea GitHub-en',
       cookies: 'Cookieak'

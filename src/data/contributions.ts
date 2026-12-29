@@ -27,12 +27,12 @@ export const CONTRIBUTIONS: Contribution[] = [
       eu: 'Ingeniaritza Informatikako doktoretza tesia'
     },
     body: {
-      en: `Haritz Medina. "Harnessing heterogeneity in Web Annotation: A Software
-  Product Line Approach".`,
-      es: `Haritz Medina. "Harnessing heterogeneity in Web Annotation: A Software
-  Product Line Approach".`,
-      eu: `Haritz Medina. "Harnessing heterogeneity in Web Annotation: A Software
-  Product Line Approach".`
+      en: `Haritz Medina. "Harnessing customization in Web Annotation: A Software
+  Product Line approach".`,
+      es: `Haritz Medina. "Harnessing customization in Web Annotation: A Software
+  Product Line approach".`,
+      eu: `Haritz Medina. "Harnessing customization in Web Annotation: A Software
+  Product Line approach".`
     },
     links: [
       { type: 'pdf', href: '/assets/PhD_Thesis.pdf' },

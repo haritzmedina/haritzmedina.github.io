@@ -309,9 +309,9 @@ export const TRAJECTORY: TrajectoryEntry[] = [
     },
     place: { en: 'San Sebastián', es: 'Donostia', eu: 'Donostia' },
     detail: {
-      en: 'PhD in Computer Science. Thesis: "Harnessing heterogeneity in Web Annotation: A Software Product Line Approach".',
-      es: 'Doctorado en Ingeniería Informática. Tesis: "Harnessing heterogeneity in Web Annotation: A Software Product Line Approach".',
-      eu: 'Ingeniaritza Informatikako doktoretza. Tesia: "Harnessing heterogeneity in Web Annotation: A Software Product Line Approach".'
+      en: 'PhD in Computer Science. Thesis: "Harnessing customization in Web Annotation: A Software Product Line approach".',
+      es: 'Doctorado en Ingeniería Informática. Tesis: "Harnessing customization in Web Annotation: A Software Product Line approach".',
+      eu: 'Ingeniaritza Informatikako doktoretza. Tesia: "Harnessing customization in Web Annotation: A Software Product Line approach".'
     },
     kind: 'edu'
   },

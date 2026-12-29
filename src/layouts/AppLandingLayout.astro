@@ -452,6 +452,15 @@ const defaultEpTheme = appClass === 'app-eplayer-nova' ? 'midnight' : undefined
     </header>
 
     <main id="top" class="app-main">
+      {
+        llmsPath && (
+          <p class="sr-only" data-ai-discovery="llms">
+            Machine-readable documentation for {appName}:{' '}
+            <a href={llmsPath}>{appName} llms.txt</a>. Full site index:{' '}
+            <a href="/llms.txt">haritzmedina.com llms.txt</a>.
+          </p>
+        )
+      }
       <slot />
     </main>
 

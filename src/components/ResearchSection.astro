@@ -1,7 +1,11 @@
 ---
 import { getContributions } from '../data/contributions'
 import { getTranslations, type Locale } from '../data/i18n'
-import { PLATFORM_ICONS, RESEARCH_BENTO_META } from '../data/portfolioIcons'
+import {
+  PLATFORM_ICONS,
+  RESEARCH_BENTO_META,
+  renderIcon
+} from '../data/portfolioIcons'
 
 interface Props {
   locale: Locale
@@ -57,6 +61,7 @@ const contributions = getContributions().map((contribution) => {
           <p class="hm-card__desc">
             <Fragment set:html={item.body[locale]} />
           </p>
+          {item.citation && <p class="sr-only">{item.citation}</p>}
           <div class="hm-card__bar">
             <div class="hm-icon-row">
               {item.links.map((link) => {
@@ -73,10 +78,11 @@ const contributions = getContributions().map((contribution) => {
                     data-tooltip={label}
                   >
                     <Fragment
-                      set:html={
+                      set:html={renderIcon(
                         PLATFORM_ICONS[link.type] ?? PLATFORM_ICONS.webpage
-                      }
+                      )}
                     />
+                    <span class="sr-only">{label}</span>
                   </a>
                 )
               })}
@@ -91,7 +97,8 @@ const contributions = getContributions().map((contribution) => {
                   title={t.linkLabels.copyCitation}
                   data-tooltip={t.linkLabels.copyCitation}
                 >
-                  <Fragment set:html={PLATFORM_ICONS.copyClipboard} />
+                  <Fragment set:html={renderIcon(PLATFORM_ICONS.copyClipboard)} />
+                  <span class="sr-only">{t.linkLabels.copyCitation}</span>
                 </button>
               )}
             </div>

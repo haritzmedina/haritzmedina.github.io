@@ -15,7 +15,11 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) =>
-        !sitemapExcludes.some((segment) => page.includes(segment))
+        !sitemapExcludes.some((segment) => page.includes(segment)),
+      serialize: (item) => ({
+        ...item,
+        lastmod: new Date().toISOString()
+      })
     })
   ],
   i18n: {

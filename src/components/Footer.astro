@@ -1,6 +1,10 @@
 ---
 import { getLocalizedPath, getTranslations, type Locale } from '../data/i18n'
-import { PLATFORM_ICONS, SOCIAL_NAV_ARIA } from '../data/portfolioIcons'
+import {
+  PLATFORM_ICONS,
+  SOCIAL_NAV_ARIA,
+  renderIcon
+} from '../data/portfolioIcons'
 import { SOCIAL_LINKS, SOURCE_REPOSITORY_URL } from '../data/site'
 
 interface Props {
@@ -34,7 +38,8 @@ const authorSuffix = craftedParts[1] ? ` — ${craftedParts[1]}` : ''
         title={t.footer.sourceAriaLabel}
         data-tooltip={t.footer.sourceAriaLabel}
       >
-        <Fragment set:html={PLATFORM_ICONS.github} />
+        <Fragment set:html={renderIcon(PLATFORM_ICONS.github)} />
+        <span class="sr-only">{t.footer.sourceAriaLabel}</span>
       </a>
       <a
         class="hm-icon-btn hm-tip footer-link"
@@ -44,7 +49,8 @@ const authorSuffix = craftedParts[1] ? ` — ${craftedParts[1]}` : ''
         title={t.footer.cookies}
         data-tooltip={t.footer.cookies}
       >
-        <Fragment set:html={PLATFORM_ICONS.cookies} />
+        <Fragment set:html={renderIcon(PLATFORM_ICONS.cookies)} />
+        <span class="sr-only">{t.footer.cookies}</span>
       </a>
       <a
         class="hm-icon-btn hm-tip"
@@ -55,7 +61,7 @@ const authorSuffix = craftedParts[1] ? ` — ${craftedParts[1]}` : ''
         title="llms.txt"
         data-tooltip="llms.txt"
       >
-        <Fragment set:html={PLATFORM_ICONS.llms} />
+        <Fragment set:html={renderIcon(PLATFORM_ICONS.llms)} />
         <span class="sr-only">llms.txt</span>
       </a>
       <span class="footer-divider" aria-hidden="true"></span>
@@ -75,8 +81,11 @@ const authorSuffix = craftedParts[1] ? ` — ${craftedParts[1]}` : ''
                 data-tooltip={social.label}
               >
                 <Fragment
-                  set:html={PLATFORM_ICONS[social.id] ?? PLATFORM_ICONS.webpage}
+                  set:html={renderIcon(
+                    PLATFORM_ICONS[social.id] ?? PLATFORM_ICONS.webpage
+                  )}
                 />
+                <span class="sr-only">{social.label}</span>
               </a>
             )
           })

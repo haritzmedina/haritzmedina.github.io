@@ -28,83 +28,127 @@ export const PROJECT_LANGUAGES: Record<string, LangId[]> = {
   'kaixo-mundua': ['python']
 }
 
-export const LANG_ICONS: Record<LangId, { label: string; svg: string }> = {
+interface IconSpec {
+  label?: string
+  body: string
+  strokeWidth?: number
+}
+
+const LANG_ICON_SPECS: Record<LangId, IconSpec & { label: string }> = {
   dart: {
     label: 'Dart / Flutter',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13 13 5h5l-8 8 5 5-3 3-7-7z"/><path d="M13 13l5-5v5l-2.5 2.5"/></svg>'
+    body: '<path d="M5 13 13 5h5l-8 8 5 5-3 3-7-7z"/><path d="M13 13l5-5v5l-2.5 2.5"/>'
   },
   glsl: {
     label: 'GLSL (3D Shaders)',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/></svg>'
+    body: '<path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M12 12 4 7.5"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/>'
   },
   rust: {
     label: 'Rust',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/><path d="M9.5 15.5v-7h3.2a2.1 2.1 0 0 1 0 4.2H9.5"/><path d="m12.7 12.7 2.1 2.8"/></svg>'
+    strokeWidth: 1.7,
+    body: '<circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/><path d="M9.5 15.5v-7h3.2a2.1 2.1 0 0 1 0 4.2H9.5"/><path d="m12.7 12.7 2.1 2.8"/>'
   },
   go: {
     label: 'Go',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 9.2A3.7 3.7 0 0 0 7.2 7.5C5 7.5 3.5 9.4 3.5 12s1.5 4.5 3.7 4.5c2 0 3.3-1.4 3.3-3.5H7.6"/><ellipse cx="16.8" cy="12" rx="3.7" ry="4.5"/></svg>'
+    body: '<path d="M10.5 9.2A3.7 3.7 0 0 0 7.2 7.5C5 7.5 3.5 9.4 3.5 12s1.5 4.5 3.7 4.5c2 0 3.3-1.4 3.3-3.5H7.6"/><ellipse cx="16.8" cy="12" rx="3.7" ry="4.5"/>'
   },
   typescript: {
     label: 'TypeScript',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.2 10h4.6M9.5 10v6.5"/><path d="M17.2 11.1c-.4-.7-1.1-1.1-2-1.1-1.1 0-1.9.6-1.9 1.5 0 2.1 4 1.1 4 3.4 0 1-.9 1.7-2.1 1.7-1.1 0-1.9-.5-2.3-1.3"/></svg>'
+    body: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M7.2 10h4.6M9.5 10v6.5"/><path d="M17.2 11.1c-.4-.7-1.1-1.1-2-1.1-1.1 0-1.9.6-1.9 1.5 0 2.1 4 1.1 4 3.4 0 1-.9 1.7-2.1 1.7-1.1 0-1.9-.5-2.3-1.3"/>'
   },
   kotlin: {
     label: 'Kotlin',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5h15L12 12l7.5 7.5h-15z"/><path d="M4.5 12 12 4.5"/></svg>'
+    body: '<path d="M4.5 4.5h15L12 12l7.5 7.5h-15z"/><path d="M4.5 12 12 4.5"/>'
   },
   javascript: {
     label: 'JavaScript',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M10.8 10v4.8c0 1.1-.6 1.8-1.7 1.8-.8 0-1.4-.4-1.7-1"/><path d="M17.1 11.1c-.4-.7-1-1.1-1.9-1.1-1.1 0-1.8.6-1.8 1.5 0 2 3.8 1.1 3.8 3.4 0 1-.8 1.7-2 1.7-1 0-1.8-.5-2.2-1.3"/></svg>'
+    body: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M10.8 10v4.8c0 1.1-.6 1.8-1.7 1.8-.8 0-1.4-.4-1.7-1"/><path d="M17.1 11.1c-.4-.7-1-1.1-1.9-1.1-1.1 0-1.8.6-1.8 1.5 0 2 3.8 1.1 3.8 3.4 0 1-.8 1.7-2 1.7-1 0-1.8-.5-2.2-1.3"/>'
   },
   html: {
     label: 'HTML',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 6-3 12"/></svg>'
+    body: '<path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m13.5 6-3 12"/>'
   },
   css: {
     label: 'CSS',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5c-1.5 0-2 .8-2 2v3c0 1.2-.6 2-1.8 2 1.2 0 1.8.8 1.8 2v3c0 1.2.5 2 2 2"/><path d="M15 5c1.5 0 2 .8 2 2v3c0 1.2.6 2 1.8 2-1.2 0-1.8.8-1.8 2v3c0 1.2-.5 2-2 2"/></svg>'
+    body: '<path d="M9 5c-1.5 0-2 .8-2 2v3c0 1.2-.6 2-1.8 2 1.2 0 1.8.8 1.8 2v3c0 1.2.5 2 2 2"/><path d="M15 5c1.5 0 2 .8 2 2v3c0 1.2.6 2 1.8 2-1.2 0-1.8.8-1.8 2v3c0 1.2-.5 2-2 2"/>'
   },
   php: {
     label: 'PHP',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9.5" ry="6"/><path d="M6.8 14.5v-5h1.8a1.4 1.4 0 0 1 0 2.8H6.8"/><path d="M11.1 14.5v-5m0 2.5h2.2m0-2.5v5"/><path d="M15.6 14.5v-5h1.8a1.4 1.4 0 0 1 0 2.8h-1.8"/></svg>'
+    strokeWidth: 1.7,
+    body: '<ellipse cx="12" cy="12" rx="9.5" ry="6"/><path d="M6.8 14.5v-5h1.8a1.4 1.4 0 0 1 0 2.8H6.8"/><path d="M11.1 14.5v-5m0 2.5h2.2m0-2.5v5"/><path d="M15.6 14.5v-5h1.8a1.4 1.4 0 0 1 0 2.8h-1.8"/>'
   },
   python: {
     label: 'Python',
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5c-3 0-3.5 1.3-3.5 2.7v2h4.5v.8H7.5c-1.8 0-3 1.2-3 3.2s1.1 3.3 2.8 3.3h1.2v-2c0-1.6 1.2-2.7 2.8-2.7h3.2c1.2 0 2-.9 2-2.1V7.2c0-1.5-1.1-2.7-4.5-2.7z"/><path d="M12 19.5c3 0 3.5-1.3 3.5-2.7v-2H11V14h5.5c1.8 0 3-1.2 3-3.2s-1.1-3.3-2.8-3.3h-1.2v2c0 1.6-1.2 2.7-2.8 2.7H9.5c-1.2 0-2 .9-2 2.1v2.5c0 1.5 1.1 2.7 4.5 2.7z"/><circle cx="10.2" cy="7" r=".6" fill="currentColor" stroke="none"/><circle cx="13.8" cy="17" r=".6" fill="currentColor" stroke="none"/></svg>'
+    body: '<path d="M12 4.5c-3 0-3.5 1.3-3.5 2.7v2h4.5v.8H7.5c-1.8 0-3 1.2-3 3.2s1.1 3.3 2.8 3.3h1.2v-2c0-1.6 1.2-2.7 2.8-2.7h3.2c1.2 0 2-.9 2-2.1V7.2c0-1.5-1.1-2.7-4.5-2.7z"/><path d="M12 19.5c3 0 3.5-1.3 3.5-2.7v-2H11V14h5.5c1.8 0 3-1.2 3-3.2s-1.1-3.3-2.8-3.3h-1.2v2c0 1.6-1.2 2.7-2.8 2.7H9.5c-1.2 0-2 .9-2 2.1v2.5c0 1.5 1.1 2.7 4.5 2.7z"/><circle cx="10.2" cy="7" r=".6" fill="currentColor" stroke="none"/><circle cx="13.8" cy="17" r=".6" fill="currentColor" stroke="none"/>'
   }
 }
 
-export const PLATFORM_ICONS: Record<string, string> = {
-  webpage:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18z"/></svg>',
-  github:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
-  store:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 11.5v5M9.5 14h5"/></svg>',
-  npm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17v8h-9.5v2H8v-2H3.5V8z"/><path d="M8 8v8M13.5 8v8M17 11v5"/></svg>',
-  pdf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>',
-  powerpoint:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M8 10h8M8 13h5"/></svg>',
-  youtube:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="m10.5 9.5 4.8 2.5-4.8 2.5z" fill="currentColor" stroke="none"/></svg>',
-  chromeStore:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.3M8.9 13.7 4.7 6.5M15.1 13.7 10.9 21"/></svg>',
-  telegram:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11.2l6.2 2.2L18 7l-6.4 7.7.2 4.8 3.2-3.1 4.4 2.8z"/></svg>',
-  copyClipboard:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v6c0 3-1.5 5-4 6"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v6c0 3-1.5 5-4 6"/></svg>',
-  cookies:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-5-5 4 4 0 0 1-4-4z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/></svg>',
-  llms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 13 2 2-2 2"/><path d="M13 17h2.5"/></svg>',
-  twitter:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5 19.5 19.5M19.5 4.5 4.5 19.5"/></svg>',
-  linkedin:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.5v.1"/><path d="M12 16.5v-6m0 2c.5-1.3 1.5-2 2.7-2 1.5 0 2.3 1 2.3 2.7v3.3"/></svg>',
-  email:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
-  orcid:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.8 10v5.5M8.8 7.7v.1"/><path d="M12 15.5V9.8h2.2a2.85 2.85 0 0 1 0 5.7H12z"/></svg>'
+const PLATFORM_ICON_SPECS: Record<string, IconSpec> = {
+  webpage: {
+    body: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18z"/>'
+  },
+  github: {
+    body: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'
+  },
+  store: {
+    body: '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 11.5v5M9.5 14h5"/>'
+  },
+  npm: {
+    body: '<path d="M3.5 8h17v8h-9.5v2H8v-2H3.5V8z"/><path d="M8 8v8M13.5 8v8M17 11v5"/>'
+  },
+  pdf: {
+    body: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'
+  },
+  powerpoint: {
+    body: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/><path d="M8 10h8M8 13h5"/>'
+  },
+  youtube: {
+    body: '<rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="m10.5 9.5 4.8 2.5-4.8 2.5z" fill="currentColor" stroke="none"/>'
+  },
+  chromeStore: {
+    body: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.3M8.9 13.7 4.7 6.5M15.1 13.7 10.9 21"/>'
+  },
+  telegram: {
+    body: '<path d="M21 4 3 11.2l6.2 2.2L18 7l-6.4 7.7.2 4.8 3.2-3.1 4.4 2.8z"/>'
+  },
+  copyClipboard: {
+    body: '<path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v6c0 3-1.5 5-4 6"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3a1 1 0 0 1 1 1v6c0 3-1.5 5-4 6"/>'
+  },
+  cookies: {
+    body: '<path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-5-5 4 4 0 0 1-4-4z"/><circle cx="8.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/>'
+  },
+  llms: {
+    body: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 13 2 2-2 2"/><path d="M13 17h2.5"/>'
+  },
+  twitter: {
+    strokeWidth: 1.8,
+    body: '<path d="M4.5 4.5 19.5 19.5M19.5 4.5 4.5 19.5"/>'
+  },
+  linkedin: {
+    body: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.5v.1"/><path d="M12 16.5v-6m0 2c.5-1.3 1.5-2 2.7-2 1.5 0 2.3 1 2.3 2.7v3.3"/>'
+  },
+  email: {
+    body: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'
+  },
+  orcid: {
+    body: '<circle cx="12" cy="12" r="9"/><path d="M8.8 10v5.5M8.8 7.7v.1"/><path d="M12 15.5V9.8h2.2a2.85 2.85 0 0 1 0 5.7H12z"/>'
+  }
+}
+
+export const LANG_ICONS: Record<LangId, { label: string; iconId: string }> =
+  Object.fromEntries(
+    Object.entries(LANG_ICON_SPECS).map(([id, spec]) => [
+      id,
+      { label: spec.label, iconId: `hm-icon-${id}` }
+    ])
+  ) as Record<LangId, { label: string; iconId: string }>
+
+export const PLATFORM_ICONS: Record<string, string> = Object.fromEntries(
+  Object.keys(PLATFORM_ICON_SPECS).map((id) => [id, `hm-icon-${id}`])
+)
+
+export function renderIcon(iconId: string): string {
+  return `<svg class="hm-icon" aria-hidden="true"><use href="/assets/icons-sprite.svg#${iconId}"/></svg>`
 }
 
 export interface ProjectBentoGroup {

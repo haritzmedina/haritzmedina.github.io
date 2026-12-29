@@ -8,7 +8,8 @@ import {
   PLATFORM_ICONS,
   PROJECT_BENTO_GROUPS,
   PROJECT_FILTERS,
-  PROJECT_LANGUAGES
+  PROJECT_LANGUAGES,
+  renderIcon
 } from '../data/portfolioIcons'
 
 interface Props {
@@ -103,10 +104,11 @@ const groups = PROJECT_BENTO_GROUPS.map((group) => ({
                         data-tooltip={label}
                       >
                         <Fragment
-                          set:html={
+                          set:html={renderIcon(
                             PLATFORM_ICONS[link.type] ?? PLATFORM_ICONS.webpage
-                          }
+                          )}
                         />
+                        <span class="sr-only">{`${project.name} — ${label}`}</span>
                       </a>
                     )
                   })}
@@ -122,7 +124,8 @@ const groups = PROJECT_BENTO_GROUPS.map((group) => ({
                         title={lang.label}
                         data-tooltip={lang.label}
                       >
-                        <Fragment set:html={lang.svg} />
+                        <Fragment set:html={renderIcon(lang.iconId)} />
+                        <span class="sr-only">{lang.label}</span>
                       </span>
                     ))}
                   </div>

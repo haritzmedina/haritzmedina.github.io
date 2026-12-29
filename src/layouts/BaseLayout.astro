@@ -194,6 +194,10 @@ const csp =
     <a class="skip-link" href="#main-container">{t.skipLink}</a>
     <Navbar locale={locale} currentPage={page} />
     <main id="main-container" class="container" role="main">
+      <p class="sr-only" data-ai-discovery="llms">
+        Complete machine-readable site index (profile, apps, projects,
+        publications, and thesis summaries): <a href="/llms.txt">llms.txt</a>.
+      </p>
       <slot />
     </main>
     <Footer locale={locale} />

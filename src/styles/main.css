@@ -1072,6 +1072,10 @@ code {
   display: block;
 }
 
+.hm-icon {
+  display: block;
+}
+
 .hm-icon-btn:hover,
 .hm-icon-btn:focus-visible {
   color: var(--hm-accent);

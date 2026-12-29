@@ -3240,3 +3240,323 @@ test.describe('AI Discovery & Agent SEO', () => {
     expect(errors).toEqual([])
   })
 })
+
+function decodeHtmlEntities(value) {
+  const named = {
+    amp: '&',
+    lt: '<',
+    gt: '>',
+    quot: '"',
+    apos: "'",
+    nbsp: ' ',
+    mdash: '—',
+    ndash: '–',
+    hellip: '…',
+    rsquo: '’',
+    lsquo: '‘',
+    rdquo: '”',
+    ldquo: '“'
+  }
+  return String(value)
+    .replace(/&#x([0-9a-f]+);/gi, (_match, hex) =>
+      String.fromCodePoint(Number.parseInt(hex, 16))
+    )
+    .replace(/&#(\d+);/g, (_match, dec) =>
+      String.fromCodePoint(Number.parseInt(dec, 10))
+    )
+    .replace(/&([a-z]+);/gi, (match, name) => named[name] ?? match)
+}
+
+function stripMarkup(html) {
+  return decodeHtmlEntities(
+    String(html)
+      .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
+      .replace(/<[^>]*>/g, ' ')
+  )
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function stripDiscardedElements(html) {
+  let output = String(html)
+  for (const tag of [
+    'head',
+    'header',
+    'nav',
+    'footer',
+    'script',
+    'style',
+    'svg'
+  ]) {
+    output = output.replace(
+      new RegExp(`<${tag}\\b[\\s\\S]*?<\\/${tag}>`, 'gi'),
+      ' '
+    )
+  }
+  return output
+}
+
+function getAttribute(attributes, name) {
+  const match = attributes.match(
+    new RegExp(
+      `(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`,
+      'i'
+    )
+  )
+  if (!match) return ''
+  return decodeHtmlEntities(match[1] ?? match[2] ?? match[3] ?? '')
+}
+
+function extractMainHtml(html) {
+  const match = String(html).match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)
+  return match ? match[1] : ''
+}
+
+function extractFooterHtml(html) {
+  const match = String(html).match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/i)
+  return match ? match[1] : ''
+}
+
+function extractBodyHtml(html) {
+  const match = String(html).match(/<body\b[^>]*>([\s\S]*?)<\/body>/i)
+  return match ? match[1] : ''
+}
+
+function htmlToAgentMarkdown(html) {
+  let output = stripDiscardedElements(html)
+  output = output.replace(
+    /<a\b([^>]*)>([\s\S]*?)<\/a>/gi,
+    (_match, attributes, inner) => {
+      const href = getAttribute(attributes, 'href')
+      const text = stripMarkup(inner)
+      if (!href || !text) return ''
+      return `[${text}](${href})`
+    }
+  )
+  output = output
+    .replace(/<\/(?:p|div|section|article|li|h[1-6]|tr|ul|ol)>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]*>/g, ' ')
+  return decodeHtmlEntities(output)
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\s*\n\s*/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+}
+
+function findAnchors(html) {
+  return [...String(html).matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)].map(
+    (match) => ({
+      attributes: match[1],
+      href: getAttribute(match[1], 'href'),
+      innerHtml: match[2],
+      text: stripMarkup(match[2])
+    })
+  )
+}
+
+function findEmptyAnchorsAfterSvgRemoval(html) {
+  const withoutSvg = String(html).replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
+  return findAnchors(withoutSvg).filter((anchor) => anchor.text.length === 0)
+}
+
+function utf8ByteLength(value) {
+  let bytes = 0
+  for (const char of String(value)) {
+    const code = char.codePointAt(0)
+    if (code <= 0x7f) bytes += 1
+    else if (code <= 0x7ff) bytes += 2
+    else if (code <= 0xffff) bytes += 3
+    else bytes += 4
+  }
+  return bytes
+}
+
+test.describe('Agent HTML-to-Markdown Extraction', () => {
+  const agentPages = [
+    '/',
+    '/projects/',
+    '/research/',
+    '/eplayer-nova/',
+    '/yex/',
+    '/novasync/',
+    '/simple-btc/'
+  ]
+
+  const landingLlmsPaths = {
+    '/eplayer-nova/': '/eplayer-nova/llms.txt',
+    '/yex/': '/yex/llms.txt',
+    '/novasync/': '/novasync/llms.txt',
+    '/simple-btc/': '/simple-btc/llms.txt'
+  }
+
+  test('serves raw HTML for every agent target page', async ({ request }) => {
+    for (const path of agentPages) {
+      const response = await request.get(path)
+      expect(response.status(), path).toBe(200)
+      const html = await response.text()
+      expect(html, path).toContain('<main')
+      expect(
+        stripDiscardedElements(extractMainHtml(html)).length,
+        path
+      ).toBeGreaterThan(0)
+    }
+  })
+
+  test('places the llms.txt pointer within the first 300 chars of extracted main content', async ({
+    request
+  }) => {
+    for (const path of ['/', '/projects/', '/research/']) {
+      const response = await request.get(path)
+      const html = await response.text()
+      const markdown = htmlToAgentMarkdown(extractMainHtml(html))
+      const link = '(/llms.txt)'
+      const index = markdown.indexOf(link)
+      expect(index, `${path} should include ${link}`).toBeGreaterThanOrEqual(0)
+      expect(index, `${path} llms link should be near the top`).toBeLessThan(300)
+      expect(markdown.slice(0, 300), path).toContain(link)
+    }
+
+    for (const [path, llmsPath] of Object.entries(landingLlmsPaths)) {
+      const response = await request.get(path)
+      const html = await response.text()
+      const markdown = htmlToAgentMarkdown(extractMainHtml(html))
+      const link = `(${llmsPath})`
+      const index = markdown.indexOf(link)
+      expect(index, `${path} should include ${link}`).toBeGreaterThanOrEqual(0)
+      expect(index, `${path} llms link should be near the top`).toBeLessThan(300)
+      expect(markdown.slice(0, 300), path).toContain(link)
+      expect(markdown.slice(0, 300), path).toContain('(/llms.txt)')
+    }
+  })
+
+  test('extracts home projects, repositories, stack languages and citations as Markdown', async ({
+    request
+  }) => {
+    const response = await request.get('/')
+    const html = await response.text()
+    const markdown = htmlToAgentMarkdown(extractMainHtml(html))
+
+    for (const path of [
+      '/eplayer-nova/',
+      '/yex/',
+      '/novasync/',
+      '/simple-btc/'
+    ]) {
+      expect(markdown, `project link ${path}`).toContain(`](${path})`)
+    }
+    for (const repo of ['EPlayerNova', 'yex', 'novasync']) {
+      expect(markdown, `GitHub repo ${repo}`).toContain(
+        `https://github.com/haritzmedina/${repo}`
+      )
+    }
+    for (const language of ['Dart / Flutter', 'Rust', 'Go', 'Kotlin']) {
+      expect(markdown, `stack language ${language}`).toContain(language)
+    }
+    expect(markdown).toContain('WACline')
+    expect(markdown).toContain('Harnessing customization in Web Annotation')
+    expect(markdown).toContain('Doctoral dissertation')
+    expect(markdown).toContain('University of the Basque Country')
+
+    const emptyLinks = findEmptyAnchorsAfterSvgRemoval(
+      extractMainHtml(html) + extractFooterHtml(html)
+    )
+    expect(emptyLinks).toEqual([])
+  })
+
+  test('keeps no empty anchor labels in main or footer after removing SVGs', async ({
+    request
+  }) => {
+    const response = await request.get('/')
+    const html = await response.text()
+    const mainAndFooter = extractMainHtml(html) + extractFooterHtml(html)
+    const anchors = findAnchors(
+      mainAndFooter.replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
+    )
+    expect(anchors.length).toBeGreaterThan(0)
+    expect(findEmptyAnchorsAfterSvgRemoval(mainAndFooter)).toEqual([])
+  })
+
+  test('keeps direct markdown file links out of the body HTML', async ({
+    request
+  }) => {
+    for (const path of ['/', '/projects/', '/research/']) {
+      const response = await request.get(path)
+      const html = await response.text()
+      const bodyAnchors = findAnchors(extractBodyHtml(html))
+      const markdownHrefs = bodyAnchors
+        .map((anchor) => anchor.href)
+        .filter((href) => /\.md(?:[?#]|$)/i.test(href))
+      expect(markdownHrefs, `${path} body .md links`).toEqual([])
+      for (const forbidden of [
+        'index.md',
+        'projects.md',
+        'research.md',
+        '/assets/docs/'
+      ]) {
+        expect(
+          bodyAnchors.some((anchor) => anchor.href.includes(forbidden)),
+          `${path} should not link ${forbidden}`
+        ).toBe(false)
+      }
+    }
+  })
+
+  test('serves the external SVG sprite with every symbol used on the page', async ({
+    request
+  }) => {
+    const response = await request.get('/assets/icons-sprite.svg')
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('image/svg+xml')
+    const sprite = await response.text()
+    expect(sprite).toContain('xmlns="http://www.w3.org/2000/svg"')
+
+    const pageResponse = await request.get('/')
+    expect(pageResponse.status()).toBe(200)
+    const html = await pageResponse.text()
+    const usedIds = [
+      ...new Set(
+        [...html.matchAll(/\/assets\/icons-sprite\.svg#([\w-]+)/g)].map(
+          (match) => match[1]
+        )
+      )
+    ]
+    expect(usedIds.length).toBeGreaterThan(0)
+    for (const id of usedIds) {
+      expect(sprite, `sprite should include ${id}`).toContain(
+        `<symbol id="${id}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=`
+      )
+    }
+  })
+
+  test('keeps the raw home HTML under the 65 KB agent budget', async ({
+    request
+  }) => {
+    const response = await request.get('/')
+    const html = await response.text()
+    expect(utf8ByteLength(html)).toBeLessThan(65000)
+  })
+
+  test('includes lastmod in sitemap URLs while keeping agent exclusions', async ({
+    request
+  }) => {
+    const response = await request.get('/sitemap-0.xml')
+    expect(response.status()).toBe(200)
+    const xml = await response.text()
+    const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(
+      (match) => match[1]
+    )
+    expect(urlBlocks.length).toBeGreaterThan(0)
+    for (const block of urlBlocks) {
+      expect(block).toMatch(/<loc>[^<]+<\/loc>/)
+      expect(block).toMatch(
+        /<lastmod>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z<\/lastmod>/
+      )
+    }
+    expect(xml).not.toContain('.txt')
+    expect(xml).not.toMatch(/\.md(?:<|\/|$)/)
+    expect(xml).not.toContain('/api/')
+    expect(xml).not.toContain('/.well-known/')
+    expect(xml).not.toContain('9f4c2a7b8e1d6f3a5c0b9e2d7a4f8c1b')
+  })
+})
